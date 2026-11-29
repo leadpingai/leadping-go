@@ -58,6 +58,8 @@ type LeadResponse struct {
 	modifiedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// Describes Leadping's canonical identity for a phone number, including normalization, carrier, line type, reputation, and lookup history.
 	phoneIdentity LeadResponse_phoneIdentityable
+	// An intake match. Earlier lead details are supplied only when visible to the viewer.
+	possibleDuplicate LeadResponse_possibleDuplicateable
 	// Defines the asynchronous verification and enrichment lifecycle for a lead.
 	processingStatus *LeadResponse_processingStatus
 	// UTC timestamp when the processing stage last changed.
@@ -415,6 +417,16 @@ func (m *LeadResponse) GetFieldDeserializers() map[string]func(i878a80d2330e89d2
 		}
 		return nil
 	}
+	res["possibleDuplicate"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateLeadResponse_possibleDuplicateFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPossibleDuplicate(val.(LeadResponse_possibleDuplicateable))
+		}
+		return nil
+	}
 	res["processingStatus"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetEnumValue(ParseLeadResponse_processingStatus)
 		if err != nil {
@@ -530,6 +542,12 @@ func (m *LeadResponse) GetModifiedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077
 // returns a LeadResponse_phoneIdentityable when successful
 func (m *LeadResponse) GetPhoneIdentity() LeadResponse_phoneIdentityable {
 	return m.phoneIdentity
+}
+
+// GetPossibleDuplicate gets the possibleDuplicate property value. An intake match. Earlier lead details are supplied only when visible to the viewer.
+// returns a LeadResponse_possibleDuplicateable when successful
+func (m *LeadResponse) GetPossibleDuplicate() LeadResponse_possibleDuplicateable {
+	return m.possibleDuplicate
 }
 
 // GetProcessingStatus gets the processingStatus property value. Defines the asynchronous verification and enrichment lifecycle for a lead.
@@ -708,6 +726,12 @@ func (m *LeadResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e
 			return err
 		}
 	}
+	{
+		err := writer.WriteObjectValue("possibleDuplicate", m.GetPossibleDuplicate())
+		if err != nil {
+			return err
+		}
+	}
 	if m.GetProcessingStatus() != nil {
 		cast := (*m.GetProcessingStatus()).String()
 		err := writer.WriteStringValue("processingStatus", &cast)
@@ -880,6 +904,11 @@ func (m *LeadResponse) SetPhoneIdentity(value LeadResponse_phoneIdentityable) {
 	m.phoneIdentity = value
 }
 
+// SetPossibleDuplicate sets the possibleDuplicate property value. An intake match. Earlier lead details are supplied only when visible to the viewer.
+func (m *LeadResponse) SetPossibleDuplicate(value LeadResponse_possibleDuplicateable) {
+	m.possibleDuplicate = value
+}
+
 // SetProcessingStatus sets the processingStatus property value. Defines the asynchronous verification and enrichment lifecycle for a lead.
 func (m *LeadResponse) SetProcessingStatus(value *LeadResponse_processingStatus) {
 	m.processingStatus = value
@@ -936,6 +965,7 @@ type LeadResponseable interface {
 	GetMetadata() LeadMetadataable
 	GetModifiedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetPhoneIdentity() LeadResponse_phoneIdentityable
+	GetPossibleDuplicate() LeadResponse_possibleDuplicateable
 	GetProcessingStatus() *LeadResponse_processingStatus
 	GetProcessingStatusChangedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetProcessingStatusReason() *string
@@ -965,6 +995,7 @@ type LeadResponseable interface {
 	SetMetadata(value LeadMetadataable)
 	SetModifiedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetPhoneIdentity(value LeadResponse_phoneIdentityable)
+	SetPossibleDuplicate(value LeadResponse_possibleDuplicateable)
 	SetProcessingStatus(value *LeadResponse_processingStatus)
 	SetProcessingStatusChangedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetProcessingStatusReason(value *string)

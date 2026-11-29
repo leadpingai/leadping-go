@@ -25,6 +25,8 @@ type OrganizationRequest struct {
 	calledLeadStatusId *string
 	// Human-readable description that explains this organization profile request to API users.
 	description *string
+	// Days to look back for possible duplicate leads across the organization. Zero disables detection.
+	duplicateLeadLookbackDays *int32
 	// Employer Identification Number used for organization and 10DLC verification.
 	ein *string
 	// Whether the organization was formed less than 90 days ago.
@@ -110,6 +112,12 @@ func (m *OrganizationRequest) GetDescription() *string {
 	return m.description
 }
 
+// GetDuplicateLeadLookbackDays gets the duplicateLeadLookbackDays property value. Days to look back for possible duplicate leads across the organization. Zero disables detection.
+// returns a *int32 when successful
+func (m *OrganizationRequest) GetDuplicateLeadLookbackDays() *int32 {
+	return m.duplicateLeadLookbackDays
+}
+
 // GetEin gets the ein property value. Employer Identification Number used for organization and 10DLC verification.
 // returns a *string when successful
 func (m *OrganizationRequest) GetEin() *string {
@@ -187,6 +195,16 @@ func (m *OrganizationRequest) GetFieldDeserializers() map[string]func(i878a80d23
 		}
 		if val != nil {
 			m.SetDescription(val)
+		}
+		return nil
+	}
+	res["duplicateLeadLookbackDays"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetInt32Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetDuplicateLeadLookbackDays(val)
 		}
 		return nil
 	}
@@ -408,6 +426,12 @@ func (m *OrganizationRequest) Serialize(writer i878a80d2330e89d26896388a3f487eef
 		}
 	}
 	{
+		err := writer.WriteInt32Value("duplicateLeadLookbackDays", m.GetDuplicateLeadLookbackDays())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("ein", m.GetEin())
 		if err != nil {
 			return err
@@ -522,6 +546,11 @@ func (m *OrganizationRequest) SetDescription(value *string) {
 	m.description = value
 }
 
+// SetDuplicateLeadLookbackDays sets the duplicateLeadLookbackDays property value. Days to look back for possible duplicate leads across the organization. Zero disables detection.
+func (m *OrganizationRequest) SetDuplicateLeadLookbackDays(value *int32) {
+	m.duplicateLeadLookbackDays = value
+}
+
 // SetEin sets the ein property value. Employer Identification Number used for organization and 10DLC verification.
 func (m *OrganizationRequest) SetEin(value *string) {
 	m.ein = value
@@ -587,6 +616,7 @@ type OrganizationRequestable interface {
 	GetAutomaticallyMarkLeadsMessaged() *bool
 	GetCalledLeadStatusId() *string
 	GetDescription() *string
+	GetDuplicateLeadLookbackDays() *int32
 	GetEin() *string
 	GetIsYoungerThan90() *bool
 	GetMessagedLeadStatusId() *string
@@ -605,6 +635,7 @@ type OrganizationRequestable interface {
 	SetAutomaticallyMarkLeadsMessaged(value *bool)
 	SetCalledLeadStatusId(value *string)
 	SetDescription(value *string)
+	SetDuplicateLeadLookbackDays(value *int32)
 	SetEin(value *string)
 	SetIsYoungerThan90(value *bool)
 	SetMessagedLeadStatusId(value *string)

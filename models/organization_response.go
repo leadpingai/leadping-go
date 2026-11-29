@@ -54,6 +54,8 @@ type OrganizationResponse struct {
 	description *string
 	// Domain name connected to the organization website or activation workflow.
 	domain *string
+	// Days to look back for possible duplicate leads across the organization. Zero disables detection.
+	duplicateLeadLookbackDays *int32
 	// Employer Identification Number used for organization and 10DLC verification.
 	ein *string
 	// Extends an identifier-and-name resource reference with an optional string value used for display or selection metadata.
@@ -239,6 +241,12 @@ func (m *OrganizationResponse) GetDescription() *string {
 // returns a *string when successful
 func (m *OrganizationResponse) GetDomain() *string {
 	return m.domain
+}
+
+// GetDuplicateLeadLookbackDays gets the duplicateLeadLookbackDays property value. Days to look back for possible duplicate leads across the organization. Zero disables detection.
+// returns a *int32 when successful
+func (m *OrganizationResponse) GetDuplicateLeadLookbackDays() *int32 {
+	return m.duplicateLeadLookbackDays
 }
 
 // GetEin gets the ein property value. Employer Identification Number used for organization and 10DLC verification.
@@ -470,6 +478,16 @@ func (m *OrganizationResponse) GetFieldDeserializers() map[string]func(i878a80d2
 		}
 		if val != nil {
 			m.SetDomain(val)
+		}
+		return nil
+	}
+	res["duplicateLeadLookbackDays"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetInt32Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetDuplicateLeadLookbackDays(val)
 		}
 		return nil
 	}
@@ -914,6 +932,12 @@ func (m *OrganizationResponse) Serialize(writer i878a80d2330e89d26896388a3f487ee
 		}
 	}
 	{
+		err := writer.WriteInt32Value("duplicateLeadLookbackDays", m.GetDuplicateLeadLookbackDays())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("ein", m.GetEin())
 		if err != nil {
 			return err
@@ -1162,6 +1186,11 @@ func (m *OrganizationResponse) SetDomain(value *string) {
 	m.domain = value
 }
 
+// SetDuplicateLeadLookbackDays sets the duplicateLeadLookbackDays property value. Days to look back for possible duplicate leads across the organization. Zero disables detection.
+func (m *OrganizationResponse) SetDuplicateLeadLookbackDays(value *int32) {
+	m.duplicateLeadLookbackDays = value
+}
+
 // SetEin sets the ein property value. Employer Identification Number used for organization and 10DLC verification.
 func (m *OrganizationResponse) SetEin(value *string) {
 	m.ein = value
@@ -1286,6 +1315,7 @@ type OrganizationResponseable interface {
 	GetCreatedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetDescription() *string
 	GetDomain() *string
+	GetDuplicateLeadLookbackDays() *int32
 	GetEin() *string
 	GetEinDocument() OrganizationResponse_einDocumentable
 	GetEnabled() *bool
@@ -1327,6 +1357,7 @@ type OrganizationResponseable interface {
 	SetCreatedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetDescription(value *string)
 	SetDomain(value *string)
+	SetDuplicateLeadLookbackDays(value *int32)
 	SetEin(value *string)
 	SetEinDocument(value OrganizationResponse_einDocumentable)
 	SetEnabled(value *bool)
