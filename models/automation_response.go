@@ -46,6 +46,8 @@ type AutomationResponse struct {
 	organization AutomationResponse_organizationable
 	// Organization ID that owns this automation.
 	organizationId *string
+	// When the current automation version was saved and its schedule started.
+	scheduleStartedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// Scope that limits where this automation configuration response applies in Leadping.
 	scope *string
 	// Time zone used by workflow time and day conditions in preview and runtime. Defaults to UTC.
@@ -313,6 +315,16 @@ func (m *AutomationResponse) GetFieldDeserializers() map[string]func(i878a80d233
 		}
 		return nil
 	}
+	res["scheduleStartedAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetTimeValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetScheduleStartedAt(val)
+		}
+		return nil
+	}
 	res["scope"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -440,6 +452,12 @@ func (m *AutomationResponse) GetOrganization() AutomationResponse_organizationab
 // returns a *string when successful
 func (m *AutomationResponse) GetOrganizationId() *string {
 	return m.organizationId
+}
+
+// GetScheduleStartedAt gets the scheduleStartedAt property value. When the current automation version was saved and its schedule started.
+// returns a *Time when successful
+func (m *AutomationResponse) GetScheduleStartedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
+	return m.scheduleStartedAt
 }
 
 // GetScope gets the scope property value. Scope that limits where this automation configuration response applies in Leadping.
@@ -601,6 +619,12 @@ func (m *AutomationResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef2
 		}
 	}
 	{
+		err := writer.WriteTimeValue("scheduleStartedAt", m.GetScheduleStartedAt())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("scope", m.GetScope())
 		if err != nil {
 			return err
@@ -741,6 +765,11 @@ func (m *AutomationResponse) SetOrganizationId(value *string) {
 	m.organizationId = value
 }
 
+// SetScheduleStartedAt sets the scheduleStartedAt property value. When the current automation version was saved and its schedule started.
+func (m *AutomationResponse) SetScheduleStartedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
+	m.scheduleStartedAt = value
+}
+
 // SetScope sets the scope property value. Scope that limits where this automation configuration response applies in Leadping.
 func (m *AutomationResponse) SetScope(value *string) {
 	m.scope = value
@@ -791,6 +820,7 @@ type AutomationResponseable interface {
 	GetName() *string
 	GetOrganization() AutomationResponse_organizationable
 	GetOrganizationId() *string
+	GetScheduleStartedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetScope() *string
 	GetTimeZoneId() *string
 	GetTriggers() []AutomationTriggerable
@@ -814,6 +844,7 @@ type AutomationResponseable interface {
 	SetName(value *string)
 	SetOrganization(value AutomationResponse_organizationable)
 	SetOrganizationId(value *string)
+	SetScheduleStartedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetScope(value *string)
 	SetTimeZoneId(value *string)
 	SetTriggers(value []AutomationTriggerable)

@@ -11,6 +11,10 @@ import (
 type IncomingCallerResponse struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
+	// The matched lead's profile image, when available.
+	leadAvatarUrl *string
+	// The matched lead's email for Gravatar fallback.
+	leadEmail *string
 	// The lead associated with the caller in the current organization.
 	leadId *string
 	// The associated lead's name, when available.
@@ -40,6 +44,26 @@ func (m *IncomingCallerResponse) GetAdditionalData() map[string]any {
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *IncomingCallerResponse) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+	res["leadAvatarUrl"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetLeadAvatarUrl(val)
+		}
+		return nil
+	}
+	res["leadEmail"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetLeadEmail(val)
+		}
+		return nil
+	}
 	res["leadId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -63,6 +87,18 @@ func (m *IncomingCallerResponse) GetFieldDeserializers() map[string]func(i878a80
 	return res
 }
 
+// GetLeadAvatarUrl gets the leadAvatarUrl property value. The matched lead's profile image, when available.
+// returns a *string when successful
+func (m *IncomingCallerResponse) GetLeadAvatarUrl() *string {
+	return m.leadAvatarUrl
+}
+
+// GetLeadEmail gets the leadEmail property value. The matched lead's email for Gravatar fallback.
+// returns a *string when successful
+func (m *IncomingCallerResponse) GetLeadEmail() *string {
+	return m.leadEmail
+}
+
 // GetLeadId gets the leadId property value. The lead associated with the caller in the current organization.
 // returns a *string when successful
 func (m *IncomingCallerResponse) GetLeadId() *string {
@@ -77,6 +113,18 @@ func (m *IncomingCallerResponse) GetLeadName() *string {
 
 // Serialize serializes information the current object
 func (m *IncomingCallerResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	{
+		err := writer.WriteStringValue("leadAvatarUrl", m.GetLeadAvatarUrl())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("leadEmail", m.GetLeadEmail())
+		if err != nil {
+			return err
+		}
+	}
 	{
 		err := writer.WriteStringValue("leadId", m.GetLeadId())
 		if err != nil {
@@ -103,6 +151,16 @@ func (m *IncomingCallerResponse) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
+// SetLeadAvatarUrl sets the leadAvatarUrl property value. The matched lead's profile image, when available.
+func (m *IncomingCallerResponse) SetLeadAvatarUrl(value *string) {
+	m.leadAvatarUrl = value
+}
+
+// SetLeadEmail sets the leadEmail property value. The matched lead's email for Gravatar fallback.
+func (m *IncomingCallerResponse) SetLeadEmail(value *string) {
+	m.leadEmail = value
+}
+
 // SetLeadId sets the leadId property value. The lead associated with the caller in the current organization.
 func (m *IncomingCallerResponse) SetLeadId(value *string) {
 	m.leadId = value
@@ -116,8 +174,12 @@ func (m *IncomingCallerResponse) SetLeadName(value *string) {
 type IncomingCallerResponseable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetLeadAvatarUrl() *string
+	GetLeadEmail() *string
 	GetLeadId() *string
 	GetLeadName() *string
+	SetLeadAvatarUrl(value *string)
+	SetLeadEmail(value *string)
 	SetLeadId(value *string)
 	SetLeadName(value *string)
 }

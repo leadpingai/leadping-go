@@ -72,6 +72,12 @@ type OrganizationResponse struct {
 	modifiedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// Human-readable display name of the resource.
 	name *string
+	// Statuses excluded from Next call.
+	nextCallExcludedStatusIds []string
+	// Tags that exclude a lead from Next call.
+	nextCallExcludedTagIds []string
+	// Additional statuses eligible for Next call.
+	nextCallIncludedStatusIds []string
 	// Phone details for the lead, user, or organization represented by this organization profile response.
 	phone *string
 	// Phone numbers assigned to this organization.
@@ -571,6 +577,54 @@ func (m *OrganizationResponse) GetFieldDeserializers() map[string]func(i878a80d2
 		}
 		return nil
 	}
+	res["nextCallExcludedStatusIds"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfPrimitiveValues("string")
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]string, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = *(v.(*string))
+				}
+			}
+			m.SetNextCallExcludedStatusIds(res)
+		}
+		return nil
+	}
+	res["nextCallExcludedTagIds"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfPrimitiveValues("string")
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]string, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = *(v.(*string))
+				}
+			}
+			m.SetNextCallExcludedTagIds(res)
+		}
+		return nil
+	}
+	res["nextCallIncludedStatusIds"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfPrimitiveValues("string")
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]string, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = *(v.(*string))
+				}
+			}
+			m.SetNextCallIncludedStatusIds(res)
+		}
+		return nil
+	}
 	res["phone"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -728,6 +782,24 @@ func (m *OrganizationResponse) GetModifiedAt() *i336074805fc853987abe6f7fe3ad97a
 // returns a *string when successful
 func (m *OrganizationResponse) GetName() *string {
 	return m.name
+}
+
+// GetNextCallExcludedStatusIds gets the nextCallExcludedStatusIds property value. Statuses excluded from Next call.
+// returns a []string when successful
+func (m *OrganizationResponse) GetNextCallExcludedStatusIds() []string {
+	return m.nextCallExcludedStatusIds
+}
+
+// GetNextCallExcludedTagIds gets the nextCallExcludedTagIds property value. Tags that exclude a lead from Next call.
+// returns a []string when successful
+func (m *OrganizationResponse) GetNextCallExcludedTagIds() []string {
+	return m.nextCallExcludedTagIds
+}
+
+// GetNextCallIncludedStatusIds gets the nextCallIncludedStatusIds property value. Additional statuses eligible for Next call.
+// returns a []string when successful
+func (m *OrganizationResponse) GetNextCallIncludedStatusIds() []string {
+	return m.nextCallIncludedStatusIds
 }
 
 // GetPhone gets the phone property value. Phone details for the lead, user, or organization represented by this organization profile response.
@@ -985,6 +1057,24 @@ func (m *OrganizationResponse) Serialize(writer i878a80d2330e89d26896388a3f487ee
 			return err
 		}
 	}
+	if m.GetNextCallExcludedStatusIds() != nil {
+		err := writer.WriteCollectionOfStringValues("nextCallExcludedStatusIds", m.GetNextCallExcludedStatusIds())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetNextCallExcludedTagIds() != nil {
+		err := writer.WriteCollectionOfStringValues("nextCallExcludedTagIds", m.GetNextCallExcludedTagIds())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetNextCallIncludedStatusIds() != nil {
+		err := writer.WriteCollectionOfStringValues("nextCallIncludedStatusIds", m.GetNextCallIncludedStatusIds())
+		if err != nil {
+			return err
+		}
+	}
 	{
 		err := writer.WriteStringValue("phone", m.GetPhone())
 		if err != nil {
@@ -1231,6 +1321,21 @@ func (m *OrganizationResponse) SetName(value *string) {
 	m.name = value
 }
 
+// SetNextCallExcludedStatusIds sets the nextCallExcludedStatusIds property value. Statuses excluded from Next call.
+func (m *OrganizationResponse) SetNextCallExcludedStatusIds(value []string) {
+	m.nextCallExcludedStatusIds = value
+}
+
+// SetNextCallExcludedTagIds sets the nextCallExcludedTagIds property value. Tags that exclude a lead from Next call.
+func (m *OrganizationResponse) SetNextCallExcludedTagIds(value []string) {
+	m.nextCallExcludedTagIds = value
+}
+
+// SetNextCallIncludedStatusIds sets the nextCallIncludedStatusIds property value. Additional statuses eligible for Next call.
+func (m *OrganizationResponse) SetNextCallIncludedStatusIds(value []string) {
+	m.nextCallIncludedStatusIds = value
+}
+
 // SetPhone sets the phone property value. Phone details for the lead, user, or organization represented by this organization profile response.
 func (m *OrganizationResponse) SetPhone(value *string) {
 	m.phone = value
@@ -1324,6 +1429,9 @@ type OrganizationResponseable interface {
 	GetMessagedLeadStatusId() *string
 	GetModifiedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetName() *string
+	GetNextCallExcludedStatusIds() []string
+	GetNextCallExcludedTagIds() []string
+	GetNextCallIncludedStatusIds() []string
 	GetPhone() *string
 	GetPhones() []IdNameValueable
 	GetSecondaryName() *string
@@ -1366,6 +1474,9 @@ type OrganizationResponseable interface {
 	SetMessagedLeadStatusId(value *string)
 	SetModifiedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetName(value *string)
+	SetNextCallExcludedStatusIds(value []string)
+	SetNextCallExcludedTagIds(value []string)
+	SetNextCallIncludedStatusIds(value []string)
 	SetPhone(value *string)
 	SetPhones(value []IdNameValueable)
 	SetSecondaryName(value *string)

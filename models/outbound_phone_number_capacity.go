@@ -26,9 +26,9 @@ type OutboundPhoneNumberCapacity struct {
 	phoneNumberId *string
 	// Indicates whether this phone number has an approved 10DLC messaging campaign assignment.
 	smsApproved *bool
-	// Next midnight Eastern time, when SMS daily capacity resets.
+	// Next time an attempt leaves the rolling 24-hour SMS window.
 	smsDailyResetsAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
-	// Start of the next Eastern time hour, when SMS hourly capacity resets.
+	// Next time an attempt leaves the rolling 60-minute SMS window.
 	smsHourlyResetsAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// Number of SMS limit this hour represented by this Leadping outbound phone number capacity.
 	smsLimitThisHour *int32
@@ -38,6 +38,8 @@ type OutboundPhoneNumberCapacity struct {
 	smsLimitToday *int32
 	// The next time SMS capacity becomes available in the rolling minute window.
 	smsMinutelyResetsAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	// Earliest projected automated SMS slot under the current sender limits and spacing. Null when unavailable.
+	smsNextSlotAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// Indicates whether a phone number's channel capacity is increasing, decreasing, or stable.
 	smsRampDirection *OutboundPhoneNumberCapacity_smsRampDirection
 	// Indicates whether SMS limits for this phone number are still ramping up.
@@ -54,9 +56,9 @@ type OutboundPhoneNumberCapacity struct {
 	smsUsedThisMinute *int32
 	// SMS used today for the applicable messaging or voice capacity window.
 	smsUsedToday *int32
-	// Next midnight Eastern time, when voice daily capacity resets.
+	// Next time an attempt leaves the rolling 24-hour voice window.
 	voiceDailyResetsAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
-	// Start of the next Eastern time hour, when voice hourly capacity resets.
+	// Next time an attempt leaves the rolling 60-minute voice window.
 	voiceHourlyResetsAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// Voice limit this hour associated with this Leadping outbound phone number capacity.
 	voiceLimitThisHour *int32
@@ -66,6 +68,8 @@ type OutboundPhoneNumberCapacity struct {
 	voiceLimitToday *int32
 	// The next time voice capacity becomes available in the rolling minute window.
 	voiceMinutelyResetsAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	// Earliest projected call slot under the current sender limits and spacing. Null when unavailable.
+	voiceNextSlotAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// Indicates whether a phone number's channel capacity is increasing, decreasing, or stable.
 	voiceRampDirection *OutboundPhoneNumberCapacity_voiceRampDirection
 	// Indicates whether call limits for this phone number are still ramping up.
@@ -243,6 +247,16 @@ func (m *OutboundPhoneNumberCapacity) GetFieldDeserializers() map[string]func(i8
 		}
 		return nil
 	}
+	res["smsNextSlotAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetTimeValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetSmsNextSlotAt(val)
+		}
+		return nil
+	}
 	res["smsRampDirection"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetEnumValue(ParseOutboundPhoneNumberCapacity_smsRampDirection)
 		if err != nil {
@@ -383,6 +397,16 @@ func (m *OutboundPhoneNumberCapacity) GetFieldDeserializers() map[string]func(i8
 		}
 		return nil
 	}
+	res["voiceNextSlotAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetTimeValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetVoiceNextSlotAt(val)
+		}
+		return nil
+	}
 	res["voiceRampDirection"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetEnumValue(ParseOutboundPhoneNumberCapacity_voiceRampDirection)
 		if err != nil {
@@ -502,13 +526,13 @@ func (m *OutboundPhoneNumberCapacity) GetSmsApproved() *bool {
 	return m.smsApproved
 }
 
-// GetSmsDailyResetsAt gets the smsDailyResetsAt property value. Next midnight Eastern time, when SMS daily capacity resets.
+// GetSmsDailyResetsAt gets the smsDailyResetsAt property value. Next time an attempt leaves the rolling 24-hour SMS window.
 // returns a *Time when successful
 func (m *OutboundPhoneNumberCapacity) GetSmsDailyResetsAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.smsDailyResetsAt
 }
 
-// GetSmsHourlyResetsAt gets the smsHourlyResetsAt property value. Start of the next Eastern time hour, when SMS hourly capacity resets.
+// GetSmsHourlyResetsAt gets the smsHourlyResetsAt property value. Next time an attempt leaves the rolling 60-minute SMS window.
 // returns a *Time when successful
 func (m *OutboundPhoneNumberCapacity) GetSmsHourlyResetsAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.smsHourlyResetsAt
@@ -536,6 +560,12 @@ func (m *OutboundPhoneNumberCapacity) GetSmsLimitToday() *int32 {
 // returns a *Time when successful
 func (m *OutboundPhoneNumberCapacity) GetSmsMinutelyResetsAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.smsMinutelyResetsAt
+}
+
+// GetSmsNextSlotAt gets the smsNextSlotAt property value. Earliest projected automated SMS slot under the current sender limits and spacing. Null when unavailable.
+// returns a *Time when successful
+func (m *OutboundPhoneNumberCapacity) GetSmsNextSlotAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
+	return m.smsNextSlotAt
 }
 
 // GetSmsRampDirection gets the smsRampDirection property value. Indicates whether a phone number's channel capacity is increasing, decreasing, or stable.
@@ -586,13 +616,13 @@ func (m *OutboundPhoneNumberCapacity) GetSmsUsedToday() *int32 {
 	return m.smsUsedToday
 }
 
-// GetVoiceDailyResetsAt gets the voiceDailyResetsAt property value. Next midnight Eastern time, when voice daily capacity resets.
+// GetVoiceDailyResetsAt gets the voiceDailyResetsAt property value. Next time an attempt leaves the rolling 24-hour voice window.
 // returns a *Time when successful
 func (m *OutboundPhoneNumberCapacity) GetVoiceDailyResetsAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.voiceDailyResetsAt
 }
 
-// GetVoiceHourlyResetsAt gets the voiceHourlyResetsAt property value. Start of the next Eastern time hour, when voice hourly capacity resets.
+// GetVoiceHourlyResetsAt gets the voiceHourlyResetsAt property value. Next time an attempt leaves the rolling 60-minute voice window.
 // returns a *Time when successful
 func (m *OutboundPhoneNumberCapacity) GetVoiceHourlyResetsAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.voiceHourlyResetsAt
@@ -620,6 +650,12 @@ func (m *OutboundPhoneNumberCapacity) GetVoiceLimitToday() *int32 {
 // returns a *Time when successful
 func (m *OutboundPhoneNumberCapacity) GetVoiceMinutelyResetsAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.voiceMinutelyResetsAt
+}
+
+// GetVoiceNextSlotAt gets the voiceNextSlotAt property value. Earliest projected call slot under the current sender limits and spacing. Null when unavailable.
+// returns a *Time when successful
+func (m *OutboundPhoneNumberCapacity) GetVoiceNextSlotAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
+	return m.voiceNextSlotAt
 }
 
 // GetVoiceRampDirection gets the voiceRampDirection property value. Indicates whether a phone number's channel capacity is increasing, decreasing, or stable.
@@ -751,6 +787,12 @@ func (m *OutboundPhoneNumberCapacity) Serialize(writer i878a80d2330e89d26896388a
 			return err
 		}
 	}
+	{
+		err := writer.WriteTimeValue("smsNextSlotAt", m.GetSmsNextSlotAt())
+		if err != nil {
+			return err
+		}
+	}
 	if m.GetSmsRampDirection() != nil {
 		cast := (*m.GetSmsRampDirection()).String()
 		err := writer.WriteStringValue("smsRampDirection", &cast)
@@ -832,6 +874,12 @@ func (m *OutboundPhoneNumberCapacity) Serialize(writer i878a80d2330e89d26896388a
 	}
 	{
 		err := writer.WriteTimeValue("voiceMinutelyResetsAt", m.GetVoiceMinutelyResetsAt())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteTimeValue("voiceNextSlotAt", m.GetVoiceNextSlotAt())
 		if err != nil {
 			return err
 		}
@@ -934,12 +982,12 @@ func (m *OutboundPhoneNumberCapacity) SetSmsApproved(value *bool) {
 	m.smsApproved = value
 }
 
-// SetSmsDailyResetsAt sets the smsDailyResetsAt property value. Next midnight Eastern time, when SMS daily capacity resets.
+// SetSmsDailyResetsAt sets the smsDailyResetsAt property value. Next time an attempt leaves the rolling 24-hour SMS window.
 func (m *OutboundPhoneNumberCapacity) SetSmsDailyResetsAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.smsDailyResetsAt = value
 }
 
-// SetSmsHourlyResetsAt sets the smsHourlyResetsAt property value. Start of the next Eastern time hour, when SMS hourly capacity resets.
+// SetSmsHourlyResetsAt sets the smsHourlyResetsAt property value. Next time an attempt leaves the rolling 60-minute SMS window.
 func (m *OutboundPhoneNumberCapacity) SetSmsHourlyResetsAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.smsHourlyResetsAt = value
 }
@@ -962,6 +1010,11 @@ func (m *OutboundPhoneNumberCapacity) SetSmsLimitToday(value *int32) {
 // SetSmsMinutelyResetsAt sets the smsMinutelyResetsAt property value. The next time SMS capacity becomes available in the rolling minute window.
 func (m *OutboundPhoneNumberCapacity) SetSmsMinutelyResetsAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.smsMinutelyResetsAt = value
+}
+
+// SetSmsNextSlotAt sets the smsNextSlotAt property value. Earliest projected automated SMS slot under the current sender limits and spacing. Null when unavailable.
+func (m *OutboundPhoneNumberCapacity) SetSmsNextSlotAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
+	m.smsNextSlotAt = value
 }
 
 // SetSmsRampDirection sets the smsRampDirection property value. Indicates whether a phone number's channel capacity is increasing, decreasing, or stable.
@@ -1004,12 +1057,12 @@ func (m *OutboundPhoneNumberCapacity) SetSmsUsedToday(value *int32) {
 	m.smsUsedToday = value
 }
 
-// SetVoiceDailyResetsAt sets the voiceDailyResetsAt property value. Next midnight Eastern time, when voice daily capacity resets.
+// SetVoiceDailyResetsAt sets the voiceDailyResetsAt property value. Next time an attempt leaves the rolling 24-hour voice window.
 func (m *OutboundPhoneNumberCapacity) SetVoiceDailyResetsAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.voiceDailyResetsAt = value
 }
 
-// SetVoiceHourlyResetsAt sets the voiceHourlyResetsAt property value. Start of the next Eastern time hour, when voice hourly capacity resets.
+// SetVoiceHourlyResetsAt sets the voiceHourlyResetsAt property value. Next time an attempt leaves the rolling 60-minute voice window.
 func (m *OutboundPhoneNumberCapacity) SetVoiceHourlyResetsAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.voiceHourlyResetsAt = value
 }
@@ -1032,6 +1085,11 @@ func (m *OutboundPhoneNumberCapacity) SetVoiceLimitToday(value *int32) {
 // SetVoiceMinutelyResetsAt sets the voiceMinutelyResetsAt property value. The next time voice capacity becomes available in the rolling minute window.
 func (m *OutboundPhoneNumberCapacity) SetVoiceMinutelyResetsAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.voiceMinutelyResetsAt = value
+}
+
+// SetVoiceNextSlotAt sets the voiceNextSlotAt property value. Earliest projected call slot under the current sender limits and spacing. Null when unavailable.
+func (m *OutboundPhoneNumberCapacity) SetVoiceNextSlotAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
+	m.voiceNextSlotAt = value
 }
 
 // SetVoiceRampDirection sets the voiceRampDirection property value. Indicates whether a phone number's channel capacity is increasing, decreasing, or stable.
@@ -1090,6 +1148,7 @@ type OutboundPhoneNumberCapacityable interface {
 	GetSmsLimitThisMinute() *int32
 	GetSmsLimitToday() *int32
 	GetSmsMinutelyResetsAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	GetSmsNextSlotAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetSmsRampDirection() *OutboundPhoneNumberCapacity_smsRampDirection
 	GetSmsRamping() *bool
 	GetSmsRemainingThisHour() *int32
@@ -1104,6 +1163,7 @@ type OutboundPhoneNumberCapacityable interface {
 	GetVoiceLimitThisMinute() *int32
 	GetVoiceLimitToday() *int32
 	GetVoiceMinutelyResetsAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	GetVoiceNextSlotAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetVoiceRampDirection() *OutboundPhoneNumberCapacity_voiceRampDirection
 	GetVoiceRamping() *bool
 	GetVoiceRemainingThisHour() *int32
@@ -1125,6 +1185,7 @@ type OutboundPhoneNumberCapacityable interface {
 	SetSmsLimitThisMinute(value *int32)
 	SetSmsLimitToday(value *int32)
 	SetSmsMinutelyResetsAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
+	SetSmsNextSlotAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetSmsRampDirection(value *OutboundPhoneNumberCapacity_smsRampDirection)
 	SetSmsRamping(value *bool)
 	SetSmsRemainingThisHour(value *int32)
@@ -1139,6 +1200,7 @@ type OutboundPhoneNumberCapacityable interface {
 	SetVoiceLimitThisMinute(value *int32)
 	SetVoiceLimitToday(value *int32)
 	SetVoiceMinutelyResetsAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
+	SetVoiceNextSlotAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetVoiceRampDirection(value *OutboundPhoneNumberCapacity_voiceRampDirection)
 	SetVoiceRamping(value *bool)
 	SetVoiceRemainingThisHour(value *int32)
