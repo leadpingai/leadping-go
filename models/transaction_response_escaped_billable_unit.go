@@ -25,10 +25,11 @@ const (
 	PAYMENT_PROCESSING_FEE_TRANSACTIONRESPONSE_BILLABLEUNIT
 	CONNECTION_ACTION_TRANSACTIONRESPONSE_BILLABLEUNIT
 	AUTOMATION_RUN_TRANSACTIONRESPONSE_BILLABLEUNIT
+	AI_CREDIT_TRANSACTIONRESPONSE_BILLABLEUNIT
 )
 
 func (i TransactionResponse_billableUnit) String() string {
-	return []string{"lead_received", "phone_identity_lookup", "sms_segment", "mms_message", "email_message", "voice_minute", "call_attempt", "phone_number_month", "warmup_sms_segment", "warmup_voice_minute", "website_setup", "openai_operation", "domain_registration", "10dlc_application", "10dlc_campaign_month", "payment_processing_fee", "connection_action", "automation_run"}[i]
+	return []string{"lead_received", "phone_identity_lookup", "sms_segment", "mms_message", "email_message", "voice_minute", "call_attempt", "phone_number_month", "warmup_sms_segment", "warmup_voice_minute", "website_setup", "openai_operation", "domain_registration", "10dlc_application", "10dlc_campaign_month", "payment_processing_fee", "connection_action", "automation_run", "ai_credit"}[i]
 }
 
 func ParseTransactionResponse_billableUnit(v string) (any, error) {
@@ -70,6 +71,8 @@ func ParseTransactionResponse_billableUnit(v string) (any, error) {
 		result = CONNECTION_ACTION_TRANSACTIONRESPONSE_BILLABLEUNIT
 	case "automation_run":
 		result = AUTOMATION_RUN_TRANSACTIONRESPONSE_BILLABLEUNIT
+	case "ai_credit":
+		result = AI_CREDIT_TRANSACTIONRESPONSE_BILLABLEUNIT
 	default:
 		return nil, nil
 	}

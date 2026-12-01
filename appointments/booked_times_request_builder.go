@@ -16,9 +16,12 @@ type BookedTimesRequestBuilder struct {
 
 // BookedTimesRequestBuilderGetQueryParameters look up appointment times already booked for a lead’s selected assignee in Leadping before choosing a time for a new or rescheduled callback.
 type BookedTimesRequestBuilderGetQueryParameters struct {
+	// The appointment to exclude when rescheduling.
 	AppointmentId *string "uriparametername:\"appointmentId\""
-	LeadId        *string "uriparametername:\"leadId\""
-	OwnerId       *string "uriparametername:\"ownerId\""
+	// The lead identifier.
+	LeadId *string "uriparametername:\"leadId\""
+	// The assignee whose schedule to check. Defaults to the lead assignee or current user.
+	OwnerId *string "uriparametername:\"ownerId\""
 }
 
 // NewBookedTimesRequestBuilderInternal instantiates a new BookedTimesRequestBuilder and sets the default values.
@@ -37,11 +40,12 @@ func NewBookedTimesRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee26
 }
 
 // Get look up appointment times already booked for a lead’s selected assignee in Leadping before choosing a time for a new or rescheduled callback.
-// returns a []byte when successful
+// returns a []AppointmentIntervalable when successful
 // returns a ProblemDetails error when the service returns a 401 status code
 // returns a ProblemDetails error when the service returns a 403 status code
+// returns a ProblemDetails error when the service returns a 404 status code
 // returns a ProblemDetails error when the service returns a 429 status code
-func (m *BookedTimesRequestBuilder) Get(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[BookedTimesRequestBuilderGetQueryParameters]) ([]byte, error) {
+func (m *BookedTimesRequestBuilder) Get(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[BookedTimesRequestBuilderGetQueryParameters]) ([]i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.AppointmentIntervalable, error) {
 	requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration)
 	if err != nil {
 		return nil, err
@@ -49,16 +53,20 @@ func (m *BookedTimesRequestBuilder) Get(ctx context.Context, requestConfiguratio
 	errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings{
 		"401": i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.CreateProblemDetailsFromDiscriminatorValue,
 		"403": i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.CreateProblemDetailsFromDiscriminatorValue,
+		"404": i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.CreateProblemDetailsFromDiscriminatorValue,
 		"429": i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.CreateProblemDetailsFromDiscriminatorValue,
 	}
-	res, err := m.BaseRequestBuilder.RequestAdapter.SendPrimitive(ctx, requestInfo, "[]byte", errorMapping)
+	res, err := m.BaseRequestBuilder.RequestAdapter.SendCollection(ctx, requestInfo, i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.CreateAppointmentIntervalFromDiscriminatorValue, errorMapping)
 	if err != nil {
 		return nil, err
 	}
-	if res == nil {
-		return nil, nil
+	val := make([]i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.AppointmentIntervalable, len(res))
+	for i, v := range res {
+		if v != nil {
+			val[i] = v.(i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.AppointmentIntervalable)
+		}
 	}
-	return res.([]byte), nil
+	return val, nil
 }
 
 // ToGetRequestInformation look up appointment times already booked for a lead’s selected assignee in Leadping before choosing a time for a new or rescheduled callback.
@@ -66,7 +74,7 @@ func (m *BookedTimesRequestBuilder) Get(ctx context.Context, requestConfiguratio
 func (m *BookedTimesRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[BookedTimesRequestBuilderGetQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ConfigureRequestInformation(requestInfo, requestConfiguration)
-	requestInfo.Headers.TryAdd("Accept", "application/problem+json")
+	requestInfo.Headers.TryAdd("Accept", "application/json")
 	return requestInfo, nil
 }
 

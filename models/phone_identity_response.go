@@ -30,8 +30,10 @@ type PhoneIdentityResponse struct {
 	name *string
 	// The canonical E.164 phone number.
 	number *string
-	// Whether Telnyx rejected SMS routing to this destination with error 40001.
+	// Whether a recipient-specific carrier rejection currently blocks texting.
 	smsNotRoutable *bool
+	// The provider error code responsible for the current texting restriction.
+	smsRestrictionCode *string
 }
 
 // NewPhoneIdentityResponse instantiates a new PhoneIdentityResponse and sets the default values.
@@ -169,6 +171,16 @@ func (m *PhoneIdentityResponse) GetFieldDeserializers() map[string]func(i878a80d
 		}
 		return nil
 	}
+	res["smsRestrictionCode"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetSmsRestrictionCode(val)
+		}
+		return nil
+	}
 	return res
 }
 
@@ -220,10 +232,16 @@ func (m *PhoneIdentityResponse) GetNumber() *string {
 	return m.number
 }
 
-// GetSmsNotRoutable gets the smsNotRoutable property value. Whether Telnyx rejected SMS routing to this destination with error 40001.
+// GetSmsNotRoutable gets the smsNotRoutable property value. Whether a recipient-specific carrier rejection currently blocks texting.
 // returns a *bool when successful
 func (m *PhoneIdentityResponse) GetSmsNotRoutable() *bool {
 	return m.smsNotRoutable
+}
+
+// GetSmsRestrictionCode gets the smsRestrictionCode property value. The provider error code responsible for the current texting restriction.
+// returns a *string when successful
+func (m *PhoneIdentityResponse) GetSmsRestrictionCode() *string {
+	return m.smsRestrictionCode
 }
 
 // Serialize serializes information the current object
@@ -295,6 +313,12 @@ func (m *PhoneIdentityResponse) Serialize(writer i878a80d2330e89d26896388a3f487e
 		}
 	}
 	{
+		err := writer.WriteStringValue("smsRestrictionCode", m.GetSmsRestrictionCode())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteAdditionalData(m.GetAdditionalData())
 		if err != nil {
 			return err
@@ -353,9 +377,14 @@ func (m *PhoneIdentityResponse) SetNumber(value *string) {
 	m.number = value
 }
 
-// SetSmsNotRoutable sets the smsNotRoutable property value. Whether Telnyx rejected SMS routing to this destination with error 40001.
+// SetSmsNotRoutable sets the smsNotRoutable property value. Whether a recipient-specific carrier rejection currently blocks texting.
 func (m *PhoneIdentityResponse) SetSmsNotRoutable(value *bool) {
 	m.smsNotRoutable = value
+}
+
+// SetSmsRestrictionCode sets the smsRestrictionCode property value. The provider error code responsible for the current texting restriction.
+func (m *PhoneIdentityResponse) SetSmsRestrictionCode(value *string) {
+	m.smsRestrictionCode = value
 }
 
 type PhoneIdentityResponseable interface {
@@ -371,6 +400,7 @@ type PhoneIdentityResponseable interface {
 	GetName() *string
 	GetNumber() *string
 	GetSmsNotRoutable() *bool
+	GetSmsRestrictionCode() *string
 	SetCreatedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetId(value *string)
 	SetIsDemo(value *bool)
@@ -381,4 +411,5 @@ type PhoneIdentityResponseable interface {
 	SetName(value *string)
 	SetNumber(value *string)
 	SetSmsNotRoutable(value *bool)
+	SetSmsRestrictionCode(value *string)
 }

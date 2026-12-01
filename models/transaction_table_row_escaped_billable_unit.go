@@ -25,10 +25,11 @@ const (
 	PAYMENT_PROCESSING_FEE_TRANSACTIONTABLEROW_BILLABLEUNIT
 	CONNECTION_ACTION_TRANSACTIONTABLEROW_BILLABLEUNIT
 	AUTOMATION_RUN_TRANSACTIONTABLEROW_BILLABLEUNIT
+	AI_CREDIT_TRANSACTIONTABLEROW_BILLABLEUNIT
 )
 
 func (i TransactionTableRow_billableUnit) String() string {
-	return []string{"lead_received", "phone_identity_lookup", "sms_segment", "mms_message", "email_message", "voice_minute", "call_attempt", "phone_number_month", "warmup_sms_segment", "warmup_voice_minute", "website_setup", "openai_operation", "domain_registration", "10dlc_application", "10dlc_campaign_month", "payment_processing_fee", "connection_action", "automation_run"}[i]
+	return []string{"lead_received", "phone_identity_lookup", "sms_segment", "mms_message", "email_message", "voice_minute", "call_attempt", "phone_number_month", "warmup_sms_segment", "warmup_voice_minute", "website_setup", "openai_operation", "domain_registration", "10dlc_application", "10dlc_campaign_month", "payment_processing_fee", "connection_action", "automation_run", "ai_credit"}[i]
 }
 
 func ParseTransactionTableRow_billableUnit(v string) (any, error) {
@@ -70,6 +71,8 @@ func ParseTransactionTableRow_billableUnit(v string) (any, error) {
 		result = CONNECTION_ACTION_TRANSACTIONTABLEROW_BILLABLEUNIT
 	case "automation_run":
 		result = AUTOMATION_RUN_TRANSACTIONTABLEROW_BILLABLEUNIT
+	case "ai_credit":
+		result = AI_CREDIT_TRANSACTIONTABLEROW_BILLABLEUNIT
 	default:
 		return nil, nil
 	}
