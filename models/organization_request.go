@@ -31,6 +31,8 @@ type OrganizationRequest struct {
 	ein *string
 	// Whether the organization was formed less than 90 days ago.
 	isYoungerThan90 *bool
+	// Wallet balance in USD at or below which the organization receives a low-balance warning.
+	lowBalanceWarningThreshold *float64
 	// Destination status for delivered outbound messages.
 	messagedLeadStatusId *string
 	// Primary organization name.
@@ -234,6 +236,16 @@ func (m *OrganizationRequest) GetFieldDeserializers() map[string]func(i878a80d23
 		}
 		return nil
 	}
+	res["lowBalanceWarningThreshold"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetFloat64Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetLowBalanceWarningThreshold(val)
+		}
+		return nil
+	}
 	res["messagedLeadStatusId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -381,6 +393,12 @@ func (m *OrganizationRequest) GetIsYoungerThan90() *bool {
 	return m.isYoungerThan90
 }
 
+// GetLowBalanceWarningThreshold gets the lowBalanceWarningThreshold property value. Wallet balance in USD at or below which the organization receives a low-balance warning.
+// returns a *float64 when successful
+func (m *OrganizationRequest) GetLowBalanceWarningThreshold() *float64 {
+	return m.lowBalanceWarningThreshold
+}
+
 // GetMessagedLeadStatusId gets the messagedLeadStatusId property value. Destination status for delivered outbound messages.
 // returns a *string when successful
 func (m *OrganizationRequest) GetMessagedLeadStatusId() *string {
@@ -511,6 +529,12 @@ func (m *OrganizationRequest) Serialize(writer i878a80d2330e89d26896388a3f487eef
 	}
 	{
 		err := writer.WriteBoolValue("isYoungerThan90", m.GetIsYoungerThan90())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteFloat64Value("lowBalanceWarningThreshold", m.GetLowBalanceWarningThreshold())
 		if err != nil {
 			return err
 		}
@@ -651,6 +675,11 @@ func (m *OrganizationRequest) SetIsYoungerThan90(value *bool) {
 	m.isYoungerThan90 = value
 }
 
+// SetLowBalanceWarningThreshold sets the lowBalanceWarningThreshold property value. Wallet balance in USD at or below which the organization receives a low-balance warning.
+func (m *OrganizationRequest) SetLowBalanceWarningThreshold(value *float64) {
+	m.lowBalanceWarningThreshold = value
+}
+
 // SetMessagedLeadStatusId sets the messagedLeadStatusId property value. Destination status for delivered outbound messages.
 func (m *OrganizationRequest) SetMessagedLeadStatusId(value *string) {
 	m.messagedLeadStatusId = value
@@ -724,6 +753,7 @@ type OrganizationRequestable interface {
 	GetDuplicateLeadLookbackDays() *int32
 	GetEin() *string
 	GetIsYoungerThan90() *bool
+	GetLowBalanceWarningThreshold() *float64
 	GetMessagedLeadStatusId() *string
 	GetName() *string
 	GetNextCallExcludedStatusIds() []string
@@ -746,6 +776,7 @@ type OrganizationRequestable interface {
 	SetDuplicateLeadLookbackDays(value *int32)
 	SetEin(value *string)
 	SetIsYoungerThan90(value *bool)
+	SetLowBalanceWarningThreshold(value *float64)
 	SetMessagedLeadStatusId(value *string)
 	SetName(value *string)
 	SetNextCallExcludedStatusIds(value []string)

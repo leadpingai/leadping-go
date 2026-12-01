@@ -66,6 +66,8 @@ type OrganizationResponse struct {
 	id *string
 	// Whether this record belongs to demo data.
 	isDemo *bool
+	// Wallet balance in USD at or below which the organization receives a low-balance warning.
+	lowBalanceWarningThreshold *float64
 	// Destination status for delivered outbound messages.
 	messagedLeadStatusId *string
 	// UTC timestamp when the resource was last modified, or null when it has not been updated.
@@ -547,6 +549,16 @@ func (m *OrganizationResponse) GetFieldDeserializers() map[string]func(i878a80d2
 		}
 		return nil
 	}
+	res["lowBalanceWarningThreshold"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetFloat64Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetLowBalanceWarningThreshold(val)
+		}
+		return nil
+	}
 	res["messagedLeadStatusId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -764,6 +776,12 @@ func (m *OrganizationResponse) GetId() *string {
 // returns a *bool when successful
 func (m *OrganizationResponse) GetIsDemo() *bool {
 	return m.isDemo
+}
+
+// GetLowBalanceWarningThreshold gets the lowBalanceWarningThreshold property value. Wallet balance in USD at or below which the organization receives a low-balance warning.
+// returns a *float64 when successful
+func (m *OrganizationResponse) GetLowBalanceWarningThreshold() *float64 {
+	return m.lowBalanceWarningThreshold
 }
 
 // GetMessagedLeadStatusId gets the messagedLeadStatusId property value. Destination status for delivered outbound messages.
@@ -1040,6 +1058,12 @@ func (m *OrganizationResponse) Serialize(writer i878a80d2330e89d26896388a3f487ee
 		}
 	}
 	{
+		err := writer.WriteFloat64Value("lowBalanceWarningThreshold", m.GetLowBalanceWarningThreshold())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("messagedLeadStatusId", m.GetMessagedLeadStatusId())
 		if err != nil {
 			return err
@@ -1306,6 +1330,11 @@ func (m *OrganizationResponse) SetIsDemo(value *bool) {
 	m.isDemo = value
 }
 
+// SetLowBalanceWarningThreshold sets the lowBalanceWarningThreshold property value. Wallet balance in USD at or below which the organization receives a low-balance warning.
+func (m *OrganizationResponse) SetLowBalanceWarningThreshold(value *float64) {
+	m.lowBalanceWarningThreshold = value
+}
+
 // SetMessagedLeadStatusId sets the messagedLeadStatusId property value. Destination status for delivered outbound messages.
 func (m *OrganizationResponse) SetMessagedLeadStatusId(value *string) {
 	m.messagedLeadStatusId = value
@@ -1426,6 +1455,7 @@ type OrganizationResponseable interface {
 	GetEnabled() *bool
 	GetId() *string
 	GetIsDemo() *bool
+	GetLowBalanceWarningThreshold() *float64
 	GetMessagedLeadStatusId() *string
 	GetModifiedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetName() *string
@@ -1471,6 +1501,7 @@ type OrganizationResponseable interface {
 	SetEnabled(value *bool)
 	SetId(value *string)
 	SetIsDemo(value *bool)
+	SetLowBalanceWarningThreshold(value *float64)
 	SetMessagedLeadStatusId(value *string)
 	SetModifiedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetName(value *string)

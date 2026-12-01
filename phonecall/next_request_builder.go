@@ -38,3 +38,9 @@ func NewNextRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371cb1
 	urlParams["request-raw-url"] = rawUrl
 	return NewNextRequestBuilderInternal(urlParams, requestAdapter)
 }
+
+// Mobile the mobile property
+// returns a *NextMobileRequestBuilder when successful
+func (m *NextRequestBuilder) Mobile() *NextMobileRequestBuilder {
+	return NewNextMobileRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
