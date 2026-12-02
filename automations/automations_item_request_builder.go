@@ -103,6 +103,12 @@ func (m *AutomationsItemRequestBuilder) Leads() *ItemLeadsRequestBuilder {
 	return NewItemLeadsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// Metrics the metrics property
+// returns a *ItemMetricsRequestBuilder when successful
+func (m *AutomationsItemRequestBuilder) Metrics() *ItemMetricsRequestBuilder {
+	return NewItemMetricsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // Put updates an automation for current-organization leads, changing triggers, message steps, routing, or active follow-up settings.
 // returns a AutomationResponseable when successful
 // returns a ProblemDetails error when the service returns a 400 status code

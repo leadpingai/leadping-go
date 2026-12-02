@@ -32,6 +32,10 @@ type ConversationResponse struct {
 	complianceStatus *string
 	// Summary schema for Leadping API current lead status change summary data used in dashboards and reports.
 	currentLeadStatus ConversationResponse_currentLeadStatusable
+	// Next scheduled change requiring fresh server eligibility for this live row.
+	eligibilityChangesAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	// Call filters satisfied by this live row regardless of its winning priority action.
+	eligibleCallActions i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
 	// Email address used to resolve the lead's avatar when available.
 	email *string
 	// Monotonic event boundary. Mark-read requests must send the version the reader observed.
@@ -82,6 +86,10 @@ type ConversationResponse struct {
 	outboundPhoneNumberOverrideId *string
 	// Extends an identifier-and-name resource reference with an optional string value used for display or selection metadata.
 	phoneNumber ConversationResponse_phoneNumberable
+	// The reason a conversation appears in the priority inbox.
+	priorityCallAction *int32
+	// The priorityCallAt property
+	priorityCallAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// The priorityLabel property
 	priorityLabel *string
 	// The priorityPreview property
@@ -171,6 +179,18 @@ func (m *ConversationResponse) GetComplianceStatus() *string {
 // returns a ConversationResponse_currentLeadStatusable when successful
 func (m *ConversationResponse) GetCurrentLeadStatus() ConversationResponse_currentLeadStatusable {
 	return m.currentLeadStatus
+}
+
+// GetEligibilityChangesAt gets the eligibilityChangesAt property value. Next scheduled change requiring fresh server eligibility for this live row.
+// returns a *Time when successful
+func (m *ConversationResponse) GetEligibilityChangesAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
+	return m.eligibilityChangesAt
+}
+
+// GetEligibleCallActions gets the eligibleCallActions property value. Call filters satisfied by this live row regardless of its winning priority action.
+// returns a UntypedNodeable when successful
+func (m *ConversationResponse) GetEligibleCallActions() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+	return m.eligibleCallActions
 }
 
 // GetEmail gets the email property value. Email address used to resolve the lead's avatar when available.
@@ -286,6 +306,26 @@ func (m *ConversationResponse) GetFieldDeserializers() map[string]func(i878a80d2
 		}
 		if val != nil {
 			m.SetCurrentLeadStatus(val.(ConversationResponse_currentLeadStatusable))
+		}
+		return nil
+	}
+	res["eligibilityChangesAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetTimeValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetEligibilityChangesAt(val)
+		}
+		return nil
+	}
+	res["eligibleCallActions"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetEligibleCallActions(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
 		}
 		return nil
 	}
@@ -539,6 +579,26 @@ func (m *ConversationResponse) GetFieldDeserializers() map[string]func(i878a80d2
 		}
 		return nil
 	}
+	res["priorityCallAction"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetInt32Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPriorityCallAction(val)
+		}
+		return nil
+	}
+	res["priorityCallAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetTimeValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPriorityCallAt(val)
+		}
+		return nil
+	}
 	res["priorityLabel"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -730,6 +790,18 @@ func (m *ConversationResponse) GetPhoneNumber() ConversationResponse_phoneNumber
 	return m.phoneNumber
 }
 
+// GetPriorityCallAction gets the priorityCallAction property value. The reason a conversation appears in the priority inbox.
+// returns a *int32 when successful
+func (m *ConversationResponse) GetPriorityCallAction() *int32 {
+	return m.priorityCallAction
+}
+
+// GetPriorityCallAt gets the priorityCallAt property value. The priorityCallAt property
+// returns a *Time when successful
+func (m *ConversationResponse) GetPriorityCallAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
+	return m.priorityCallAt
+}
+
 // GetPriorityLabel gets the priorityLabel property value. The priorityLabel property
 // returns a *string when successful
 func (m *ConversationResponse) GetPriorityLabel() *string {
@@ -818,6 +890,18 @@ func (m *ConversationResponse) Serialize(writer i878a80d2330e89d26896388a3f487ee
 	}
 	{
 		err := writer.WriteObjectValue("currentLeadStatus", m.GetCurrentLeadStatus())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteTimeValue("eligibilityChangesAt", m.GetEligibilityChangesAt())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("eligibleCallActions", m.GetEligibleCallActions())
 		if err != nil {
 			return err
 		}
@@ -973,6 +1057,18 @@ func (m *ConversationResponse) Serialize(writer i878a80d2330e89d26896388a3f487ee
 		}
 	}
 	{
+		err := writer.WriteInt32Value("priorityCallAction", m.GetPriorityCallAction())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteTimeValue("priorityCallAt", m.GetPriorityCallAt())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("priorityLabel", m.GetPriorityLabel())
 		if err != nil {
 			return err
@@ -1065,6 +1161,16 @@ func (m *ConversationResponse) SetComplianceStatus(value *string) {
 // SetCurrentLeadStatus sets the currentLeadStatus property value. Summary schema for Leadping API current lead status change summary data used in dashboards and reports.
 func (m *ConversationResponse) SetCurrentLeadStatus(value ConversationResponse_currentLeadStatusable) {
 	m.currentLeadStatus = value
+}
+
+// SetEligibilityChangesAt sets the eligibilityChangesAt property value. Next scheduled change requiring fresh server eligibility for this live row.
+func (m *ConversationResponse) SetEligibilityChangesAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
+	m.eligibilityChangesAt = value
+}
+
+// SetEligibleCallActions sets the eligibleCallActions property value. Call filters satisfied by this live row regardless of its winning priority action.
+func (m *ConversationResponse) SetEligibleCallActions(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+	m.eligibleCallActions = value
 }
 
 // SetEmail sets the email property value. Email address used to resolve the lead's avatar when available.
@@ -1192,6 +1298,16 @@ func (m *ConversationResponse) SetPhoneNumber(value ConversationResponse_phoneNu
 	m.phoneNumber = value
 }
 
+// SetPriorityCallAction sets the priorityCallAction property value. The reason a conversation appears in the priority inbox.
+func (m *ConversationResponse) SetPriorityCallAction(value *int32) {
+	m.priorityCallAction = value
+}
+
+// SetPriorityCallAt sets the priorityCallAt property value. The priorityCallAt property
+func (m *ConversationResponse) SetPriorityCallAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
+	m.priorityCallAt = value
+}
+
 // SetPriorityLabel sets the priorityLabel property value. The priorityLabel property
 func (m *ConversationResponse) SetPriorityLabel(value *string) {
 	m.priorityLabel = value
@@ -1230,6 +1346,8 @@ type ConversationResponseable interface {
 	GetCanTextNow() *bool
 	GetComplianceStatus() *string
 	GetCurrentLeadStatus() ConversationResponse_currentLeadStatusable
+	GetEligibilityChangesAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	GetEligibleCallActions() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
 	GetEmail() *string
 	GetEventVersion() *int64
 	GetFirstName() *string
@@ -1255,6 +1373,8 @@ type ConversationResponseable interface {
 	GetNextStep() *string
 	GetOutboundPhoneNumberOverrideId() *string
 	GetPhoneNumber() ConversationResponse_phoneNumberable
+	GetPriorityCallAction() *int32
+	GetPriorityCallAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetPriorityLabel() *string
 	GetPriorityPreview() *string
 	GetReplyVersion() *int64
@@ -1270,6 +1390,8 @@ type ConversationResponseable interface {
 	SetCanTextNow(value *bool)
 	SetComplianceStatus(value *string)
 	SetCurrentLeadStatus(value ConversationResponse_currentLeadStatusable)
+	SetEligibilityChangesAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
+	SetEligibleCallActions(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
 	SetEmail(value *string)
 	SetEventVersion(value *int64)
 	SetFirstName(value *string)
@@ -1295,6 +1417,8 @@ type ConversationResponseable interface {
 	SetNextStep(value *string)
 	SetOutboundPhoneNumberOverrideId(value *string)
 	SetPhoneNumber(value ConversationResponse_phoneNumberable)
+	SetPriorityCallAction(value *int32)
+	SetPriorityCallAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetPriorityLabel(value *string)
 	SetPriorityPreview(value *string)
 	SetReplyVersion(value *int64)

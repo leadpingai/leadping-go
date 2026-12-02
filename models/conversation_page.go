@@ -13,10 +13,14 @@ type ConversationPage struct {
 	additionalData map[string]any
 	// The continuationToken property
 	continuationToken *string
+	// Time until a scheduled eligibility change, excluding periodic score re-ranking.
+	eligibilityRefreshAfter *string
 	// The items property
 	items []ConversationResponseable
 	// Visible unanswered conversations, capped at ReplyCountDisplayLimit + 1. Included on request.
 	needsReplyCount *int32
+	// The authorized conversation IDs included in the capped reply count.
+	needsReplyIds []string
 	// The pageSize property
 	pageSize *int32
 	// Time remaining until a scheduled action or contact window could change this page, measured on the server.
@@ -52,6 +56,12 @@ func (m *ConversationPage) GetContinuationToken() *string {
 	return m.continuationToken
 }
 
+// GetEligibilityRefreshAfter gets the eligibilityRefreshAfter property value. Time until a scheduled eligibility change, excluding periodic score re-ranking.
+// returns a *string when successful
+func (m *ConversationPage) GetEligibilityRefreshAfter() *string {
+	return m.eligibilityRefreshAfter
+}
+
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *ConversationPage) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
@@ -63,6 +73,16 @@ func (m *ConversationPage) GetFieldDeserializers() map[string]func(i878a80d2330e
 		}
 		if val != nil {
 			m.SetContinuationToken(val)
+		}
+		return nil
+	}
+	res["eligibilityRefreshAfter"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetEligibilityRefreshAfter(val)
 		}
 		return nil
 	}
@@ -89,6 +109,22 @@ func (m *ConversationPage) GetFieldDeserializers() map[string]func(i878a80d2330e
 		}
 		if val != nil {
 			m.SetNeedsReplyCount(val)
+		}
+		return nil
+	}
+	res["needsReplyIds"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfPrimitiveValues("string")
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]string, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = *(v.(*string))
+				}
+			}
+			m.SetNeedsReplyIds(res)
 		}
 		return nil
 	}
@@ -147,6 +183,12 @@ func (m *ConversationPage) GetNeedsReplyCount() *int32 {
 	return m.needsReplyCount
 }
 
+// GetNeedsReplyIds gets the needsReplyIds property value. The authorized conversation IDs included in the capped reply count.
+// returns a []string when successful
+func (m *ConversationPage) GetNeedsReplyIds() []string {
+	return m.needsReplyIds
+}
+
 // GetPageSize gets the pageSize property value. The pageSize property
 // returns a *int32 when successful
 func (m *ConversationPage) GetPageSize() *int32 {
@@ -179,6 +221,12 @@ func (m *ConversationPage) Serialize(writer i878a80d2330e89d26896388a3f487eef27b
 			return err
 		}
 	}
+	{
+		err := writer.WriteStringValue("eligibilityRefreshAfter", m.GetEligibilityRefreshAfter())
+		if err != nil {
+			return err
+		}
+	}
 	if m.GetItems() != nil {
 		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetItems()))
 		for i, v := range m.GetItems() {
@@ -193,6 +241,12 @@ func (m *ConversationPage) Serialize(writer i878a80d2330e89d26896388a3f487eef27b
 	}
 	{
 		err := writer.WriteInt32Value("needsReplyCount", m.GetNeedsReplyCount())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetNeedsReplyIds() != nil {
+		err := writer.WriteCollectionOfStringValues("needsReplyIds", m.GetNeedsReplyIds())
 		if err != nil {
 			return err
 		}
@@ -240,6 +294,11 @@ func (m *ConversationPage) SetContinuationToken(value *string) {
 	m.continuationToken = value
 }
 
+// SetEligibilityRefreshAfter sets the eligibilityRefreshAfter property value. Time until a scheduled eligibility change, excluding periodic score re-ranking.
+func (m *ConversationPage) SetEligibilityRefreshAfter(value *string) {
+	m.eligibilityRefreshAfter = value
+}
+
 // SetItems sets the items property value. The items property
 func (m *ConversationPage) SetItems(value []ConversationResponseable) {
 	m.items = value
@@ -248,6 +307,11 @@ func (m *ConversationPage) SetItems(value []ConversationResponseable) {
 // SetNeedsReplyCount sets the needsReplyCount property value. Visible unanswered conversations, capped at ReplyCountDisplayLimit + 1. Included on request.
 func (m *ConversationPage) SetNeedsReplyCount(value *int32) {
 	m.needsReplyCount = value
+}
+
+// SetNeedsReplyIds sets the needsReplyIds property value. The authorized conversation IDs included in the capped reply count.
+func (m *ConversationPage) SetNeedsReplyIds(value []string) {
+	m.needsReplyIds = value
 }
 
 // SetPageSize sets the pageSize property value. The pageSize property
@@ -274,15 +338,19 @@ type ConversationPageable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetContinuationToken() *string
+	GetEligibilityRefreshAfter() *string
 	GetItems() []ConversationResponseable
 	GetNeedsReplyCount() *int32
+	GetNeedsReplyIds() []string
 	GetPageSize() *int32
 	GetRefreshAfter() *string
 	GetSelectedConversation() ConversationPage_selectedConversationable
 	GetTotalCount() *int32
 	SetContinuationToken(value *string)
+	SetEligibilityRefreshAfter(value *string)
 	SetItems(value []ConversationResponseable)
 	SetNeedsReplyCount(value *int32)
+	SetNeedsReplyIds(value []string)
 	SetPageSize(value *int32)
 	SetRefreshAfter(value *string)
 	SetSelectedConversation(value ConversationPage_selectedConversationable)
