@@ -16,10 +16,14 @@ type MyRequestBuilder struct {
 
 // MyRequestBuilderPostQueryParameters lists the current user's lead conversations with paging and sorting for inbox views, recent follow-up, and communication history.
 type MyRequestBuilderPostQueryParameters struct {
+	// Restricts conversations to this evaluated inbox action.
+	Action *string "uriparametername:\"action\""
 	// Optional filter selecting active, archived, or all lead conversations.
 	ArchiveFilter *string "uriparametername:\"archiveFilter\""
 	// Whether to include only conversations where calling is available.
 	Contactable *bool "uriparametername:\"contactable\""
+	// Groups the queue by inbox action before paging.
+	GroupByAction *bool "uriparametername:\"groupByAction\""
 	// Orders the full filtered inbox by the next action before paging.
 	Priority *bool "uriparametername:\"priority\""
 	// Optional selected thread to include when it still matches the priority inbox.
@@ -31,7 +35,7 @@ type MyRequestBuilderPostQueryParameters struct {
 // NewMyRequestBuilderInternal instantiates a new MyRequestBuilder and sets the default values.
 func NewMyRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *MyRequestBuilder {
 	m := &MyRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/conversations/my{?archiveFilter*,contactable*,priority*,selectedConversationId*,textingAvailable*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/conversations/my{?action*,archiveFilter*,contactable*,groupByAction*,priority*,selectedConversationId*,textingAvailable*}", pathParameters),
 	}
 	return m
 }
