@@ -15,7 +15,7 @@ type SpendLimitsRequest struct {
 	callingLimit *float64
 	// Calendar period for an organization channel budget, in UTC.
 	callingPeriod *SpendPeriod
-	// Daily usage budget in USD for the UTC calendar day. Null removes the limit; zero stops new paid usage.
+	// Daily usage budget in USD for the organization’s local calendar day. Null removes the limit; zero stops new paid usage.
 	dailyLimit *float64
 	// Monthly usage budget in USD for the UTC calendar month. Null removes the limit; zero stops new paid usage.
 	monthlyLimit *float64
@@ -56,7 +56,7 @@ func (m *SpendLimitsRequest) GetCallingPeriod() *SpendPeriod {
 	return m.callingPeriod
 }
 
-// GetDailyLimit gets the dailyLimit property value. Daily usage budget in USD for the UTC calendar day. Null removes the limit; zero stops new paid usage.
+// GetDailyLimit gets the dailyLimit property value. Daily usage budget in USD for the organization’s local calendar day. Null removes the limit; zero stops new paid usage.
 // returns a *float64 when successful
 func (m *SpendLimitsRequest) GetDailyLimit() *float64 {
 	return m.dailyLimit
@@ -211,7 +211,7 @@ func (m *SpendLimitsRequest) SetCallingPeriod(value *SpendPeriod) {
 	m.callingPeriod = value
 }
 
-// SetDailyLimit sets the dailyLimit property value. Daily usage budget in USD for the UTC calendar day. Null removes the limit; zero stops new paid usage.
+// SetDailyLimit sets the dailyLimit property value. Daily usage budget in USD for the organization’s local calendar day. Null removes the limit; zero stops new paid usage.
 func (m *SpendLimitsRequest) SetDailyLimit(value *float64) {
 	m.dailyLimit = value
 }

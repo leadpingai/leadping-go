@@ -12,6 +12,8 @@ import (
 type AutomationSmsDeliveryRecord struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
+	// The conversationId property
+	conversationId *string
 	// Machine-readable delivery failure code.
 	errorCode *string
 	// UTC time of the next automatic delivery retry, if any.
@@ -47,6 +49,12 @@ func (m *AutomationSmsDeliveryRecord) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
+// GetConversationId gets the conversationId property value. The conversationId property
+// returns a *string when successful
+func (m *AutomationSmsDeliveryRecord) GetConversationId() *string {
+	return m.conversationId
+}
+
 // GetErrorCode gets the errorCode property value. Machine-readable delivery failure code.
 // returns a *string when successful
 func (m *AutomationSmsDeliveryRecord) GetErrorCode() *string {
@@ -57,6 +65,16 @@ func (m *AutomationSmsDeliveryRecord) GetErrorCode() *string {
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *AutomationSmsDeliveryRecord) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+	res["conversationId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetConversationId(val)
+		}
+		return nil
+	}
 	res["errorCode"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -169,6 +187,12 @@ func (m *AutomationSmsDeliveryRecord) GetSummary() *string {
 // Serialize serializes information the current object
 func (m *AutomationSmsDeliveryRecord) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
+		err := writer.WriteStringValue("conversationId", m.GetConversationId())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("errorCode", m.GetErrorCode())
 		if err != nil {
 			return err
@@ -225,6 +249,11 @@ func (m *AutomationSmsDeliveryRecord) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
+// SetConversationId sets the conversationId property value. The conversationId property
+func (m *AutomationSmsDeliveryRecord) SetConversationId(value *string) {
+	m.conversationId = value
+}
+
 // SetErrorCode sets the errorCode property value. Machine-readable delivery failure code.
 func (m *AutomationSmsDeliveryRecord) SetErrorCode(value *string) {
 	m.errorCode = value
@@ -263,6 +292,7 @@ func (m *AutomationSmsDeliveryRecord) SetSummary(value *string) {
 type AutomationSmsDeliveryRecordable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetConversationId() *string
 	GetErrorCode() *string
 	GetNextRetryAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetReason() *string
@@ -270,6 +300,7 @@ type AutomationSmsDeliveryRecordable interface {
 	GetSmsEventId() *string
 	GetStatus() *AutomationSmsDeliveryRecord_status
 	GetSummary() *string
+	SetConversationId(value *string)
 	SetErrorCode(value *string)
 	SetNextRetryAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetReason(value *string)

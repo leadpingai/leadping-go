@@ -8,7 +8,7 @@ import (
 	i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e "time"
 )
 
-// SpendLimitsResponse uTC calendar usage budgets, settled spend, and pending usage reservations in USD.
+// SpendLimitsResponse calendar usage budgets, settled spend, and pending usage reservations in USD.
 type SpendLimitsResponse struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
@@ -20,9 +20,9 @@ type SpendLimitsResponse struct {
 	callingUsed *float64
 	// Daily usage budget in USD. Null means no daily limit; zero stops new paid usage.
 	dailyLimit *float64
-	// UTC timestamp when the next calendar day begins and daily spending resets.
+	// UTC timestamp when the organization’s next local calendar day begins and daily spending resets.
 	dailyResetsAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
-	// Settled usage spending in USD for the current UTC calendar day.
+	// Settled usage spending in USD for the organization’s current local calendar day.
 	dailySpent *float64
 	// Monthly usage budget in USD. Null means no monthly limit; zero stops new paid usage.
 	monthlyLimit *float64
@@ -38,6 +38,10 @@ type SpendLimitsResponse struct {
 	textingPeriod *SpendPeriod
 	// Settled texting charges this period plus pending texting reservations.
 	textingUsed *float64
+	// The timeZoneId property
+	timeZoneId *string
+	// The weeklyResetsAt property
+	weeklyResetsAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 }
 
 // NewSpendLimitsResponse instantiates a new SpendLimitsResponse and sets the default values.
@@ -83,13 +87,13 @@ func (m *SpendLimitsResponse) GetDailyLimit() *float64 {
 	return m.dailyLimit
 }
 
-// GetDailyResetsAt gets the dailyResetsAt property value. UTC timestamp when the next calendar day begins and daily spending resets.
+// GetDailyResetsAt gets the dailyResetsAt property value. UTC timestamp when the organization’s next local calendar day begins and daily spending resets.
 // returns a *Time when successful
 func (m *SpendLimitsResponse) GetDailyResetsAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.dailyResetsAt
 }
 
-// GetDailySpent gets the dailySpent property value. Settled usage spending in USD for the current UTC calendar day.
+// GetDailySpent gets the dailySpent property value. Settled usage spending in USD for the organization’s current local calendar day.
 // returns a *float64 when successful
 func (m *SpendLimitsResponse) GetDailySpent() *float64 {
 	return m.dailySpent
@@ -229,6 +233,26 @@ func (m *SpendLimitsResponse) GetFieldDeserializers() map[string]func(i878a80d23
 		}
 		return nil
 	}
+	res["timeZoneId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTimeZoneId(val)
+		}
+		return nil
+	}
+	res["weeklyResetsAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetTimeValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetWeeklyResetsAt(val)
+		}
+		return nil
+	}
 	return res
 }
 
@@ -272,6 +296,18 @@ func (m *SpendLimitsResponse) GetTextingPeriod() *SpendPeriod {
 // returns a *float64 when successful
 func (m *SpendLimitsResponse) GetTextingUsed() *float64 {
 	return m.textingUsed
+}
+
+// GetTimeZoneId gets the timeZoneId property value. The timeZoneId property
+// returns a *string when successful
+func (m *SpendLimitsResponse) GetTimeZoneId() *string {
+	return m.timeZoneId
+}
+
+// GetWeeklyResetsAt gets the weeklyResetsAt property value. The weeklyResetsAt property
+// returns a *Time when successful
+func (m *SpendLimitsResponse) GetWeeklyResetsAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
+	return m.weeklyResetsAt
 }
 
 // Serialize serializes information the current object
@@ -357,6 +393,18 @@ func (m *SpendLimitsResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef
 		}
 	}
 	{
+		err := writer.WriteStringValue("timeZoneId", m.GetTimeZoneId())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteTimeValue("weeklyResetsAt", m.GetWeeklyResetsAt())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteAdditionalData(m.GetAdditionalData())
 		if err != nil {
 			return err
@@ -390,12 +438,12 @@ func (m *SpendLimitsResponse) SetDailyLimit(value *float64) {
 	m.dailyLimit = value
 }
 
-// SetDailyResetsAt sets the dailyResetsAt property value. UTC timestamp when the next calendar day begins and daily spending resets.
+// SetDailyResetsAt sets the dailyResetsAt property value. UTC timestamp when the organization’s next local calendar day begins and daily spending resets.
 func (m *SpendLimitsResponse) SetDailyResetsAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.dailyResetsAt = value
 }
 
-// SetDailySpent sets the dailySpent property value. Settled usage spending in USD for the current UTC calendar day.
+// SetDailySpent sets the dailySpent property value. Settled usage spending in USD for the organization’s current local calendar day.
 func (m *SpendLimitsResponse) SetDailySpent(value *float64) {
 	m.dailySpent = value
 }
@@ -435,6 +483,16 @@ func (m *SpendLimitsResponse) SetTextingUsed(value *float64) {
 	m.textingUsed = value
 }
 
+// SetTimeZoneId sets the timeZoneId property value. The timeZoneId property
+func (m *SpendLimitsResponse) SetTimeZoneId(value *string) {
+	m.timeZoneId = value
+}
+
+// SetWeeklyResetsAt sets the weeklyResetsAt property value. The weeklyResetsAt property
+func (m *SpendLimitsResponse) SetWeeklyResetsAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
+	m.weeklyResetsAt = value
+}
+
 type SpendLimitsResponseable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
@@ -451,6 +509,8 @@ type SpendLimitsResponseable interface {
 	GetTextingLimit() *float64
 	GetTextingPeriod() *SpendPeriod
 	GetTextingUsed() *float64
+	GetTimeZoneId() *string
+	GetWeeklyResetsAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	SetCallingLimit(value *float64)
 	SetCallingPeriod(value *SpendPeriod)
 	SetCallingUsed(value *float64)
@@ -464,4 +524,6 @@ type SpendLimitsResponseable interface {
 	SetTextingLimit(value *float64)
 	SetTextingPeriod(value *SpendPeriod)
 	SetTextingUsed(value *float64)
+	SetTimeZoneId(value *string)
+	SetWeeklyResetsAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 }

@@ -18,6 +18,8 @@ type ConversationResponse struct {
 	archivedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// Defines why a lead was removed from the active working pipeline.
 	archiveReason *int32
+	// The reason a conversation appears in the priority inbox.
+	assignedInboxAction *int32
 	// The lead assignee used for inbox audience selection.
 	assignedToUserId *string
 	// Optional profile image URL explicitly associated with the lead.
@@ -46,6 +48,8 @@ type ConversationResponse struct {
 	id *string
 	// The reason a conversation appears in the priority inbox.
 	inboxAction *int32
+	// The inboxActionAssignedAt property
+	inboxActionAssignedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// Customer reply time, due time, or request time explaining the action.
 	inboxActionAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// Indicates whether the Leadping conversation has been archived.
@@ -137,6 +141,12 @@ func (m *ConversationResponse) GetArchivedAt() *i336074805fc853987abe6f7fe3ad97a
 // returns a *int32 when successful
 func (m *ConversationResponse) GetArchiveReason() *int32 {
 	return m.archiveReason
+}
+
+// GetAssignedInboxAction gets the assignedInboxAction property value. The reason a conversation appears in the priority inbox.
+// returns a *int32 when successful
+func (m *ConversationResponse) GetAssignedInboxAction() *int32 {
+	return m.assignedInboxAction
 }
 
 // GetAssignedToUserId gets the assignedToUserId property value. The lead assignee used for inbox audience selection.
@@ -236,6 +246,16 @@ func (m *ConversationResponse) GetFieldDeserializers() map[string]func(i878a80d2
 		}
 		if val != nil {
 			m.SetArchiveReason(val)
+		}
+		return nil
+	}
+	res["assignedInboxAction"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetInt32Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetAssignedInboxAction(val)
 		}
 		return nil
 	}
@@ -382,6 +402,16 @@ func (m *ConversationResponse) GetFieldDeserializers() map[string]func(i878a80d2
 		}
 		if val != nil {
 			m.SetInboxAction(val)
+		}
+		return nil
+	}
+	res["inboxActionAssignedAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetTimeValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetInboxActionAssignedAt(val)
 		}
 		return nil
 	}
@@ -676,6 +706,12 @@ func (m *ConversationResponse) GetInboxAction() *int32 {
 	return m.inboxAction
 }
 
+// GetInboxActionAssignedAt gets the inboxActionAssignedAt property value. The inboxActionAssignedAt property
+// returns a *Time when successful
+func (m *ConversationResponse) GetInboxActionAssignedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
+	return m.inboxActionAssignedAt
+}
+
 // GetInboxActionAt gets the inboxActionAt property value. Customer reply time, due time, or request time explaining the action.
 // returns a *Time when successful
 func (m *ConversationResponse) GetInboxActionAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
@@ -859,6 +895,12 @@ func (m *ConversationResponse) Serialize(writer i878a80d2330e89d26896388a3f487ee
 		}
 	}
 	{
+		err := writer.WriteInt32Value("assignedInboxAction", m.GetAssignedInboxAction())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("assignedToUserId", m.GetAssignedToUserId())
 		if err != nil {
 			return err
@@ -938,6 +980,12 @@ func (m *ConversationResponse) Serialize(writer i878a80d2330e89d26896388a3f487ee
 	}
 	{
 		err := writer.WriteInt32Value("inboxAction", m.GetInboxAction())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteTimeValue("inboxActionAssignedAt", m.GetInboxActionAssignedAt())
 		if err != nil {
 			return err
 		}
@@ -1134,6 +1182,11 @@ func (m *ConversationResponse) SetArchiveReason(value *int32) {
 	m.archiveReason = value
 }
 
+// SetAssignedInboxAction sets the assignedInboxAction property value. The reason a conversation appears in the priority inbox.
+func (m *ConversationResponse) SetAssignedInboxAction(value *int32) {
+	m.assignedInboxAction = value
+}
+
 // SetAssignedToUserId sets the assignedToUserId property value. The lead assignee used for inbox audience selection.
 func (m *ConversationResponse) SetAssignedToUserId(value *string) {
 	m.assignedToUserId = value
@@ -1202,6 +1255,11 @@ func (m *ConversationResponse) SetId(value *string) {
 // SetInboxAction sets the inboxAction property value. The reason a conversation appears in the priority inbox.
 func (m *ConversationResponse) SetInboxAction(value *int32) {
 	m.inboxAction = value
+}
+
+// SetInboxActionAssignedAt sets the inboxActionAssignedAt property value. The inboxActionAssignedAt property
+func (m *ConversationResponse) SetInboxActionAssignedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
+	m.inboxActionAssignedAt = value
 }
 
 // SetInboxActionAt sets the inboxActionAt property value. Customer reply time, due time, or request time explaining the action.
@@ -1345,6 +1403,7 @@ type ConversationResponseable interface {
 	GetActiveOutboundPhoneNumberId() *string
 	GetArchivedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetArchiveReason() *int32
+	GetAssignedInboxAction() *int32
 	GetAssignedToUserId() *string
 	GetAvatarUrl() *string
 	GetCallRetryAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
@@ -1359,6 +1418,7 @@ type ConversationResponseable interface {
 	GetFirstName() *string
 	GetId() *string
 	GetInboxAction() *int32
+	GetInboxActionAssignedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetInboxActionAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetIsArchived() *bool
 	GetIsDemo() *bool
@@ -1389,6 +1449,7 @@ type ConversationResponseable interface {
 	SetActiveOutboundPhoneNumberId(value *string)
 	SetArchivedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetArchiveReason(value *int32)
+	SetAssignedInboxAction(value *int32)
 	SetAssignedToUserId(value *string)
 	SetAvatarUrl(value *string)
 	SetCallRetryAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
@@ -1403,6 +1464,7 @@ type ConversationResponseable interface {
 	SetFirstName(value *string)
 	SetId(value *string)
 	SetInboxAction(value *int32)
+	SetInboxActionAssignedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetInboxActionAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetIsArchived(value *bool)
 	SetIsDemo(value *bool)

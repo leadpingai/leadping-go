@@ -18,6 +18,8 @@ type AutomationRunRecord struct {
 	automationId *string
 	// Persisted origin of an automation run and the events produced by its actions.
 	automationLineage AutomationRunRecord_automationLineageable
+	// The awaitingSmsReply property
+	awaitingSmsReply *bool
 	// UTC timestamp when processing completed for this automation run record.
 	completedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// Results of condition nodes already visited by this run, preserved across waits and retries.
@@ -36,6 +38,8 @@ type AutomationRunRecord struct {
 	organizationId *string
 	// Number of processing attempts made for this workflow or delivery request.
 	processingAttempts *int32
+	// The replyConversationId property
+	replyConversationId *string
 	// The replyEventId property
 	replyEventId *string
 	// Human-readable reason explaining why Leadping skipped this automation run.
@@ -87,6 +91,12 @@ func (m *AutomationRunRecord) GetAutomationId() *string {
 // returns a AutomationRunRecord_automationLineageable when successful
 func (m *AutomationRunRecord) GetAutomationLineage() AutomationRunRecord_automationLineageable {
 	return m.automationLineage
+}
+
+// GetAwaitingSmsReply gets the awaitingSmsReply property value. The awaitingSmsReply property
+// returns a *bool when successful
+func (m *AutomationRunRecord) GetAwaitingSmsReply() *bool {
+	return m.awaitingSmsReply
 }
 
 // GetCompletedAt gets the completedAt property value. UTC timestamp when processing completed for this automation run record.
@@ -150,6 +160,16 @@ func (m *AutomationRunRecord) GetFieldDeserializers() map[string]func(i878a80d23
 		}
 		if val != nil {
 			m.SetAutomationLineage(val.(AutomationRunRecord_automationLineageable))
+		}
+		return nil
+	}
+	res["awaitingSmsReply"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetAwaitingSmsReply(val)
 		}
 		return nil
 	}
@@ -240,6 +260,16 @@ func (m *AutomationRunRecord) GetFieldDeserializers() map[string]func(i878a80d23
 		}
 		if val != nil {
 			m.SetProcessingAttempts(val)
+		}
+		return nil
+	}
+	res["replyConversationId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetReplyConversationId(val)
 		}
 		return nil
 	}
@@ -346,6 +376,12 @@ func (m *AutomationRunRecord) GetProcessingAttempts() *int32 {
 	return m.processingAttempts
 }
 
+// GetReplyConversationId gets the replyConversationId property value. The replyConversationId property
+// returns a *string when successful
+func (m *AutomationRunRecord) GetReplyConversationId() *string {
+	return m.replyConversationId
+}
+
 // GetReplyEventId gets the replyEventId property value. The replyEventId property
 // returns a *string when successful
 func (m *AutomationRunRecord) GetReplyEventId() *string {
@@ -415,6 +451,12 @@ func (m *AutomationRunRecord) Serialize(writer i878a80d2330e89d26896388a3f487eef
 		}
 	}
 	{
+		err := writer.WriteBoolValue("awaitingSmsReply", m.GetAwaitingSmsReply())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteTimeValue("completedAt", m.GetCompletedAt())
 		if err != nil {
 			return err
@@ -464,6 +506,12 @@ func (m *AutomationRunRecord) Serialize(writer i878a80d2330e89d26896388a3f487eef
 	}
 	{
 		err := writer.WriteInt32Value("processingAttempts", m.GetProcessingAttempts())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("replyConversationId", m.GetReplyConversationId())
 		if err != nil {
 			return err
 		}
@@ -539,6 +587,11 @@ func (m *AutomationRunRecord) SetAutomationLineage(value AutomationRunRecord_aut
 	m.automationLineage = value
 }
 
+// SetAwaitingSmsReply sets the awaitingSmsReply property value. The awaitingSmsReply property
+func (m *AutomationRunRecord) SetAwaitingSmsReply(value *bool) {
+	m.awaitingSmsReply = value
+}
+
 // SetCompletedAt sets the completedAt property value. UTC timestamp when processing completed for this automation run record.
 func (m *AutomationRunRecord) SetCompletedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.completedAt = value
@@ -584,6 +637,11 @@ func (m *AutomationRunRecord) SetProcessingAttempts(value *int32) {
 	m.processingAttempts = value
 }
 
+// SetReplyConversationId sets the replyConversationId property value. The replyConversationId property
+func (m *AutomationRunRecord) SetReplyConversationId(value *string) {
+	m.replyConversationId = value
+}
+
 // SetReplyEventId sets the replyEventId property value. The replyEventId property
 func (m *AutomationRunRecord) SetReplyEventId(value *string) {
 	m.replyEventId = value
@@ -625,6 +683,7 @@ type AutomationRunRecordable interface {
 	GetActions() []AutomationActionRunRecordable
 	GetAutomationId() *string
 	GetAutomationLineage() AutomationRunRecord_automationLineageable
+	GetAwaitingSmsReply() *bool
 	GetCompletedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetConditionResults() AutomationRunRecord_conditionResultsable
 	GetExecutionMode() *string
@@ -634,6 +693,7 @@ type AutomationRunRecordable interface {
 	GetLeadId() *string
 	GetOrganizationId() *string
 	GetProcessingAttempts() *int32
+	GetReplyConversationId() *string
 	GetReplyEventId() *string
 	GetSkippedReason() *string
 	GetStartedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
@@ -644,6 +704,7 @@ type AutomationRunRecordable interface {
 	SetActions(value []AutomationActionRunRecordable)
 	SetAutomationId(value *string)
 	SetAutomationLineage(value AutomationRunRecord_automationLineageable)
+	SetAwaitingSmsReply(value *bool)
 	SetCompletedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetConditionResults(value AutomationRunRecord_conditionResultsable)
 	SetExecutionMode(value *string)
@@ -653,6 +714,7 @@ type AutomationRunRecordable interface {
 	SetLeadId(value *string)
 	SetOrganizationId(value *string)
 	SetProcessingAttempts(value *int32)
+	SetReplyConversationId(value *string)
 	SetReplyEventId(value *string)
 	SetSkippedReason(value *string)
 	SetStartedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
