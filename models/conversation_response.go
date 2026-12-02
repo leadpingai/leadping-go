@@ -35,7 +35,7 @@ type ConversationResponse struct {
 	// Next scheduled change requiring fresh server eligibility for this live row.
 	eligibilityChangesAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// Call filters satisfied by this live row regardless of its winning priority action.
-	eligibleCallActions i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	eligibleCallActions []int32
 	// Email address used to resolve the lead's avatar when available.
 	email *string
 	// Monotonic event boundary. Mark-read requests must send the version the reader observed.
@@ -188,8 +188,8 @@ func (m *ConversationResponse) GetEligibilityChangesAt() *i336074805fc853987abe6
 }
 
 // GetEligibleCallActions gets the eligibleCallActions property value. Call filters satisfied by this live row regardless of its winning priority action.
-// returns a UntypedNodeable when successful
-func (m *ConversationResponse) GetEligibleCallActions() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a []int32 when successful
+func (m *ConversationResponse) GetEligibleCallActions() []int32 {
 	return m.eligibleCallActions
 }
 
@@ -320,12 +320,18 @@ func (m *ConversationResponse) GetFieldDeserializers() map[string]func(i878a80d2
 		return nil
 	}
 	res["eligibleCallActions"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetCollectionOfPrimitiveValues("int32")
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetEligibleCallActions(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			res := make([]int32, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = *(v.(*int32))
+				}
+			}
+			m.SetEligibleCallActions(res)
 		}
 		return nil
 	}
@@ -900,8 +906,8 @@ func (m *ConversationResponse) Serialize(writer i878a80d2330e89d26896388a3f487ee
 			return err
 		}
 	}
-	{
-		err := writer.WriteObjectValue("eligibleCallActions", m.GetEligibleCallActions())
+	if m.GetEligibleCallActions() != nil {
+		err := writer.WriteCollectionOfInt32Values("eligibleCallActions", m.GetEligibleCallActions())
 		if err != nil {
 			return err
 		}
@@ -1169,7 +1175,7 @@ func (m *ConversationResponse) SetEligibilityChangesAt(value *i336074805fc853987
 }
 
 // SetEligibleCallActions sets the eligibleCallActions property value. Call filters satisfied by this live row regardless of its winning priority action.
-func (m *ConversationResponse) SetEligibleCallActions(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *ConversationResponse) SetEligibleCallActions(value []int32) {
 	m.eligibleCallActions = value
 }
 
@@ -1347,7 +1353,7 @@ type ConversationResponseable interface {
 	GetComplianceStatus() *string
 	GetCurrentLeadStatus() ConversationResponse_currentLeadStatusable
 	GetEligibilityChangesAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
-	GetEligibleCallActions() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetEligibleCallActions() []int32
 	GetEmail() *string
 	GetEventVersion() *int64
 	GetFirstName() *string
@@ -1391,7 +1397,7 @@ type ConversationResponseable interface {
 	SetComplianceStatus(value *string)
 	SetCurrentLeadStatus(value ConversationResponse_currentLeadStatusable)
 	SetEligibilityChangesAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
-	SetEligibleCallActions(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetEligibleCallActions(value []int32)
 	SetEmail(value *string)
 	SetEventVersion(value *int64)
 	SetFirstName(value *string)
