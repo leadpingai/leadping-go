@@ -14,6 +14,12 @@ type AutomationsItemRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
+// Clone the clone property
+// returns a *ItemCloneRequestBuilder when successful
+func (m *AutomationsItemRequestBuilder) Clone() *ItemCloneRequestBuilder {
+	return NewItemCloneRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // NewAutomationsItemRequestBuilderInternal instantiates a new AutomationsItemRequestBuilder and sets the default values.
 func NewAutomationsItemRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *AutomationsItemRequestBuilder {
 	m := &AutomationsItemRequestBuilder{

@@ -17,6 +17,8 @@ type AutomationCondition struct {
 	isEnabled *bool
 	// Automation comparison operator used by this condition.
 	operator *string
+	// The priority property
+	priority *int32
 	// Key-value settings that configure how this automation condition behaves.
 	settings AutomationCondition_settingsable
 	// Type classification used to route and interpret this automation condition in the Leadping API.
@@ -76,6 +78,16 @@ func (m *AutomationCondition) GetFieldDeserializers() map[string]func(i878a80d23
 		}
 		return nil
 	}
+	res["priority"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetInt32Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPriority(val)
+		}
+		return nil
+	}
 	res["settings"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetObjectValue(CreateAutomationCondition_settingsFromDiscriminatorValue)
 		if err != nil {
@@ -117,6 +129,12 @@ func (m *AutomationCondition) GetOperator() *string {
 	return m.operator
 }
 
+// GetPriority gets the priority property value. The priority property
+// returns a *int32 when successful
+func (m *AutomationCondition) GetPriority() *int32 {
+	return m.priority
+}
+
 // GetSettings gets the settings property value. Key-value settings that configure how this automation condition behaves.
 // returns a AutomationCondition_settingsable when successful
 func (m *AutomationCondition) GetSettings() AutomationCondition_settingsable {
@@ -145,6 +163,12 @@ func (m *AutomationCondition) Serialize(writer i878a80d2330e89d26896388a3f487eef
 	}
 	{
 		err := writer.WriteStringValue("operator", m.GetOperator())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteInt32Value("priority", m.GetPriority())
 		if err != nil {
 			return err
 		}
@@ -190,6 +214,11 @@ func (m *AutomationCondition) SetOperator(value *string) {
 	m.operator = value
 }
 
+// SetPriority sets the priority property value. The priority property
+func (m *AutomationCondition) SetPriority(value *int32) {
+	m.priority = value
+}
+
 // SetSettings sets the settings property value. Key-value settings that configure how this automation condition behaves.
 func (m *AutomationCondition) SetSettings(value AutomationCondition_settingsable) {
 	m.settings = value
@@ -206,11 +235,13 @@ type AutomationConditionable interface {
 	GetId() *string
 	GetIsEnabled() *bool
 	GetOperator() *string
+	GetPriority() *int32
 	GetSettings() AutomationCondition_settingsable
 	GetTypeEscaped() *string
 	SetId(value *string)
 	SetIsEnabled(value *bool)
 	SetOperator(value *string)
+	SetPriority(value *int32)
 	SetSettings(value AutomationCondition_settingsable)
 	SetTypeEscaped(value *string)
 }

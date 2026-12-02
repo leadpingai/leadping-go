@@ -17,6 +17,8 @@ type AutomationPreviewResponse struct {
 	conditionResults []AutomationPreviewConditionResultable
 	// Example payload clients can use to understand this automation preview response format.
 	samplePayload AutomationPreviewResponse_samplePayloadable
+	// The selectedConnectionId property
+	selectedConnectionId *string
 	// Automation trigger type that starts the workflow.
 	triggerType *string
 	// Result schema for the Leadping API automation validation result returned by lookup and validation endpoints.
@@ -102,6 +104,16 @@ func (m *AutomationPreviewResponse) GetFieldDeserializers() map[string]func(i878
 		}
 		return nil
 	}
+	res["selectedConnectionId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetSelectedConnectionId(val)
+		}
+		return nil
+	}
 	res["triggerType"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -145,6 +157,12 @@ func (m *AutomationPreviewResponse) GetFieldDeserializers() map[string]func(i878
 // returns a AutomationPreviewResponse_samplePayloadable when successful
 func (m *AutomationPreviewResponse) GetSamplePayload() AutomationPreviewResponse_samplePayloadable {
 	return m.samplePayload
+}
+
+// GetSelectedConnectionId gets the selectedConnectionId property value. The selectedConnectionId property
+// returns a *string when successful
+func (m *AutomationPreviewResponse) GetSelectedConnectionId() *string {
+	return m.selectedConnectionId
 }
 
 // GetTriggerType gets the triggerType property value. Automation trigger type that starts the workflow.
@@ -198,6 +216,12 @@ func (m *AutomationPreviewResponse) Serialize(writer i878a80d2330e89d26896388a3f
 		}
 	}
 	{
+		err := writer.WriteStringValue("selectedConnectionId", m.GetSelectedConnectionId())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("triggerType", m.GetTriggerType())
 		if err != nil {
 			return err
@@ -244,6 +268,11 @@ func (m *AutomationPreviewResponse) SetSamplePayload(value AutomationPreviewResp
 	m.samplePayload = value
 }
 
+// SetSelectedConnectionId sets the selectedConnectionId property value. The selectedConnectionId property
+func (m *AutomationPreviewResponse) SetSelectedConnectionId(value *string) {
+	m.selectedConnectionId = value
+}
+
 // SetTriggerType sets the triggerType property value. Automation trigger type that starts the workflow.
 func (m *AutomationPreviewResponse) SetTriggerType(value *string) {
 	m.triggerType = value
@@ -265,12 +294,14 @@ type AutomationPreviewResponseable interface {
 	GetActionResults() []AutomationPreviewActionResultable
 	GetConditionResults() []AutomationPreviewConditionResultable
 	GetSamplePayload() AutomationPreviewResponse_samplePayloadable
+	GetSelectedConnectionId() *string
 	GetTriggerType() *string
 	GetValidation() AutomationValidationResultable
 	GetWarnings() []string
 	SetActionResults(value []AutomationPreviewActionResultable)
 	SetConditionResults(value []AutomationPreviewConditionResultable)
 	SetSamplePayload(value AutomationPreviewResponse_samplePayloadable)
+	SetSelectedConnectionId(value *string)
 	SetTriggerType(value *string)
 	SetValidation(value AutomationValidationResultable)
 	SetWarnings(value []string)

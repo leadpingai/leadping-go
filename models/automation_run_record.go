@@ -36,12 +36,16 @@ type AutomationRunRecord struct {
 	organizationId *string
 	// Number of processing attempts made for this workflow or delivery request.
 	processingAttempts *int32
+	// The replyEventId property
+	replyEventId *string
 	// Human-readable reason explaining why Leadping skipped this automation run.
 	skippedReason *string
 	// UTC timestamp when processing started for this automation run record.
 	startedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// Current lifecycle status for this automation run record in the Leadping API.
 	status *string
+	// The stopOnReply property
+	stopOnReply *bool
 	// Identifier of the trigger node selected when this run was queued.
 	triggerId *string
 	// Automation trigger type that starts the workflow.
@@ -239,6 +243,16 @@ func (m *AutomationRunRecord) GetFieldDeserializers() map[string]func(i878a80d23
 		}
 		return nil
 	}
+	res["replyEventId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetReplyEventId(val)
+		}
+		return nil
+	}
 	res["skippedReason"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -266,6 +280,16 @@ func (m *AutomationRunRecord) GetFieldDeserializers() map[string]func(i878a80d23
 		}
 		if val != nil {
 			m.SetStatus(val)
+		}
+		return nil
+	}
+	res["stopOnReply"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetStopOnReply(val)
 		}
 		return nil
 	}
@@ -322,6 +346,12 @@ func (m *AutomationRunRecord) GetProcessingAttempts() *int32 {
 	return m.processingAttempts
 }
 
+// GetReplyEventId gets the replyEventId property value. The replyEventId property
+// returns a *string when successful
+func (m *AutomationRunRecord) GetReplyEventId() *string {
+	return m.replyEventId
+}
+
 // GetSkippedReason gets the skippedReason property value. Human-readable reason explaining why Leadping skipped this automation run.
 // returns a *string when successful
 func (m *AutomationRunRecord) GetSkippedReason() *string {
@@ -338,6 +368,12 @@ func (m *AutomationRunRecord) GetStartedAt() *i336074805fc853987abe6f7fe3ad97a6a
 // returns a *string when successful
 func (m *AutomationRunRecord) GetStatus() *string {
 	return m.status
+}
+
+// GetStopOnReply gets the stopOnReply property value. The stopOnReply property
+// returns a *bool when successful
+func (m *AutomationRunRecord) GetStopOnReply() *bool {
+	return m.stopOnReply
 }
 
 // GetTriggerId gets the triggerId property value. Identifier of the trigger node selected when this run was queued.
@@ -433,6 +469,12 @@ func (m *AutomationRunRecord) Serialize(writer i878a80d2330e89d26896388a3f487eef
 		}
 	}
 	{
+		err := writer.WriteStringValue("replyEventId", m.GetReplyEventId())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("skippedReason", m.GetSkippedReason())
 		if err != nil {
 			return err
@@ -446,6 +488,12 @@ func (m *AutomationRunRecord) Serialize(writer i878a80d2330e89d26896388a3f487eef
 	}
 	{
 		err := writer.WriteStringValue("status", m.GetStatus())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteBoolValue("stopOnReply", m.GetStopOnReply())
 		if err != nil {
 			return err
 		}
@@ -536,6 +584,11 @@ func (m *AutomationRunRecord) SetProcessingAttempts(value *int32) {
 	m.processingAttempts = value
 }
 
+// SetReplyEventId sets the replyEventId property value. The replyEventId property
+func (m *AutomationRunRecord) SetReplyEventId(value *string) {
+	m.replyEventId = value
+}
+
 // SetSkippedReason sets the skippedReason property value. Human-readable reason explaining why Leadping skipped this automation run.
 func (m *AutomationRunRecord) SetSkippedReason(value *string) {
 	m.skippedReason = value
@@ -549,6 +602,11 @@ func (m *AutomationRunRecord) SetStartedAt(value *i336074805fc853987abe6f7fe3ad9
 // SetStatus sets the status property value. Current lifecycle status for this automation run record in the Leadping API.
 func (m *AutomationRunRecord) SetStatus(value *string) {
 	m.status = value
+}
+
+// SetStopOnReply sets the stopOnReply property value. The stopOnReply property
+func (m *AutomationRunRecord) SetStopOnReply(value *bool) {
+	m.stopOnReply = value
 }
 
 // SetTriggerId sets the triggerId property value. Identifier of the trigger node selected when this run was queued.
@@ -576,9 +634,11 @@ type AutomationRunRecordable interface {
 	GetLeadId() *string
 	GetOrganizationId() *string
 	GetProcessingAttempts() *int32
+	GetReplyEventId() *string
 	GetSkippedReason() *string
 	GetStartedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetStatus() *string
+	GetStopOnReply() *bool
 	GetTriggerId() *string
 	GetTriggerType() *string
 	SetActions(value []AutomationActionRunRecordable)
@@ -593,9 +653,11 @@ type AutomationRunRecordable interface {
 	SetLeadId(value *string)
 	SetOrganizationId(value *string)
 	SetProcessingAttempts(value *int32)
+	SetReplyEventId(value *string)
 	SetSkippedReason(value *string)
 	SetStartedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetStatus(value *string)
+	SetStopOnReply(value *bool)
 	SetTriggerId(value *string)
 	SetTriggerType(value *string)
 }

@@ -13,6 +13,12 @@ type AutomationPreviewRequest struct {
 	additionalData map[string]any
 	// Public Leadping API schema for automation request snapshot data.
 	automation AutomationRequestSnapshotable
+	// The decisionActionId property
+	decisionActionId *string
+	// The exampleReply property
+	exampleReply *string
+	// The previousMessage property
+	previousMessage *string
 	// Automation trigger type that starts the workflow.
 	triggerType *string
 }
@@ -42,6 +48,18 @@ func (m *AutomationPreviewRequest) GetAutomation() AutomationRequestSnapshotable
 	return m.automation
 }
 
+// GetDecisionActionId gets the decisionActionId property value. The decisionActionId property
+// returns a *string when successful
+func (m *AutomationPreviewRequest) GetDecisionActionId() *string {
+	return m.decisionActionId
+}
+
+// GetExampleReply gets the exampleReply property value. The exampleReply property
+// returns a *string when successful
+func (m *AutomationPreviewRequest) GetExampleReply() *string {
+	return m.exampleReply
+}
+
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *AutomationPreviewRequest) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
@@ -53,6 +71,36 @@ func (m *AutomationPreviewRequest) GetFieldDeserializers() map[string]func(i878a
 		}
 		if val != nil {
 			m.SetAutomation(val.(AutomationRequestSnapshotable))
+		}
+		return nil
+	}
+	res["decisionActionId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetDecisionActionId(val)
+		}
+		return nil
+	}
+	res["exampleReply"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetExampleReply(val)
+		}
+		return nil
+	}
+	res["previousMessage"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPreviousMessage(val)
 		}
 		return nil
 	}
@@ -69,6 +117,12 @@ func (m *AutomationPreviewRequest) GetFieldDeserializers() map[string]func(i878a
 	return res
 }
 
+// GetPreviousMessage gets the previousMessage property value. The previousMessage property
+// returns a *string when successful
+func (m *AutomationPreviewRequest) GetPreviousMessage() *string {
+	return m.previousMessage
+}
+
 // GetTriggerType gets the triggerType property value. Automation trigger type that starts the workflow.
 // returns a *string when successful
 func (m *AutomationPreviewRequest) GetTriggerType() *string {
@@ -79,6 +133,24 @@ func (m *AutomationPreviewRequest) GetTriggerType() *string {
 func (m *AutomationPreviewRequest) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
 		err := writer.WriteObjectValue("automation", m.GetAutomation())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("decisionActionId", m.GetDecisionActionId())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("exampleReply", m.GetExampleReply())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("previousMessage", m.GetPreviousMessage())
 		if err != nil {
 			return err
 		}
@@ -108,6 +180,21 @@ func (m *AutomationPreviewRequest) SetAutomation(value AutomationRequestSnapshot
 	m.automation = value
 }
 
+// SetDecisionActionId sets the decisionActionId property value. The decisionActionId property
+func (m *AutomationPreviewRequest) SetDecisionActionId(value *string) {
+	m.decisionActionId = value
+}
+
+// SetExampleReply sets the exampleReply property value. The exampleReply property
+func (m *AutomationPreviewRequest) SetExampleReply(value *string) {
+	m.exampleReply = value
+}
+
+// SetPreviousMessage sets the previousMessage property value. The previousMessage property
+func (m *AutomationPreviewRequest) SetPreviousMessage(value *string) {
+	m.previousMessage = value
+}
+
 // SetTriggerType sets the triggerType property value. Automation trigger type that starts the workflow.
 func (m *AutomationPreviewRequest) SetTriggerType(value *string) {
 	m.triggerType = value
@@ -117,7 +204,13 @@ type AutomationPreviewRequestable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetAutomation() AutomationRequestSnapshotable
+	GetDecisionActionId() *string
+	GetExampleReply() *string
+	GetPreviousMessage() *string
 	GetTriggerType() *string
 	SetAutomation(value AutomationRequestSnapshotable)
+	SetDecisionActionId(value *string)
+	SetExampleReply(value *string)
+	SetPreviousMessage(value *string)
 	SetTriggerType(value *string)
 }

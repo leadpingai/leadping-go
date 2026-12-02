@@ -35,6 +35,8 @@ type AutomationRequestSnapshot struct {
 	organizationId *string
 	// Scope that limits where this automation request snapshot applies in Leadping.
 	scope *string
+	// Ends an enrolled lead’s run when an inbound SMS or MMS arrives.
+	stopOnReply *bool
 	// Time zone used by workflow time and day conditions in preview and runtime. Defaults to UTC.
 	timeZoneId *string
 	// Automation triggers that can start this workflow.
@@ -240,6 +242,16 @@ func (m *AutomationRequestSnapshot) GetFieldDeserializers() map[string]func(i878
 		}
 		return nil
 	}
+	res["stopOnReply"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetStopOnReply(val)
+		}
+		return nil
+	}
 	res["timeZoneId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -313,6 +325,12 @@ func (m *AutomationRequestSnapshot) GetOrganizationId() *string {
 // returns a *string when successful
 func (m *AutomationRequestSnapshot) GetScope() *string {
 	return m.scope
+}
+
+// GetStopOnReply gets the stopOnReply property value. Ends an enrolled lead’s run when an inbound SMS or MMS arrives.
+// returns a *bool when successful
+func (m *AutomationRequestSnapshot) GetStopOnReply() *bool {
+	return m.stopOnReply
 }
 
 // GetTimeZoneId gets the timeZoneId property value. Time zone used by workflow time and day conditions in preview and runtime. Defaults to UTC.
@@ -426,6 +444,12 @@ func (m *AutomationRequestSnapshot) Serialize(writer i878a80d2330e89d26896388a3f
 		}
 	}
 	{
+		err := writer.WriteBoolValue("stopOnReply", m.GetStopOnReply())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("timeZoneId", m.GetTimeZoneId())
 		if err != nil {
 			return err
@@ -523,6 +547,11 @@ func (m *AutomationRequestSnapshot) SetScope(value *string) {
 	m.scope = value
 }
 
+// SetStopOnReply sets the stopOnReply property value. Ends an enrolled lead’s run when an inbound SMS or MMS arrives.
+func (m *AutomationRequestSnapshot) SetStopOnReply(value *bool) {
+	m.stopOnReply = value
+}
+
 // SetTimeZoneId sets the timeZoneId property value. Time zone used by workflow time and day conditions in preview and runtime. Defaults to UTC.
 func (m *AutomationRequestSnapshot) SetTimeZoneId(value *string) {
 	m.timeZoneId = value
@@ -553,6 +582,7 @@ type AutomationRequestSnapshotable interface {
 	GetName() *string
 	GetOrganizationId() *string
 	GetScope() *string
+	GetStopOnReply() *bool
 	GetTimeZoneId() *string
 	GetTriggers() []AutomationTriggerable
 	GetVisibility() *string
@@ -568,6 +598,7 @@ type AutomationRequestSnapshotable interface {
 	SetName(value *string)
 	SetOrganizationId(value *string)
 	SetScope(value *string)
+	SetStopOnReply(value *bool)
 	SetTimeZoneId(value *string)
 	SetTriggers(value []AutomationTriggerable)
 	SetVisibility(value *string)

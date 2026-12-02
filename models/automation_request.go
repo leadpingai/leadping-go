@@ -19,7 +19,7 @@ type AutomationRequest struct {
 	connections []AutomationConnectionable
 	// Human-readable description that explains this automation configuration request to API users.
 	description *string
-	// Indicates whether this automation configuration request is active and available in the Leadping API.
+	// Set to true to enable a valid workflow or false to save it disabled. When omitted on update, an active workflow stays enabled only if the edited definition is runnable.
 	enabled *bool
 	// Stable unique identifier of an existing resource to update; omit it when the API assigns an identifier during creation.
 	id *string
@@ -27,6 +27,8 @@ type AutomationRequest struct {
 	name *string
 	// Scope that limits where this automation configuration request applies in Leadping.
 	scope *string
+	// Ends an enrolled lead’s run when an inbound SMS or MMS arrives.
+	stopOnReply *bool
 	// Time zone used by workflow time and day conditions in preview and runtime. New workflows default to the organization's time zone.
 	timeZoneId *string
 	// Automation triggers that can start this workflow.
@@ -80,7 +82,7 @@ func (m *AutomationRequest) GetDescription() *string {
 	return m.description
 }
 
-// GetEnabled gets the enabled property value. Indicates whether this automation configuration request is active and available in the Leadping API.
+// GetEnabled gets the enabled property value. Set to true to enable a valid workflow or false to save it disabled. When omitted on update, an active workflow stays enabled only if the edited definition is runnable.
 // returns a *bool when successful
 func (m *AutomationRequest) GetEnabled() *bool {
 	return m.enabled
@@ -188,6 +190,16 @@ func (m *AutomationRequest) GetFieldDeserializers() map[string]func(i878a80d2330
 		}
 		return nil
 	}
+	res["stopOnReply"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetStopOnReply(val)
+		}
+		return nil
+	}
 	res["timeZoneId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -253,6 +265,12 @@ func (m *AutomationRequest) GetName() *string {
 // returns a *string when successful
 func (m *AutomationRequest) GetScope() *string {
 	return m.scope
+}
+
+// GetStopOnReply gets the stopOnReply property value. Ends an enrolled lead’s run when an inbound SMS or MMS arrives.
+// returns a *bool when successful
+func (m *AutomationRequest) GetStopOnReply() *bool {
+	return m.stopOnReply
 }
 
 // GetTimeZoneId gets the timeZoneId property value. Time zone used by workflow time and day conditions in preview and runtime. New workflows default to the organization's time zone.
@@ -348,6 +366,12 @@ func (m *AutomationRequest) Serialize(writer i878a80d2330e89d26896388a3f487eef27
 		}
 	}
 	{
+		err := writer.WriteBoolValue("stopOnReply", m.GetStopOnReply())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("timeZoneId", m.GetTimeZoneId())
 		if err != nil {
 			return err
@@ -411,7 +435,7 @@ func (m *AutomationRequest) SetDescription(value *string) {
 	m.description = value
 }
 
-// SetEnabled sets the enabled property value. Indicates whether this automation configuration request is active and available in the Leadping API.
+// SetEnabled sets the enabled property value. Set to true to enable a valid workflow or false to save it disabled. When omitted on update, an active workflow stays enabled only if the edited definition is runnable.
 func (m *AutomationRequest) SetEnabled(value *bool) {
 	m.enabled = value
 }
@@ -429,6 +453,11 @@ func (m *AutomationRequest) SetName(value *string) {
 // SetScope sets the scope property value. Scope that limits where this automation configuration request applies in Leadping.
 func (m *AutomationRequest) SetScope(value *string) {
 	m.scope = value
+}
+
+// SetStopOnReply sets the stopOnReply property value. Ends an enrolled lead’s run when an inbound SMS or MMS arrives.
+func (m *AutomationRequest) SetStopOnReply(value *bool) {
+	m.stopOnReply = value
 }
 
 // SetTimeZoneId sets the timeZoneId property value. Time zone used by workflow time and day conditions in preview and runtime. New workflows default to the organization's time zone.
@@ -462,6 +491,7 @@ type AutomationRequestable interface {
 	GetId() *string
 	GetName() *string
 	GetScope() *string
+	GetStopOnReply() *bool
 	GetTimeZoneId() *string
 	GetTriggers() []AutomationTriggerable
 	GetVersion() *int32
@@ -474,6 +504,7 @@ type AutomationRequestable interface {
 	SetId(value *string)
 	SetName(value *string)
 	SetScope(value *string)
+	SetStopOnReply(value *bool)
 	SetTimeZoneId(value *string)
 	SetTriggers(value []AutomationTriggerable)
 	SetVersion(value *int32)

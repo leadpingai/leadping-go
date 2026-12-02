@@ -50,6 +50,8 @@ type AutomationWorkflowRunResponse struct {
 	nextRetryAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// Unique identifier of the organization associated with this Leadping automation workflow run.
 	organizationId *string
+	// Inbound message that stopped the run.
+	replyEventId *string
 	// Total number of retry records represented by this Leadping automation workflow run.
 	retryCount *int32
 	// Machine-readable code explaining why the workflow run or action was skipped.
@@ -343,6 +345,16 @@ func (m *AutomationWorkflowRunResponse) GetFieldDeserializers() map[string]func(
 		}
 		return nil
 	}
+	res["replyEventId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetReplyEventId(val)
+		}
+		return nil
+	}
 	res["retryCount"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetInt32Value()
 		if err != nil {
@@ -500,6 +512,12 @@ func (m *AutomationWorkflowRunResponse) GetNextRetryAt() *i336074805fc853987abe6
 // returns a *string when successful
 func (m *AutomationWorkflowRunResponse) GetOrganizationId() *string {
 	return m.organizationId
+}
+
+// GetReplyEventId gets the replyEventId property value. Inbound message that stopped the run.
+// returns a *string when successful
+func (m *AutomationWorkflowRunResponse) GetReplyEventId() *string {
+	return m.replyEventId
 }
 
 // GetRetryCount gets the retryCount property value. Total number of retry records represented by this Leadping automation workflow run.
@@ -685,6 +703,12 @@ func (m *AutomationWorkflowRunResponse) Serialize(writer i878a80d2330e89d2689638
 		}
 	}
 	{
+		err := writer.WriteStringValue("replyEventId", m.GetReplyEventId())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteInt32Value("retryCount", m.GetRetryCount())
 		if err != nil {
 			return err
@@ -847,6 +871,11 @@ func (m *AutomationWorkflowRunResponse) SetOrganizationId(value *string) {
 	m.organizationId = value
 }
 
+// SetReplyEventId sets the replyEventId property value. Inbound message that stopped the run.
+func (m *AutomationWorkflowRunResponse) SetReplyEventId(value *string) {
+	m.replyEventId = value
+}
+
 // SetRetryCount sets the retryCount property value. Total number of retry records represented by this Leadping automation workflow run.
 func (m *AutomationWorkflowRunResponse) SetRetryCount(value *int32) {
 	m.retryCount = value
@@ -914,6 +943,7 @@ type AutomationWorkflowRunResponseable interface {
 	GetNextExecutionAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetNextRetryAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetOrganizationId() *string
+	GetReplyEventId() *string
 	GetRetryCount() *int32
 	GetSkipReasonCode() *string
 	GetSkipReasonDisplay() *string
@@ -942,6 +972,7 @@ type AutomationWorkflowRunResponseable interface {
 	SetNextExecutionAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetNextRetryAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetOrganizationId(value *string)
+	SetReplyEventId(value *string)
 	SetRetryCount(value *int32)
 	SetSkipReasonCode(value *string)
 	SetSkipReasonDisplay(value *string)

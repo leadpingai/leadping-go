@@ -11,6 +11,8 @@ import (
 type AutomationAction struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
+	// Optional name shown in the automation editor in place of the generated action title.
+	displayName *string
 	// Unique Leadping identifier for this automation action.
 	id *string
 	// Indicates whether this automation action is active and allowed to run.
@@ -42,10 +44,26 @@ func (m *AutomationAction) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
+// GetDisplayName gets the displayName property value. Optional name shown in the automation editor in place of the generated action title.
+// returns a *string when successful
+func (m *AutomationAction) GetDisplayName() *string {
+	return m.displayName
+}
+
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *AutomationAction) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+	res["displayName"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetDisplayName(val)
+		}
+		return nil
+	}
 	res["id"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -132,6 +150,12 @@ func (m *AutomationAction) GetTypeEscaped() *string {
 // Serialize serializes information the current object
 func (m *AutomationAction) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
+		err := writer.WriteStringValue("displayName", m.GetDisplayName())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("id", m.GetId())
 		if err != nil {
 			return err
@@ -175,6 +199,11 @@ func (m *AutomationAction) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
+// SetDisplayName sets the displayName property value. Optional name shown in the automation editor in place of the generated action title.
+func (m *AutomationAction) SetDisplayName(value *string) {
+	m.displayName = value
+}
+
 // SetId sets the id property value. Unique Leadping identifier for this automation action.
 func (m *AutomationAction) SetId(value *string) {
 	m.id = value
@@ -203,11 +232,13 @@ func (m *AutomationAction) SetTypeEscaped(value *string) {
 type AutomationActionable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetDisplayName() *string
 	GetId() *string
 	GetIsEnabled() *bool
 	GetOrder() *int32
 	GetSettings() AutomationAction_settingsable
 	GetTypeEscaped() *string
+	SetDisplayName(value *string)
 	SetId(value *string)
 	SetIsEnabled(value *bool)
 	SetOrder(value *int32)
