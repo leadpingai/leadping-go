@@ -14,6 +14,8 @@ type AutomationTableRow struct {
 	actionSummary *string
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
+	// Whether the caller can manage this automation's enrollments.
+	canManageEnrollments *bool
 	// Whether the current user can start this automation for a selected inbox lead.
 	canRunForLead *bool
 	// Human-readable summary of the automation condition evaluation.
@@ -89,6 +91,12 @@ func (m *AutomationTableRow) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
+// GetCanManageEnrollments gets the canManageEnrollments property value. Whether the caller can manage this automation's enrollments.
+// returns a *bool when successful
+func (m *AutomationTableRow) GetCanManageEnrollments() *bool {
+	return m.canManageEnrollments
+}
+
 // GetCanRunForLead gets the canRunForLead property value. Whether the current user can start this automation for a selected inbox lead.
 // returns a *bool when successful
 func (m *AutomationTableRow) GetCanRunForLead() *bool {
@@ -136,6 +144,16 @@ func (m *AutomationTableRow) GetFieldDeserializers() map[string]func(i878a80d233
 		}
 		if val != nil {
 			m.SetActionSummary(val)
+		}
+		return nil
+	}
+	res["canManageEnrollments"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetCanManageEnrollments(val)
 		}
 		return nil
 	}
@@ -499,6 +517,12 @@ func (m *AutomationTableRow) Serialize(writer i878a80d2330e89d26896388a3f487eef2
 		}
 	}
 	{
+		err := writer.WriteBoolValue("canManageEnrollments", m.GetCanManageEnrollments())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteBoolValue("canRunForLead", m.GetCanRunForLead())
 		if err != nil {
 			return err
@@ -661,6 +685,11 @@ func (m *AutomationTableRow) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
+// SetCanManageEnrollments sets the canManageEnrollments property value. Whether the caller can manage this automation's enrollments.
+func (m *AutomationTableRow) SetCanManageEnrollments(value *bool) {
+	m.canManageEnrollments = value
+}
+
 // SetCanRunForLead sets the canRunForLead property value. Whether the current user can start this automation for a selected inbox lead.
 func (m *AutomationTableRow) SetCanRunForLead(value *bool) {
 	m.canRunForLead = value
@@ -785,6 +814,7 @@ type AutomationTableRowable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetActionSummary() *string
+	GetCanManageEnrollments() *bool
 	GetCanRunForLead() *bool
 	GetConditionSummary() *string
 	GetCreatedByUserId() *string
@@ -810,6 +840,7 @@ type AutomationTableRowable interface {
 	GetVisibility() *string
 	GetWaitingLeadCount() *int32
 	SetActionSummary(value *string)
+	SetCanManageEnrollments(value *bool)
 	SetCanRunForLead(value *bool)
 	SetConditionSummary(value *string)
 	SetCreatedByUserId(value *string)
