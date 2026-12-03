@@ -17,6 +17,10 @@ type SpendLimitsRequest struct {
 	callingPeriod *SpendPeriod
 	// Daily usage budget in USD for the organization’s local calendar day. Null removes the limit; zero stops new paid usage.
 	dailyLimit *float64
+	// Optional phone identity lookup budget in USD.
+	identityLookupLimit *float64
+	// Calendar period for an organization channel budget, in UTC.
+	identityLookupPeriod *SpendPeriod
 	// Monthly usage budget in USD for the UTC calendar month. Null removes the limit; zero stops new paid usage.
 	monthlyLimit *float64
 	// Optional texting budget in USD.
@@ -96,6 +100,26 @@ func (m *SpendLimitsRequest) GetFieldDeserializers() map[string]func(i878a80d233
 		}
 		return nil
 	}
+	res["identityLookupLimit"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetFloat64Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetIdentityLookupLimit(val)
+		}
+		return nil
+	}
+	res["identityLookupPeriod"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseSpendPeriod)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetIdentityLookupPeriod(val.(*SpendPeriod))
+		}
+		return nil
+	}
 	res["monthlyLimit"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetFloat64Value()
 		if err != nil {
@@ -127,6 +151,18 @@ func (m *SpendLimitsRequest) GetFieldDeserializers() map[string]func(i878a80d233
 		return nil
 	}
 	return res
+}
+
+// GetIdentityLookupLimit gets the identityLookupLimit property value. Optional phone identity lookup budget in USD.
+// returns a *float64 when successful
+func (m *SpendLimitsRequest) GetIdentityLookupLimit() *float64 {
+	return m.identityLookupLimit
+}
+
+// GetIdentityLookupPeriod gets the identityLookupPeriod property value. Calendar period for an organization channel budget, in UTC.
+// returns a *SpendPeriod when successful
+func (m *SpendLimitsRequest) GetIdentityLookupPeriod() *SpendPeriod {
+	return m.identityLookupPeriod
 }
 
 // GetMonthlyLimit gets the monthlyLimit property value. Monthly usage budget in USD for the UTC calendar month. Null removes the limit; zero stops new paid usage.
@@ -164,6 +200,19 @@ func (m *SpendLimitsRequest) Serialize(writer i878a80d2330e89d26896388a3f487eef2
 	}
 	{
 		err := writer.WriteFloat64Value("dailyLimit", m.GetDailyLimit())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteFloat64Value("identityLookupLimit", m.GetIdentityLookupLimit())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetIdentityLookupPeriod() != nil {
+		cast := (*m.GetIdentityLookupPeriod()).String()
+		err := writer.WriteStringValue("identityLookupPeriod", &cast)
 		if err != nil {
 			return err
 		}
@@ -216,6 +265,16 @@ func (m *SpendLimitsRequest) SetDailyLimit(value *float64) {
 	m.dailyLimit = value
 }
 
+// SetIdentityLookupLimit sets the identityLookupLimit property value. Optional phone identity lookup budget in USD.
+func (m *SpendLimitsRequest) SetIdentityLookupLimit(value *float64) {
+	m.identityLookupLimit = value
+}
+
+// SetIdentityLookupPeriod sets the identityLookupPeriod property value. Calendar period for an organization channel budget, in UTC.
+func (m *SpendLimitsRequest) SetIdentityLookupPeriod(value *SpendPeriod) {
+	m.identityLookupPeriod = value
+}
+
 // SetMonthlyLimit sets the monthlyLimit property value. Monthly usage budget in USD for the UTC calendar month. Null removes the limit; zero stops new paid usage.
 func (m *SpendLimitsRequest) SetMonthlyLimit(value *float64) {
 	m.monthlyLimit = value
@@ -237,12 +296,16 @@ type SpendLimitsRequestable interface {
 	GetCallingLimit() *float64
 	GetCallingPeriod() *SpendPeriod
 	GetDailyLimit() *float64
+	GetIdentityLookupLimit() *float64
+	GetIdentityLookupPeriod() *SpendPeriod
 	GetMonthlyLimit() *float64
 	GetTextingLimit() *float64
 	GetTextingPeriod() *SpendPeriod
 	SetCallingLimit(value *float64)
 	SetCallingPeriod(value *SpendPeriod)
 	SetDailyLimit(value *float64)
+	SetIdentityLookupLimit(value *float64)
+	SetIdentityLookupPeriod(value *SpendPeriod)
 	SetMonthlyLimit(value *float64)
 	SetTextingLimit(value *float64)
 	SetTextingPeriod(value *SpendPeriod)

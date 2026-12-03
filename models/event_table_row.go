@@ -68,6 +68,8 @@ type EventTableRow struct {
 	fromPhoneNumberId *string
 	// Unique Leadping identifier for this event timeline table row.
 	id *string
+	// Whether automation initiated this event.
+	isAutomated *bool
 	// Whether the scheduled send is waiting for spending capacity to reset.
 	isBudgetDelayed *bool
 	// Whether this record belongs to demo data.
@@ -581,6 +583,16 @@ func (m *EventTableRow) GetFieldDeserializers() map[string]func(i878a80d2330e89d
 		}
 		return nil
 	}
+	res["isAutomated"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetIsAutomated(val)
+		}
+		return nil
+	}
 	res["isBudgetDelayed"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetBoolValue()
 		if err != nil {
@@ -902,6 +914,12 @@ func (m *EventTableRow) GetFromPhoneNumberId() *string {
 // returns a *string when successful
 func (m *EventTableRow) GetId() *string {
 	return m.id
+}
+
+// GetIsAutomated gets the isAutomated property value. Whether automation initiated this event.
+// returns a *bool when successful
+func (m *EventTableRow) GetIsAutomated() *bool {
+	return m.isAutomated
 }
 
 // GetIsBudgetDelayed gets the isBudgetDelayed property value. Whether the scheduled send is waiting for spending capacity to reset.
@@ -1244,6 +1262,12 @@ func (m *EventTableRow) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
 	}
 	{
 		err := writer.WriteStringValue("id", m.GetId())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteBoolValue("isAutomated", m.GetIsAutomated())
 		if err != nil {
 			return err
 		}
@@ -1592,6 +1616,11 @@ func (m *EventTableRow) SetId(value *string) {
 	m.id = value
 }
 
+// SetIsAutomated sets the isAutomated property value. Whether automation initiated this event.
+func (m *EventTableRow) SetIsAutomated(value *bool) {
+	m.isAutomated = value
+}
+
 // SetIsBudgetDelayed sets the isBudgetDelayed property value. Whether the scheduled send is waiting for spending capacity to reset.
 func (m *EventTableRow) SetIsBudgetDelayed(value *bool) {
 	m.isBudgetDelayed = value
@@ -1768,6 +1797,7 @@ type EventTableRowable interface {
 	GetFromPhoneNumber() *string
 	GetFromPhoneNumberId() *string
 	GetId() *string
+	GetIsAutomated() *bool
 	GetIsBudgetDelayed() *bool
 	GetIsDemo() *bool
 	GetLeadId() *string
@@ -1825,6 +1855,7 @@ type EventTableRowable interface {
 	SetFromPhoneNumber(value *string)
 	SetFromPhoneNumberId(value *string)
 	SetId(value *string)
+	SetIsAutomated(value *bool)
 	SetIsBudgetDelayed(value *bool)
 	SetIsDemo(value *bool)
 	SetLeadId(value *string)
