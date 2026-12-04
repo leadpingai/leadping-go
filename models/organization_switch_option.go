@@ -18,6 +18,8 @@ type OrganizationSwitchOption struct {
 	additionalData map[string]any
 	// Whether the organization has a default billing payment method.
 	hasPaymentMethod *bool
+	// Whether this organization has an assigned phone number.
+	hasPhoneNumbers *bool
 	// Unique Leadping identifier for this organization switch option.
 	id *string
 	// Whether this organization switch option is current.
@@ -106,6 +108,16 @@ func (m *OrganizationSwitchOption) GetFieldDeserializers() map[string]func(i878a
 		}
 		if val != nil {
 			m.SetHasPaymentMethod(val)
+		}
+		return nil
+	}
+	res["hasPhoneNumbers"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetHasPhoneNumbers(val)
 		}
 		return nil
 	}
@@ -238,6 +250,12 @@ func (m *OrganizationSwitchOption) GetHasPaymentMethod() *bool {
 	return m.hasPaymentMethod
 }
 
+// GetHasPhoneNumbers gets the hasPhoneNumbers property value. Whether this organization has an assigned phone number.
+// returns a *bool when successful
+func (m *OrganizationSwitchOption) GetHasPhoneNumbers() *bool {
+	return m.hasPhoneNumbers
+}
+
 // GetId gets the id property value. Unique Leadping identifier for this organization switch option.
 // returns a *string when successful
 func (m *OrganizationSwitchOption) GetId() *string {
@@ -327,6 +345,12 @@ func (m *OrganizationSwitchOption) Serialize(writer i878a80d2330e89d26896388a3f4
 	}
 	{
 		err := writer.WriteBoolValue("hasPaymentMethod", m.GetHasPaymentMethod())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteBoolValue("hasPhoneNumbers", m.GetHasPhoneNumbers())
 		if err != nil {
 			return err
 		}
@@ -435,6 +459,11 @@ func (m *OrganizationSwitchOption) SetHasPaymentMethod(value *bool) {
 	m.hasPaymentMethod = value
 }
 
+// SetHasPhoneNumbers sets the hasPhoneNumbers property value. Whether this organization has an assigned phone number.
+func (m *OrganizationSwitchOption) SetHasPhoneNumbers(value *bool) {
+	m.hasPhoneNumbers = value
+}
+
 // SetId sets the id property value. Unique Leadping identifier for this organization switch option.
 func (m *OrganizationSwitchOption) SetId(value *string) {
 	m.id = value
@@ -501,6 +530,7 @@ type OrganizationSwitchOptionable interface {
 	GetActivationStatus() *OrganizationSwitchOption_activationStatus
 	GetActivationSummary() *string
 	GetHasPaymentMethod() *bool
+	GetHasPhoneNumbers() *bool
 	GetId() *string
 	GetIsCurrent() *bool
 	GetIsDemo() *bool
@@ -516,6 +546,7 @@ type OrganizationSwitchOptionable interface {
 	SetActivationStatus(value *OrganizationSwitchOption_activationStatus)
 	SetActivationSummary(value *string)
 	SetHasPaymentMethod(value *bool)
+	SetHasPhoneNumbers(value *bool)
 	SetId(value *string)
 	SetIsCurrent(value *bool)
 	SetIsDemo(value *bool)

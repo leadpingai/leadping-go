@@ -22,6 +22,8 @@ type ConversationResponse struct {
 	assignedInboxAction *int32
 	// The lead assignee used for inbox audience selection.
 	assignedToUserId *string
+	// Names of the distinct automations in which this lead is currently enrolled.
+	automationNames []string
 	// Optional profile image URL explicitly associated with the lead.
 	avatarUrl *string
 	// Rep-selected time for the next call attempt.
@@ -155,6 +157,12 @@ func (m *ConversationResponse) GetAssignedToUserId() *string {
 	return m.assignedToUserId
 }
 
+// GetAutomationNames gets the automationNames property value. Names of the distinct automations in which this lead is currently enrolled.
+// returns a []string when successful
+func (m *ConversationResponse) GetAutomationNames() []string {
+	return m.automationNames
+}
+
 // GetAvatarUrl gets the avatarUrl property value. Optional profile image URL explicitly associated with the lead.
 // returns a *string when successful
 func (m *ConversationResponse) GetAvatarUrl() *string {
@@ -266,6 +274,22 @@ func (m *ConversationResponse) GetFieldDeserializers() map[string]func(i878a80d2
 		}
 		if val != nil {
 			m.SetAssignedToUserId(val)
+		}
+		return nil
+	}
+	res["automationNames"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfPrimitiveValues("string")
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]string, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = *(v.(*string))
+				}
+			}
+			m.SetAutomationNames(res)
 		}
 		return nil
 	}
@@ -906,6 +930,12 @@ func (m *ConversationResponse) Serialize(writer i878a80d2330e89d26896388a3f487ee
 			return err
 		}
 	}
+	if m.GetAutomationNames() != nil {
+		err := writer.WriteCollectionOfStringValues("automationNames", m.GetAutomationNames())
+		if err != nil {
+			return err
+		}
+	}
 	{
 		err := writer.WriteStringValue("avatarUrl", m.GetAvatarUrl())
 		if err != nil {
@@ -1192,6 +1222,11 @@ func (m *ConversationResponse) SetAssignedToUserId(value *string) {
 	m.assignedToUserId = value
 }
 
+// SetAutomationNames sets the automationNames property value. Names of the distinct automations in which this lead is currently enrolled.
+func (m *ConversationResponse) SetAutomationNames(value []string) {
+	m.automationNames = value
+}
+
 // SetAvatarUrl sets the avatarUrl property value. Optional profile image URL explicitly associated with the lead.
 func (m *ConversationResponse) SetAvatarUrl(value *string) {
 	m.avatarUrl = value
@@ -1405,6 +1440,7 @@ type ConversationResponseable interface {
 	GetArchiveReason() *int32
 	GetAssignedInboxAction() *int32
 	GetAssignedToUserId() *string
+	GetAutomationNames() []string
 	GetAvatarUrl() *string
 	GetCallRetryAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetCanCallNow() *bool
@@ -1451,6 +1487,7 @@ type ConversationResponseable interface {
 	SetArchiveReason(value *int32)
 	SetAssignedInboxAction(value *int32)
 	SetAssignedToUserId(value *string)
+	SetAutomationNames(value []string)
 	SetAvatarUrl(value *string)
 	SetCallRetryAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetCanCallNow(value *bool)

@@ -60,6 +60,12 @@ func (m *ConversationItemRequestBuilder) Get(ctx context.Context, requestConfigu
 	return res.(i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.ConversationResponseable), nil
 }
 
+// InboxAction the inboxAction property
+// returns a *ItemInboxActionRequestBuilder when successful
+func (m *ConversationItemRequestBuilder) InboxAction() *ItemInboxActionRequestBuilder {
+	return NewItemInboxActionRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // MarkHandled the markHandled property
 // returns a *ItemMarkHandledRequestBuilder when successful
 func (m *ConversationItemRequestBuilder) MarkHandled() *ItemMarkHandledRequestBuilder {
