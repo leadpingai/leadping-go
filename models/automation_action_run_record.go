@@ -38,6 +38,8 @@ type AutomationActionRunRecord struct {
 	selectedConnectionId *string
 	// Delivery outcome of the persisted SMS. Workflow steps advance on command acceptance, without waiting for delivery.
 	smsDelivery AutomationActionRunRecord_smsDeliveryable
+	// Last instant at which an SMS reply can resume this action.
+	smsReplyDeadline *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// UTC timestamp when processing started for this automation action run record.
 	startedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// Current lifecycle status for this automation action run record in the Leadping API.
@@ -233,6 +235,16 @@ func (m *AutomationActionRunRecord) GetFieldDeserializers() map[string]func(i878
 		}
 		return nil
 	}
+	res["smsReplyDeadline"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetTimeValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetSmsReplyDeadline(val)
+		}
+		return nil
+	}
 	res["startedAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetTimeValue()
 		if err != nil {
@@ -296,6 +308,12 @@ func (m *AutomationActionRunRecord) GetSelectedConnectionId() *string {
 // returns a AutomationActionRunRecord_smsDeliveryable when successful
 func (m *AutomationActionRunRecord) GetSmsDelivery() AutomationActionRunRecord_smsDeliveryable {
 	return m.smsDelivery
+}
+
+// GetSmsReplyDeadline gets the smsReplyDeadline property value. Last instant at which an SMS reply can resume this action.
+// returns a *Time when successful
+func (m *AutomationActionRunRecord) GetSmsReplyDeadline() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
+	return m.smsReplyDeadline
 }
 
 // GetStartedAt gets the startedAt property value. UTC timestamp when processing started for this automation action run record.
@@ -391,6 +409,12 @@ func (m *AutomationActionRunRecord) Serialize(writer i878a80d2330e89d26896388a3f
 		}
 	}
 	{
+		err := writer.WriteTimeValue("smsReplyDeadline", m.GetSmsReplyDeadline())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteTimeValue("startedAt", m.GetStartedAt())
 		if err != nil {
 			return err
@@ -481,6 +505,11 @@ func (m *AutomationActionRunRecord) SetSmsDelivery(value AutomationActionRunReco
 	m.smsDelivery = value
 }
 
+// SetSmsReplyDeadline sets the smsReplyDeadline property value. Last instant at which an SMS reply can resume this action.
+func (m *AutomationActionRunRecord) SetSmsReplyDeadline(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
+	m.smsReplyDeadline = value
+}
+
 // SetStartedAt sets the startedAt property value. UTC timestamp when processing started for this automation action run record.
 func (m *AutomationActionRunRecord) SetStartedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.startedAt = value
@@ -507,6 +536,7 @@ type AutomationActionRunRecordable interface {
 	GetScheduledAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetSelectedConnectionId() *string
 	GetSmsDelivery() AutomationActionRunRecord_smsDeliveryable
+	GetSmsReplyDeadline() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetStartedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetStatus() *string
 	SetActionId(value *string)
@@ -522,6 +552,7 @@ type AutomationActionRunRecordable interface {
 	SetScheduledAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetSelectedConnectionId(value *string)
 	SetSmsDelivery(value AutomationActionRunRecord_smsDeliveryable)
+	SetSmsReplyDeadline(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetStartedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetStatus(value *string)
 }

@@ -4,6 +4,7 @@
 package models
 
 import (
+	i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22 "github.com/google/uuid"
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 	i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e "time"
 )
@@ -14,6 +15,8 @@ type AppointmentRequest struct {
 	additionalData map[string]any
 	// The assignedToUserId property
 	assignedToUserId *string
+	// Reuse this identifier when retrying the same booking. It applies only to creation.
+	creationId *i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22.UUID
 	// The endAt property
 	endAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// The expectedRevision property
@@ -55,6 +58,12 @@ func (m *AppointmentRequest) GetAssignedToUserId() *string {
 	return m.assignedToUserId
 }
 
+// GetCreationId gets the creationId property value. Reuse this identifier when retrying the same booking. It applies only to creation.
+// returns a *UUID when successful
+func (m *AppointmentRequest) GetCreationId() *i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22.UUID {
+	return m.creationId
+}
+
 // GetEndAt gets the endAt property value. The endAt property
 // returns a *Time when successful
 func (m *AppointmentRequest) GetEndAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
@@ -78,6 +87,16 @@ func (m *AppointmentRequest) GetFieldDeserializers() map[string]func(i878a80d233
 		}
 		if val != nil {
 			m.SetAssignedToUserId(val)
+		}
+		return nil
+	}
+	res["creationId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetUUIDValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetCreationId(val)
 		}
 		return nil
 	}
@@ -193,6 +212,12 @@ func (m *AppointmentRequest) Serialize(writer i878a80d2330e89d26896388a3f487eef2
 		}
 	}
 	{
+		err := writer.WriteUUIDValue("creationId", m.GetCreationId())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteTimeValue("endAt", m.GetEndAt())
 		if err != nil {
 			return err
@@ -253,6 +278,11 @@ func (m *AppointmentRequest) SetAssignedToUserId(value *string) {
 	m.assignedToUserId = value
 }
 
+// SetCreationId sets the creationId property value. Reuse this identifier when retrying the same booking. It applies only to creation.
+func (m *AppointmentRequest) SetCreationId(value *i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22.UUID) {
+	m.creationId = value
+}
+
 // SetEndAt sets the endAt property value. The endAt property
 func (m *AppointmentRequest) SetEndAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.endAt = value
@@ -292,6 +322,7 @@ type AppointmentRequestable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetAssignedToUserId() *string
+	GetCreationId() *i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22.UUID
 	GetEndAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetExpectedRevision() *int64
 	GetLeadId() *string
@@ -300,6 +331,7 @@ type AppointmentRequestable interface {
 	GetTimeZoneId() *string
 	GetTitle() *string
 	SetAssignedToUserId(value *string)
+	SetCreationId(value *i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22.UUID)
 	SetEndAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetExpectedRevision(value *int64)
 	SetLeadId(value *string)
