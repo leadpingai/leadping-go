@@ -40,6 +40,8 @@ type SourceResponse struct {
 	description *string
 	// Indicates whether this lead source response is active and available in the Leadping API.
 	enabled *bool
+	// US contact-address states rejected during source intake.
+	excludedStates []string
 	// UTC timestamp when this source first delivered a lead to Leadping.
 	firstLeadReceivedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// Stable unique identifier of the resource.
@@ -58,6 +60,8 @@ type SourceResponse struct {
 	normalizeIncomingData *bool
 	// Provides a compact API reference to another resource using its stable identifier and human-readable display name.
 	organization SourceResponse_organizationable
+	// Read-only intake exclusions inherited from the organization that owns this source.
+	organizationExcludedStates []string
 	// Indicates whether leads from this source must include a TrustedForm or Leadping Consent certificate for consent proof.
 	requiresTrustedForm *bool
 	// Provides a compact API reference to another resource using its stable identifier and human-readable display name.
@@ -165,6 +169,12 @@ func (m *SourceResponse) GetDescription() *string {
 // returns a *bool when successful
 func (m *SourceResponse) GetEnabled() *bool {
 	return m.enabled
+}
+
+// GetExcludedStates gets the excludedStates property value. US contact-address states rejected during source intake.
+// returns a []string when successful
+func (m *SourceResponse) GetExcludedStates() []string {
+	return m.excludedStates
 }
 
 // GetFieldDeserializers the deserialization information for the current model
@@ -323,6 +333,22 @@ func (m *SourceResponse) GetFieldDeserializers() map[string]func(i878a80d2330e89
 		}
 		return nil
 	}
+	res["excludedStates"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfPrimitiveValues("string")
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]string, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = *(v.(*string))
+				}
+			}
+			m.SetExcludedStates(res)
+		}
+		return nil
+	}
 	res["firstLeadReceivedAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetTimeValue()
 		if err != nil {
@@ -413,6 +439,22 @@ func (m *SourceResponse) GetFieldDeserializers() map[string]func(i878a80d2330e89
 		}
 		return nil
 	}
+	res["organizationExcludedStates"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfPrimitiveValues("string")
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]string, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = *(v.(*string))
+				}
+			}
+			m.SetOrganizationExcludedStates(res)
+		}
+		return nil
+	}
 	res["requiresTrustedForm"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetBoolValue()
 		if err != nil {
@@ -488,6 +530,12 @@ func (m *SourceResponse) GetNormalizeIncomingData() *bool {
 // returns a SourceResponse_organizationable when successful
 func (m *SourceResponse) GetOrganization() SourceResponse_organizationable {
 	return m.organization
+}
+
+// GetOrganizationExcludedStates gets the organizationExcludedStates property value. Read-only intake exclusions inherited from the organization that owns this source.
+// returns a []string when successful
+func (m *SourceResponse) GetOrganizationExcludedStates() []string {
+	return m.organizationExcludedStates
 }
 
 // GetRequiresTrustedForm gets the requiresTrustedForm property value. Indicates whether leads from this source must include a TrustedForm or Leadping Consent certificate for consent proof.
@@ -594,6 +642,12 @@ func (m *SourceResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a
 			return err
 		}
 	}
+	if m.GetExcludedStates() != nil {
+		err := writer.WriteCollectionOfStringValues("excludedStates", m.GetExcludedStates())
+		if err != nil {
+			return err
+		}
+	}
 	{
 		err := writer.WriteTimeValue("firstLeadReceivedAt", m.GetFirstLeadReceivedAt())
 		if err != nil {
@@ -644,6 +698,12 @@ func (m *SourceResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a
 	}
 	{
 		err := writer.WriteObjectValue("organization", m.GetOrganization())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetOrganizationExcludedStates() != nil {
+		err := writer.WriteCollectionOfStringValues("organizationExcludedStates", m.GetOrganizationExcludedStates())
 		if err != nil {
 			return err
 		}
@@ -744,6 +804,11 @@ func (m *SourceResponse) SetEnabled(value *bool) {
 	m.enabled = value
 }
 
+// SetExcludedStates sets the excludedStates property value. US contact-address states rejected during source intake.
+func (m *SourceResponse) SetExcludedStates(value []string) {
+	m.excludedStates = value
+}
+
 // SetFirstLeadReceivedAt sets the firstLeadReceivedAt property value. UTC timestamp when this source first delivered a lead to Leadping.
 func (m *SourceResponse) SetFirstLeadReceivedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.firstLeadReceivedAt = value
@@ -789,6 +854,11 @@ func (m *SourceResponse) SetOrganization(value SourceResponse_organizationable) 
 	m.organization = value
 }
 
+// SetOrganizationExcludedStates sets the organizationExcludedStates property value. Read-only intake exclusions inherited from the organization that owns this source.
+func (m *SourceResponse) SetOrganizationExcludedStates(value []string) {
+	m.organizationExcludedStates = value
+}
+
 // SetRequiresTrustedForm sets the requiresTrustedForm property value. Indicates whether leads from this source must include a TrustedForm or Leadping Consent certificate for consent proof.
 func (m *SourceResponse) SetRequiresTrustedForm(value *bool) {
 	m.requiresTrustedForm = value
@@ -816,6 +886,7 @@ type SourceResponseable interface {
 	GetDefaultTags() []TagSummaryable
 	GetDescription() *string
 	GetEnabled() *bool
+	GetExcludedStates() []string
 	GetFirstLeadReceivedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetId() *string
 	GetIsDemo() *bool
@@ -825,6 +896,7 @@ type SourceResponseable interface {
 	GetName() *string
 	GetNormalizeIncomingData() *bool
 	GetOrganization() SourceResponse_organizationable
+	GetOrganizationExcludedStates() []string
 	GetRequiresTrustedForm() *bool
 	GetUser() SourceResponse_userable
 	SetApiKeyPreview(value *string)
@@ -841,6 +913,7 @@ type SourceResponseable interface {
 	SetDefaultTags(value []TagSummaryable)
 	SetDescription(value *string)
 	SetEnabled(value *bool)
+	SetExcludedStates(value []string)
 	SetFirstLeadReceivedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetId(value *string)
 	SetIsDemo(value *bool)
@@ -850,6 +923,7 @@ type SourceResponseable interface {
 	SetName(value *string)
 	SetNormalizeIncomingData(value *bool)
 	SetOrganization(value SourceResponse_organizationable)
+	SetOrganizationExcludedStates(value []string)
 	SetRequiresTrustedForm(value *bool)
 	SetUser(value SourceResponse_userable)
 }

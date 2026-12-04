@@ -62,6 +62,8 @@ type OrganizationResponse struct {
 	einDocument OrganizationResponse_einDocumentable
 	// Indicates whether this organization profile response is active and available in the Leadping API.
 	enabled *bool
+	// Contact-address states excluded from new lead intake across this organization.
+	excludedStates []string
 	// Stable unique identifier of the resource.
 	id *string
 	// Whether this record belongs to demo data.
@@ -273,6 +275,12 @@ func (m *OrganizationResponse) GetEinDocument() OrganizationResponse_einDocument
 // returns a *bool when successful
 func (m *OrganizationResponse) GetEnabled() *bool {
 	return m.enabled
+}
+
+// GetExcludedStates gets the excludedStates property value. Contact-address states excluded from new lead intake across this organization.
+// returns a []string when successful
+func (m *OrganizationResponse) GetExcludedStates() []string {
+	return m.excludedStates
 }
 
 // GetFieldDeserializers the deserialization information for the current model
@@ -526,6 +534,22 @@ func (m *OrganizationResponse) GetFieldDeserializers() map[string]func(i878a80d2
 		}
 		if val != nil {
 			m.SetEnabled(val)
+		}
+		return nil
+	}
+	res["excludedStates"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfPrimitiveValues("string")
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]string, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = *(v.(*string))
+				}
+			}
+			m.SetExcludedStates(res)
 		}
 		return nil
 	}
@@ -1045,6 +1069,12 @@ func (m *OrganizationResponse) Serialize(writer i878a80d2330e89d26896388a3f487ee
 			return err
 		}
 	}
+	if m.GetExcludedStates() != nil {
+		err := writer.WriteCollectionOfStringValues("excludedStates", m.GetExcludedStates())
+		if err != nil {
+			return err
+		}
+	}
 	{
 		err := writer.WriteStringValue("id", m.GetId())
 		if err != nil {
@@ -1320,6 +1350,11 @@ func (m *OrganizationResponse) SetEnabled(value *bool) {
 	m.enabled = value
 }
 
+// SetExcludedStates sets the excludedStates property value. Contact-address states excluded from new lead intake across this organization.
+func (m *OrganizationResponse) SetExcludedStates(value []string) {
+	m.excludedStates = value
+}
+
 // SetId sets the id property value. Stable unique identifier of the resource.
 func (m *OrganizationResponse) SetId(value *string) {
 	m.id = value
@@ -1453,6 +1488,7 @@ type OrganizationResponseable interface {
 	GetEin() *string
 	GetEinDocument() OrganizationResponse_einDocumentable
 	GetEnabled() *bool
+	GetExcludedStates() []string
 	GetId() *string
 	GetIsDemo() *bool
 	GetLowBalanceWarningThreshold() *float64
@@ -1499,6 +1535,7 @@ type OrganizationResponseable interface {
 	SetEin(value *string)
 	SetEinDocument(value OrganizationResponse_einDocumentable)
 	SetEnabled(value *bool)
+	SetExcludedStates(value []string)
 	SetId(value *string)
 	SetIsDemo(value *bool)
 	SetLowBalanceWarningThreshold(value *float64)

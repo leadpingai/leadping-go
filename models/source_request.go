@@ -23,6 +23,8 @@ type SourceRequest struct {
 	defaultTagNames []string
 	// Human-readable description that explains this lead source request to API users.
 	description *string
+	// US contact-address states rejected during source intake.
+	excludedStates []string
 	// Human-readable source name.
 	name *string
 	// Whether to normalize capitalization in incoming lead names and cities.
@@ -84,6 +86,12 @@ func (m *SourceRequest) GetDefaultTagNames() []string {
 // returns a *string when successful
 func (m *SourceRequest) GetDescription() *string {
 	return m.description
+}
+
+// GetExcludedStates gets the excludedStates property value. US contact-address states rejected during source intake.
+// returns a []string when successful
+func (m *SourceRequest) GetExcludedStates() []string {
+	return m.excludedStates
 }
 
 // GetFieldDeserializers the deserialization information for the current model
@@ -159,6 +167,22 @@ func (m *SourceRequest) GetFieldDeserializers() map[string]func(i878a80d2330e89d
 		}
 		if val != nil {
 			m.SetDescription(val)
+		}
+		return nil
+	}
+	res["excludedStates"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfPrimitiveValues("string")
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]string, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = *(v.(*string))
+				}
+			}
+			m.SetExcludedStates(res)
 		}
 		return nil
 	}
@@ -251,6 +275,12 @@ func (m *SourceRequest) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
 			return err
 		}
 	}
+	if m.GetExcludedStates() != nil {
+		err := writer.WriteCollectionOfStringValues("excludedStates", m.GetExcludedStates())
+		if err != nil {
+			return err
+		}
+	}
 	{
 		err := writer.WriteStringValue("name", m.GetName())
 		if err != nil {
@@ -313,6 +343,11 @@ func (m *SourceRequest) SetDescription(value *string) {
 	m.description = value
 }
 
+// SetExcludedStates sets the excludedStates property value. US contact-address states rejected during source intake.
+func (m *SourceRequest) SetExcludedStates(value []string) {
+	m.excludedStates = value
+}
+
 // SetName sets the name property value. Human-readable source name.
 func (m *SourceRequest) SetName(value *string) {
 	m.name = value
@@ -337,6 +372,7 @@ type SourceRequestable interface {
 	GetDefaultTagIds() []string
 	GetDefaultTagNames() []string
 	GetDescription() *string
+	GetExcludedStates() []string
 	GetName() *string
 	GetNormalizeIncomingData() *bool
 	GetRequiresTrustedForm() *bool
@@ -346,6 +382,7 @@ type SourceRequestable interface {
 	SetDefaultTagIds(value []string)
 	SetDefaultTagNames(value []string)
 	SetDescription(value *string)
+	SetExcludedStates(value []string)
 	SetName(value *string)
 	SetNormalizeIncomingData(value *bool)
 	SetRequiresTrustedForm(value *bool)

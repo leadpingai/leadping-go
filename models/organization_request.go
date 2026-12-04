@@ -29,6 +29,8 @@ type OrganizationRequest struct {
 	duplicateLeadLookbackDays *int32
 	// Employer Identification Number used for organization and 10DLC verification.
 	ein *string
+	// Contact-address states excluded from new lead intake across this organization.
+	excludedStates []string
 	// Whether the organization was formed less than 90 days ago.
 	isYoungerThan90 *bool
 	// Wallet balance in USD at or below which the organization receives a low-balance warning.
@@ -132,6 +134,12 @@ func (m *OrganizationRequest) GetEin() *string {
 	return m.ein
 }
 
+// GetExcludedStates gets the excludedStates property value. Contact-address states excluded from new lead intake across this organization.
+// returns a []string when successful
+func (m *OrganizationRequest) GetExcludedStates() []string {
+	return m.excludedStates
+}
+
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *OrganizationRequest) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
@@ -223,6 +231,22 @@ func (m *OrganizationRequest) GetFieldDeserializers() map[string]func(i878a80d23
 		}
 		if val != nil {
 			m.SetEin(val)
+		}
+		return nil
+	}
+	res["excludedStates"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfPrimitiveValues("string")
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]string, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = *(v.(*string))
+				}
+			}
+			m.SetExcludedStates(res)
 		}
 		return nil
 	}
@@ -527,6 +551,12 @@ func (m *OrganizationRequest) Serialize(writer i878a80d2330e89d26896388a3f487eef
 			return err
 		}
 	}
+	if m.GetExcludedStates() != nil {
+		err := writer.WriteCollectionOfStringValues("excludedStates", m.GetExcludedStates())
+		if err != nil {
+			return err
+		}
+	}
 	{
 		err := writer.WriteBoolValue("isYoungerThan90", m.GetIsYoungerThan90())
 		if err != nil {
@@ -670,6 +700,11 @@ func (m *OrganizationRequest) SetEin(value *string) {
 	m.ein = value
 }
 
+// SetExcludedStates sets the excludedStates property value. Contact-address states excluded from new lead intake across this organization.
+func (m *OrganizationRequest) SetExcludedStates(value []string) {
+	m.excludedStates = value
+}
+
 // SetIsYoungerThan90 sets the isYoungerThan90 property value. Whether the organization was formed less than 90 days ago.
 func (m *OrganizationRequest) SetIsYoungerThan90(value *bool) {
 	m.isYoungerThan90 = value
@@ -752,6 +787,7 @@ type OrganizationRequestable interface {
 	GetDescription() *string
 	GetDuplicateLeadLookbackDays() *int32
 	GetEin() *string
+	GetExcludedStates() []string
 	GetIsYoungerThan90() *bool
 	GetLowBalanceWarningThreshold() *float64
 	GetMessagedLeadStatusId() *string
@@ -775,6 +811,7 @@ type OrganizationRequestable interface {
 	SetDescription(value *string)
 	SetDuplicateLeadLookbackDays(value *int32)
 	SetEin(value *string)
+	SetExcludedStates(value []string)
 	SetIsYoungerThan90(value *bool)
 	SetLowBalanceWarningThreshold(value *float64)
 	SetMessagedLeadStatusId(value *string)

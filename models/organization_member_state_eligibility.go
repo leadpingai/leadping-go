@@ -15,6 +15,8 @@ type OrganizationMemberStateEligibility struct {
 	allowedStates []string
 	// Whether all states are eligible, subject to organization and source restrictions.
 	allStates *bool
+	// Contact-address states this member cannot be assigned or contact, in either eligibility mode.
+	excludedStates []string
 }
 
 // NewOrganizationMemberStateEligibility instantiates a new OrganizationMemberStateEligibility and sets the default values.
@@ -48,6 +50,12 @@ func (m *OrganizationMemberStateEligibility) GetAllStates() *bool {
 	return m.allStates
 }
 
+// GetExcludedStates gets the excludedStates property value. Contact-address states this member cannot be assigned or contact, in either eligibility mode.
+// returns a []string when successful
+func (m *OrganizationMemberStateEligibility) GetExcludedStates() []string {
+	return m.excludedStates
+}
+
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *OrganizationMemberStateEligibility) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
@@ -78,6 +86,22 @@ func (m *OrganizationMemberStateEligibility) GetFieldDeserializers() map[string]
 		}
 		return nil
 	}
+	res["excludedStates"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfPrimitiveValues("string")
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]string, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = *(v.(*string))
+				}
+			}
+			m.SetExcludedStates(res)
+		}
+		return nil
+	}
 	return res
 }
 
@@ -91,6 +115,12 @@ func (m *OrganizationMemberStateEligibility) Serialize(writer i878a80d2330e89d26
 	}
 	{
 		err := writer.WriteBoolValue("allStates", m.GetAllStates())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetExcludedStates() != nil {
+		err := writer.WriteCollectionOfStringValues("excludedStates", m.GetExcludedStates())
 		if err != nil {
 			return err
 		}
@@ -119,11 +149,18 @@ func (m *OrganizationMemberStateEligibility) SetAllStates(value *bool) {
 	m.allStates = value
 }
 
+// SetExcludedStates sets the excludedStates property value. Contact-address states this member cannot be assigned or contact, in either eligibility mode.
+func (m *OrganizationMemberStateEligibility) SetExcludedStates(value []string) {
+	m.excludedStates = value
+}
+
 type OrganizationMemberStateEligibilityable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetAllowedStates() []string
 	GetAllStates() *bool
+	GetExcludedStates() []string
 	SetAllowedStates(value []string)
 	SetAllStates(value *bool)
+	SetExcludedStates(value []string)
 }
