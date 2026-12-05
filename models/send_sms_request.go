@@ -18,7 +18,7 @@ type SendSmsRequest struct {
 	conversationId *string
 	// Sender phone number ID used for this outbound SMS or call.
 	fromPhoneNumberId *string
-	// Public HTTPS media URLs to attach. Supplying at least one URL sends the message as MMS.
+	// HTTPS media URLs to send. Single-page PDFs are delivered as JPEG attachments and multi-page PDFs as expiring links in the message body.
 	mediaUrls []string
 	// Idempotency key used to prevent duplicate outbound delivery.
 	outboundIdempotencyKey *string
@@ -196,7 +196,7 @@ func (m *SendSmsRequest) GetFromPhoneNumberId() *string {
 	return m.fromPhoneNumberId
 }
 
-// GetMediaUrls gets the mediaUrls property value. Public HTTPS media URLs to attach. Supplying at least one URL sends the message as MMS.
+// GetMediaUrls gets the mediaUrls property value. HTTPS media URLs to send. Single-page PDFs are delivered as JPEG attachments and multi-page PDFs as expiring links in the message body.
 // returns a []string when successful
 func (m *SendSmsRequest) GetMediaUrls() []string {
 	return m.mediaUrls
@@ -341,7 +341,7 @@ func (m *SendSmsRequest) SetFromPhoneNumberId(value *string) {
 	m.fromPhoneNumberId = value
 }
 
-// SetMediaUrls sets the mediaUrls property value. Public HTTPS media URLs to attach. Supplying at least one URL sends the message as MMS.
+// SetMediaUrls sets the mediaUrls property value. HTTPS media URLs to send. Single-page PDFs are delivered as JPEG attachments and multi-page PDFs as expiring links in the message body.
 func (m *SendSmsRequest) SetMediaUrls(value []string) {
 	m.mediaUrls = value
 }
