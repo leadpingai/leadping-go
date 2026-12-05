@@ -46,6 +46,12 @@ func (m *SmsRequestBuilder) Files() *FilesRequestBuilder {
 	return NewFilesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// Organizations the organizations property
+// returns a *OrganizationsRequestBuilder when successful
+func (m *SmsRequestBuilder) Organizations() *OrganizationsRequestBuilder {
+	return NewOrganizationsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // Send the send property
 // returns a *SendRequestBuilder when successful
 func (m *SmsRequestBuilder) Send() *SendRequestBuilder {
