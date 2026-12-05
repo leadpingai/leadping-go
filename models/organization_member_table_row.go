@@ -24,7 +24,7 @@ type OrganizationMemberTableRow struct {
 	licenseRenewalDate *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// Identifies an organization member's access level and permission scope within Leadping.
 	role *OrganizationMemberRole
-	// Defines the states an organization member can work; this is not verification of professional licensing.
+	// Defines the contact-address states excluded for an organization member.
 	stateEligibility OrganizationMemberStateEligibilityable
 	// Provides a compact API reference to another resource using its stable identifier and human-readable display name.
 	user IdNamePairable
@@ -184,7 +184,7 @@ func (m *OrganizationMemberTableRow) GetRole() *OrganizationMemberRole {
 	return m.role
 }
 
-// GetStateEligibility gets the stateEligibility property value. Defines the states an organization member can work; this is not verification of professional licensing.
+// GetStateEligibility gets the stateEligibility property value. Defines the contact-address states excluded for an organization member.
 // returns a OrganizationMemberStateEligibilityable when successful
 func (m *OrganizationMemberTableRow) GetStateEligibility() OrganizationMemberStateEligibilityable {
 	return m.stateEligibility
@@ -303,7 +303,7 @@ func (m *OrganizationMemberTableRow) SetRole(value *OrganizationMemberRole) {
 	m.role = value
 }
 
-// SetStateEligibility sets the stateEligibility property value. Defines the states an organization member can work; this is not verification of professional licensing.
+// SetStateEligibility sets the stateEligibility property value. Defines the contact-address states excluded for an organization member.
 func (m *OrganizationMemberTableRow) SetStateEligibility(value OrganizationMemberStateEligibilityable) {
 	m.stateEligibility = value
 }

@@ -7,15 +7,11 @@ import (
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
-// OrganizationMemberStateEligibility defines the states an organization member can work; this is not verification of professional licensing.
+// OrganizationMemberStateEligibility defines the contact-address states excluded for an organization member.
 type OrganizationMemberStateEligibility struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
-	// Allowed state abbreviations when all states is false. An empty list permits no states.
-	allowedStates []string
-	// Whether all states are eligible, subject to organization and source restrictions.
-	allStates *bool
-	// Contact-address states this member cannot be assigned or contact, in either eligibility mode.
+	// Members cannot be assigned or contact leads in these states. An empty list excludes no states.
 	excludedStates []string
 }
 
@@ -38,19 +34,7 @@ func (m *OrganizationMemberStateEligibility) GetAdditionalData() map[string]any 
 	return m.additionalData
 }
 
-// GetAllowedStates gets the allowedStates property value. Allowed state abbreviations when all states is false. An empty list permits no states.
-// returns a []string when successful
-func (m *OrganizationMemberStateEligibility) GetAllowedStates() []string {
-	return m.allowedStates
-}
-
-// GetAllStates gets the allStates property value. Whether all states are eligible, subject to organization and source restrictions.
-// returns a *bool when successful
-func (m *OrganizationMemberStateEligibility) GetAllStates() *bool {
-	return m.allStates
-}
-
-// GetExcludedStates gets the excludedStates property value. Contact-address states this member cannot be assigned or contact, in either eligibility mode.
+// GetExcludedStates gets the excludedStates property value. Members cannot be assigned or contact leads in these states. An empty list excludes no states.
 // returns a []string when successful
 func (m *OrganizationMemberStateEligibility) GetExcludedStates() []string {
 	return m.excludedStates
@@ -60,32 +44,6 @@ func (m *OrganizationMemberStateEligibility) GetExcludedStates() []string {
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *OrganizationMemberStateEligibility) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-	res["allowedStates"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfPrimitiveValues("string")
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			res := make([]string, len(val))
-			for i, v := range val {
-				if v != nil {
-					res[i] = *(v.(*string))
-				}
-			}
-			m.SetAllowedStates(res)
-		}
-		return nil
-	}
-	res["allStates"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetBoolValue()
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetAllStates(val)
-		}
-		return nil
-	}
 	res["excludedStates"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetCollectionOfPrimitiveValues("string")
 		if err != nil {
@@ -107,18 +65,6 @@ func (m *OrganizationMemberStateEligibility) GetFieldDeserializers() map[string]
 
 // Serialize serializes information the current object
 func (m *OrganizationMemberStateEligibility) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetAllowedStates() != nil {
-		err := writer.WriteCollectionOfStringValues("allowedStates", m.GetAllowedStates())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteBoolValue("allStates", m.GetAllStates())
-		if err != nil {
-			return err
-		}
-	}
 	if m.GetExcludedStates() != nil {
 		err := writer.WriteCollectionOfStringValues("excludedStates", m.GetExcludedStates())
 		if err != nil {
@@ -139,17 +85,7 @@ func (m *OrganizationMemberStateEligibility) SetAdditionalData(value map[string]
 	m.additionalData = value
 }
 
-// SetAllowedStates sets the allowedStates property value. Allowed state abbreviations when all states is false. An empty list permits no states.
-func (m *OrganizationMemberStateEligibility) SetAllowedStates(value []string) {
-	m.allowedStates = value
-}
-
-// SetAllStates sets the allStates property value. Whether all states are eligible, subject to organization and source restrictions.
-func (m *OrganizationMemberStateEligibility) SetAllStates(value *bool) {
-	m.allStates = value
-}
-
-// SetExcludedStates sets the excludedStates property value. Contact-address states this member cannot be assigned or contact, in either eligibility mode.
+// SetExcludedStates sets the excludedStates property value. Members cannot be assigned or contact leads in these states. An empty list excludes no states.
 func (m *OrganizationMemberStateEligibility) SetExcludedStates(value []string) {
 	m.excludedStates = value
 }
@@ -157,10 +93,6 @@ func (m *OrganizationMemberStateEligibility) SetExcludedStates(value []string) {
 type OrganizationMemberStateEligibilityable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetAllowedStates() []string
-	GetAllStates() *bool
 	GetExcludedStates() []string
-	SetAllowedStates(value []string)
-	SetAllStates(value *bool)
 	SetExcludedStates(value []string)
 }

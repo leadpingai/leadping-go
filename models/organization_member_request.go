@@ -15,7 +15,7 @@ type OrganizationMemberRequest struct {
 	email *string
 	// Identifies an organization member's access level and permission scope within Leadping.
 	role *OrganizationMemberRole
-	// Defines the states an organization member can work; this is not verification of professional licensing.
+	// Defines the contact-address states excluded for an organization member.
 	stateEligibility OrganizationMemberRequest_stateEligibilityable
 	// User ID to add, update, or remove from the organization.
 	userId *string
@@ -99,7 +99,7 @@ func (m *OrganizationMemberRequest) GetRole() *OrganizationMemberRole {
 	return m.role
 }
 
-// GetStateEligibility gets the stateEligibility property value. Defines the states an organization member can work; this is not verification of professional licensing.
+// GetStateEligibility gets the stateEligibility property value. Defines the contact-address states excluded for an organization member.
 // returns a OrganizationMemberRequest_stateEligibilityable when successful
 func (m *OrganizationMemberRequest) GetStateEligibility() OrganizationMemberRequest_stateEligibilityable {
 	return m.stateEligibility
@@ -162,7 +162,7 @@ func (m *OrganizationMemberRequest) SetRole(value *OrganizationMemberRole) {
 	m.role = value
 }
 
-// SetStateEligibility sets the stateEligibility property value. Defines the states an organization member can work; this is not verification of professional licensing.
+// SetStateEligibility sets the stateEligibility property value. Defines the contact-address states excluded for an organization member.
 func (m *OrganizationMemberRequest) SetStateEligibility(value OrganizationMemberRequest_stateEligibilityable) {
 	m.stateEligibility = value
 }

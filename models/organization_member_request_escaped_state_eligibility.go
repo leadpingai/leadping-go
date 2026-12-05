@@ -7,7 +7,7 @@ import (
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
-// OrganizationMemberRequest_stateEligibility defines the states an organization member can work; this is not verification of professional licensing.
+// OrganizationMemberRequest_stateEligibility defines the contact-address states excluded for an organization member.
 type OrganizationMemberRequest_stateEligibility struct {
 	OrganizationMemberStateEligibility
 }
