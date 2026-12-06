@@ -68,6 +68,8 @@ type ConversationResponse struct {
 	lastEventIsInternalNote *bool
 	// UTC timestamp of the latest inbound customer activity.
 	lastInboundAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	// Identifier of the latest inbound activity when the source supplies one.
+	lastInboundEventId *string
 	// Preview of the latest inbound customer activity, preserved across outbound updates.
 	lastInboundSnippet *string
 	// Last name of the lead, user, or contact represented by this conversation response.
@@ -519,6 +521,16 @@ func (m *ConversationResponse) GetFieldDeserializers() map[string]func(i878a80d2
 		}
 		return nil
 	}
+	res["lastInboundEventId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetLastInboundEventId(val)
+		}
+		return nil
+	}
 	res["lastInboundSnippet"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -782,6 +794,12 @@ func (m *ConversationResponse) GetLastEventIsInternalNote() *bool {
 // returns a *Time when successful
 func (m *ConversationResponse) GetLastInboundAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.lastInboundAt
+}
+
+// GetLastInboundEventId gets the lastInboundEventId property value. Identifier of the latest inbound activity when the source supplies one.
+// returns a *string when successful
+func (m *ConversationResponse) GetLastInboundEventId() *string {
+	return m.lastInboundEventId
 }
 
 // GetLastInboundSnippet gets the lastInboundSnippet property value. Preview of the latest inbound customer activity, preserved across outbound updates.
@@ -1069,6 +1087,12 @@ func (m *ConversationResponse) Serialize(writer i878a80d2330e89d26896388a3f487ee
 		}
 	}
 	{
+		err := writer.WriteStringValue("lastInboundEventId", m.GetLastInboundEventId())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("lastInboundSnippet", m.GetLastInboundSnippet())
 		if err != nil {
 			return err
@@ -1337,6 +1361,11 @@ func (m *ConversationResponse) SetLastInboundAt(value *i336074805fc853987abe6f7f
 	m.lastInboundAt = value
 }
 
+// SetLastInboundEventId sets the lastInboundEventId property value. Identifier of the latest inbound activity when the source supplies one.
+func (m *ConversationResponse) SetLastInboundEventId(value *string) {
+	m.lastInboundEventId = value
+}
+
 // SetLastInboundSnippet sets the lastInboundSnippet property value. Preview of the latest inbound customer activity, preserved across outbound updates.
 func (m *ConversationResponse) SetLastInboundSnippet(value *string) {
 	m.lastInboundSnippet = value
@@ -1463,6 +1492,7 @@ type ConversationResponseable interface {
 	GetLastEventAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetLastEventIsInternalNote() *bool
 	GetLastInboundAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	GetLastInboundEventId() *string
 	GetLastInboundSnippet() *string
 	GetLastName() *string
 	GetLastSnippet() *string
@@ -1510,6 +1540,7 @@ type ConversationResponseable interface {
 	SetLastEventAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetLastEventIsInternalNote(value *bool)
 	SetLastInboundAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
+	SetLastInboundEventId(value *string)
 	SetLastInboundSnippet(value *string)
 	SetLastName(value *string)
 	SetLastSnippet(value *string)

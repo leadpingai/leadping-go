@@ -66,6 +66,8 @@ type SmsEventTableRow struct {
 	leadAvatarUrl *string
 	// Media attached to this SMS/MMS event.
 	media []MessageMediaAttachmentable
+	// Last persisted revision of this message.
+	modifiedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// Organization summary connected to this SMS event table row.
 	organization *string
 	// Organization display name shown for this SMS event.
@@ -519,6 +521,16 @@ func (m *SmsEventTableRow) GetFieldDeserializers() map[string]func(i878a80d2330e
 		}
 		return nil
 	}
+	res["modifiedAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetTimeValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetModifiedAt(val)
+		}
+		return nil
+	}
 	res["organization"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -764,6 +776,12 @@ func (m *SmsEventTableRow) GetLeadAvatarUrl() *string {
 // returns a []MessageMediaAttachmentable when successful
 func (m *SmsEventTableRow) GetMedia() []MessageMediaAttachmentable {
 	return m.media
+}
+
+// GetModifiedAt gets the modifiedAt property value. Last persisted revision of this message.
+// returns a *Time when successful
+func (m *SmsEventTableRow) GetModifiedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
+	return m.modifiedAt
 }
 
 // GetOrganization gets the organization property value. Organization summary connected to this SMS event table row.
@@ -1057,6 +1075,12 @@ func (m *SmsEventTableRow) Serialize(writer i878a80d2330e89d26896388a3f487eef27b
 		}
 	}
 	{
+		err := writer.WriteTimeValue("modifiedAt", m.GetModifiedAt())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("organization", m.GetOrganization())
 		if err != nil {
 			return err
@@ -1322,6 +1346,11 @@ func (m *SmsEventTableRow) SetMedia(value []MessageMediaAttachmentable) {
 	m.media = value
 }
 
+// SetModifiedAt sets the modifiedAt property value. Last persisted revision of this message.
+func (m *SmsEventTableRow) SetModifiedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
+	m.modifiedAt = value
+}
+
 // SetOrganization sets the organization property value. Organization summary connected to this SMS event table row.
 func (m *SmsEventTableRow) SetOrganization(value *string) {
 	m.organization = value
@@ -1447,6 +1476,7 @@ type SmsEventTableRowable interface {
 	GetLead() IdNamePairable
 	GetLeadAvatarUrl() *string
 	GetMedia() []MessageMediaAttachmentable
+	GetModifiedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetOrganization() *string
 	GetOrganizationName() *string
 	GetOutboundPhoneNumberId() *string
@@ -1493,6 +1523,7 @@ type SmsEventTableRowable interface {
 	SetLead(value IdNamePairable)
 	SetLeadAvatarUrl(value *string)
 	SetMedia(value []MessageMediaAttachmentable)
+	SetModifiedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetOrganization(value *string)
 	SetOrganizationName(value *string)
 	SetOutboundPhoneNumberId(value *string)
