@@ -12,6 +12,8 @@ import (
 type OutboundPhoneNumberCapacity struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
+	// Time at which the sender's usage and next slots were evaluated.
+	calculatedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// Indicates whether Leadping successfully calculated capacity for this phone number.
 	capacityAvailable *bool
 	// Human-readable reason for the current phone-number health state.
@@ -107,6 +109,12 @@ func (m *OutboundPhoneNumberCapacity) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
+// GetCalculatedAt gets the calculatedAt property value. Time at which the sender's usage and next slots were evaluated.
+// returns a *Time when successful
+func (m *OutboundPhoneNumberCapacity) GetCalculatedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
+	return m.calculatedAt
+}
+
 // GetCapacityAvailable gets the capacityAvailable property value. Indicates whether Leadping successfully calculated capacity for this phone number.
 // returns a *bool when successful
 func (m *OutboundPhoneNumberCapacity) GetCapacityAvailable() *bool {
@@ -117,6 +125,16 @@ func (m *OutboundPhoneNumberCapacity) GetCapacityAvailable() *bool {
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *OutboundPhoneNumberCapacity) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+	res["calculatedAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetTimeValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetCalculatedAt(val)
+		}
+		return nil
+	}
 	res["capacityAvailable"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetBoolValue()
 		if err != nil {
@@ -709,6 +727,12 @@ func (m *OutboundPhoneNumberCapacity) GetVoiceUsedToday() *int32 {
 // Serialize serializes information the current object
 func (m *OutboundPhoneNumberCapacity) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
+		err := writer.WriteTimeValue("calculatedAt", m.GetCalculatedAt())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteBoolValue("capacityAvailable", m.GetCapacityAvailable())
 		if err != nil {
 			return err
@@ -947,6 +971,11 @@ func (m *OutboundPhoneNumberCapacity) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
+// SetCalculatedAt sets the calculatedAt property value. Time at which the sender's usage and next slots were evaluated.
+func (m *OutboundPhoneNumberCapacity) SetCalculatedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
+	m.calculatedAt = value
+}
+
 // SetCapacityAvailable sets the capacityAvailable property value. Indicates whether Leadping successfully calculated capacity for this phone number.
 func (m *OutboundPhoneNumberCapacity) SetCapacityAvailable(value *bool) {
 	m.capacityAvailable = value
@@ -1135,6 +1164,7 @@ func (m *OutboundPhoneNumberCapacity) SetVoiceUsedToday(value *int32) {
 type OutboundPhoneNumberCapacityable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetCalculatedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetCapacityAvailable() *bool
 	GetHealthReason() *string
 	GetHealthStatus() *PhoneNumberOutboundHealthStatus
@@ -1172,6 +1202,7 @@ type OutboundPhoneNumberCapacityable interface {
 	GetVoiceUsedThisHour() *int32
 	GetVoiceUsedThisMinute() *int32
 	GetVoiceUsedToday() *int32
+	SetCalculatedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetCapacityAvailable(value *bool)
 	SetHealthReason(value *string)
 	SetHealthStatus(value *PhoneNumberOutboundHealthStatus)
