@@ -32,6 +32,8 @@ type AutomationActionRunRecord struct {
 	order *int32
 	// Number of processing attempts made for this workflow or delivery request.
 	processingAttempts *int32
+	// The replyTimedOut property
+	replyTimedOut *bool
 	// UTC timestamp when this automation action run record was scheduled.
 	scheduledAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// Connection selected by a control-flow action such as a weighted random split.
@@ -205,6 +207,16 @@ func (m *AutomationActionRunRecord) GetFieldDeserializers() map[string]func(i878
 		}
 		return nil
 	}
+	res["replyTimedOut"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetReplyTimedOut(val)
+		}
+		return nil
+	}
 	res["scheduledAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetTimeValue()
 		if err != nil {
@@ -290,6 +302,12 @@ func (m *AutomationActionRunRecord) GetOrder() *int32 {
 // returns a *int32 when successful
 func (m *AutomationActionRunRecord) GetProcessingAttempts() *int32 {
 	return m.processingAttempts
+}
+
+// GetReplyTimedOut gets the replyTimedOut property value. The replyTimedOut property
+// returns a *bool when successful
+func (m *AutomationActionRunRecord) GetReplyTimedOut() *bool {
+	return m.replyTimedOut
 }
 
 // GetScheduledAt gets the scheduledAt property value. UTC timestamp when this automation action run record was scheduled.
@@ -386,6 +404,12 @@ func (m *AutomationActionRunRecord) Serialize(writer i878a80d2330e89d26896388a3f
 	}
 	{
 		err := writer.WriteInt32Value("processingAttempts", m.GetProcessingAttempts())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteBoolValue("replyTimedOut", m.GetReplyTimedOut())
 		if err != nil {
 			return err
 		}
@@ -490,6 +514,11 @@ func (m *AutomationActionRunRecord) SetProcessingAttempts(value *int32) {
 	m.processingAttempts = value
 }
 
+// SetReplyTimedOut sets the replyTimedOut property value. The replyTimedOut property
+func (m *AutomationActionRunRecord) SetReplyTimedOut(value *bool) {
+	m.replyTimedOut = value
+}
+
 // SetScheduledAt sets the scheduledAt property value. UTC timestamp when this automation action run record was scheduled.
 func (m *AutomationActionRunRecord) SetScheduledAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.scheduledAt = value
@@ -533,6 +562,7 @@ type AutomationActionRunRecordable interface {
 	GetNextRetryAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetOrder() *int32
 	GetProcessingAttempts() *int32
+	GetReplyTimedOut() *bool
 	GetScheduledAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetSelectedConnectionId() *string
 	GetSmsDelivery() AutomationActionRunRecord_smsDeliveryable
@@ -549,6 +579,7 @@ type AutomationActionRunRecordable interface {
 	SetNextRetryAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetOrder(value *int32)
 	SetProcessingAttempts(value *int32)
+	SetReplyTimedOut(value *bool)
 	SetScheduledAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetSelectedConnectionId(value *string)
 	SetSmsDelivery(value AutomationActionRunRecord_smsDeliveryable)

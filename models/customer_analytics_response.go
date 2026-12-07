@@ -34,6 +34,10 @@ type CustomerAnalyticsResponse struct {
 	rangeEscaped AnalyticsDateRangeable
 	// Measures how quickly and consistently an organization responds to leads across supported communication channels.
 	responseMetrics CustomerResponseMetricsable
+	// Lead intake and conversions for each configured source.
+	sourceMetrics []SourceMetricsRowable
+	// Name of the source when the report covers a single source.
+	sourceName *string
 	// Summarizes an organization's primary lead, response, communication, and conversion KPIs for the selected period.
 	summary CustomerAnalyticsSummaryable
 }
@@ -201,6 +205,32 @@ func (m *CustomerAnalyticsResponse) GetFieldDeserializers() map[string]func(i878
 		}
 		return nil
 	}
+	res["sourceMetrics"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfObjectValues(CreateSourceMetricsRowFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]SourceMetricsRowable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(SourceMetricsRowable)
+				}
+			}
+			m.SetSourceMetrics(res)
+		}
+		return nil
+	}
+	res["sourceName"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetSourceName(val)
+		}
+		return nil
+	}
 	res["summary"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetObjectValue(CreateCustomerAnalyticsSummaryFromDiscriminatorValue)
 		if err != nil {
@@ -260,6 +290,18 @@ func (m *CustomerAnalyticsResponse) GetRangeEscaped() AnalyticsDateRangeable {
 // returns a CustomerResponseMetricsable when successful
 func (m *CustomerAnalyticsResponse) GetResponseMetrics() CustomerResponseMetricsable {
 	return m.responseMetrics
+}
+
+// GetSourceMetrics gets the sourceMetrics property value. Lead intake and conversions for each configured source.
+// returns a []SourceMetricsRowable when successful
+func (m *CustomerAnalyticsResponse) GetSourceMetrics() []SourceMetricsRowable {
+	return m.sourceMetrics
+}
+
+// GetSourceName gets the sourceName property value. Name of the source when the report covers a single source.
+// returns a *string when successful
+func (m *CustomerAnalyticsResponse) GetSourceName() *string {
+	return m.sourceName
 }
 
 // GetSummary gets the summary property value. Summarizes an organization's primary lead, response, communication, and conversion KPIs for the selected period.
@@ -348,6 +390,24 @@ func (m *CustomerAnalyticsResponse) Serialize(writer i878a80d2330e89d26896388a3f
 			return err
 		}
 	}
+	if m.GetSourceMetrics() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetSourceMetrics()))
+		for i, v := range m.GetSourceMetrics() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err := writer.WriteCollectionOfObjectValues("sourceMetrics", cast)
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("sourceName", m.GetSourceName())
+		if err != nil {
+			return err
+		}
+	}
 	{
 		err := writer.WriteObjectValue("summary", m.GetSummary())
 		if err != nil {
@@ -423,6 +483,16 @@ func (m *CustomerAnalyticsResponse) SetResponseMetrics(value CustomerResponseMet
 	m.responseMetrics = value
 }
 
+// SetSourceMetrics sets the sourceMetrics property value. Lead intake and conversions for each configured source.
+func (m *CustomerAnalyticsResponse) SetSourceMetrics(value []SourceMetricsRowable) {
+	m.sourceMetrics = value
+}
+
+// SetSourceName sets the sourceName property value. Name of the source when the report covers a single source.
+func (m *CustomerAnalyticsResponse) SetSourceName(value *string) {
+	m.sourceName = value
+}
+
 // SetSummary sets the summary property value. Summarizes an organization's primary lead, response, communication, and conversion KPIs for the selected period.
 func (m *CustomerAnalyticsResponse) SetSummary(value CustomerAnalyticsSummaryable) {
 	m.summary = value
@@ -442,6 +512,8 @@ type CustomerAnalyticsResponseable interface {
 	GetNeedsAttention() []CustomerNeedsAttentionItemable
 	GetRangeEscaped() AnalyticsDateRangeable
 	GetResponseMetrics() CustomerResponseMetricsable
+	GetSourceMetrics() []SourceMetricsRowable
+	GetSourceName() *string
 	GetSummary() CustomerAnalyticsSummaryable
 	SetActivationHealth(value CustomerActivationHealthable)
 	SetAutomationHealth(value CustomerAutomationHealthable)
@@ -454,5 +526,7 @@ type CustomerAnalyticsResponseable interface {
 	SetNeedsAttention(value []CustomerNeedsAttentionItemable)
 	SetRangeEscaped(value AnalyticsDateRangeable)
 	SetResponseMetrics(value CustomerResponseMetricsable)
+	SetSourceMetrics(value []SourceMetricsRowable)
+	SetSourceName(value *string)
 	SetSummary(value CustomerAnalyticsSummaryable)
 }

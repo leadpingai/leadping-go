@@ -13,6 +13,8 @@ type AutomationConnection struct {
 	additionalData map[string]any
 	// Unique identifier for this connection.
 	id *string
+	// Follow this connection only when the source step's reply window expires.
+	onTimeout *bool
 	// Graph node identifier where the connection begins.
 	sourceNodeId *string
 	// Graph node identifier where the connection ends.
@@ -51,6 +53,16 @@ func (m *AutomationConnection) GetFieldDeserializers() map[string]func(i878a80d2
 		}
 		if val != nil {
 			m.SetId(val)
+		}
+		return nil
+	}
+	res["onTimeout"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetOnTimeout(val)
 		}
 		return nil
 	}
@@ -93,6 +105,12 @@ func (m *AutomationConnection) GetId() *string {
 	return m.id
 }
 
+// GetOnTimeout gets the onTimeout property value. Follow this connection only when the source step's reply window expires.
+// returns a *bool when successful
+func (m *AutomationConnection) GetOnTimeout() *bool {
+	return m.onTimeout
+}
+
 // GetSourceNodeId gets the sourceNodeId property value. Graph node identifier where the connection begins.
 // returns a *string when successful
 func (m *AutomationConnection) GetSourceNodeId() *string {
@@ -115,6 +133,12 @@ func (m *AutomationConnection) GetWeight() *int32 {
 func (m *AutomationConnection) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
 		err := writer.WriteStringValue("id", m.GetId())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteBoolValue("onTimeout", m.GetOnTimeout())
 		if err != nil {
 			return err
 		}
@@ -156,6 +180,11 @@ func (m *AutomationConnection) SetId(value *string) {
 	m.id = value
 }
 
+// SetOnTimeout sets the onTimeout property value. Follow this connection only when the source step's reply window expires.
+func (m *AutomationConnection) SetOnTimeout(value *bool) {
+	m.onTimeout = value
+}
+
 // SetSourceNodeId sets the sourceNodeId property value. Graph node identifier where the connection begins.
 func (m *AutomationConnection) SetSourceNodeId(value *string) {
 	m.sourceNodeId = value
@@ -175,10 +204,12 @@ type AutomationConnectionable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetId() *string
+	GetOnTimeout() *bool
 	GetSourceNodeId() *string
 	GetTargetNodeId() *string
 	GetWeight() *int32
 	SetId(value *string)
+	SetOnTimeout(value *bool)
 	SetSourceNodeId(value *string)
 	SetTargetNodeId(value *string)
 	SetWeight(value *int32)

@@ -21,6 +21,8 @@ type SuppressionEntryRequest struct {
 	reason *string
 	// Optional provider or customer identifier that uniquely identifies the recipient.
 	recipientIdentifier *string
+	// The specific suppression entry selected for administrative release.
+	suppressionEntryId *string
 }
 
 // NewSuppressionEntryRequest instantiates a new SuppressionEntryRequest and sets the default values.
@@ -108,6 +110,16 @@ func (m *SuppressionEntryRequest) GetFieldDeserializers() map[string]func(i878a8
 		}
 		return nil
 	}
+	res["suppressionEntryId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetSuppressionEntryId(val)
+		}
+		return nil
+	}
 	return res
 }
 
@@ -127,6 +139,12 @@ func (m *SuppressionEntryRequest) GetReason() *string {
 // returns a *string when successful
 func (m *SuppressionEntryRequest) GetRecipientIdentifier() *string {
 	return m.recipientIdentifier
+}
+
+// GetSuppressionEntryId gets the suppressionEntryId property value. The specific suppression entry selected for administrative release.
+// returns a *string when successful
+func (m *SuppressionEntryRequest) GetSuppressionEntryId() *string {
+	return m.suppressionEntryId
 }
 
 // Serialize serializes information the current object
@@ -157,6 +175,12 @@ func (m *SuppressionEntryRequest) Serialize(writer i878a80d2330e89d26896388a3f48
 	}
 	{
 		err := writer.WriteStringValue("recipientIdentifier", m.GetRecipientIdentifier())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("suppressionEntryId", m.GetSuppressionEntryId())
 		if err != nil {
 			return err
 		}
@@ -200,6 +224,11 @@ func (m *SuppressionEntryRequest) SetRecipientIdentifier(value *string) {
 	m.recipientIdentifier = value
 }
 
+// SetSuppressionEntryId sets the suppressionEntryId property value. The specific suppression entry selected for administrative release.
+func (m *SuppressionEntryRequest) SetSuppressionEntryId(value *string) {
+	m.suppressionEntryId = value
+}
+
 type SuppressionEntryRequestable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
@@ -208,9 +237,11 @@ type SuppressionEntryRequestable interface {
 	GetPhoneNumber() *string
 	GetReason() *string
 	GetRecipientIdentifier() *string
+	GetSuppressionEntryId() *string
 	SetChannel(value *string)
 	SetEmail(value *string)
 	SetPhoneNumber(value *string)
 	SetReason(value *string)
 	SetRecipientIdentifier(value *string)
+	SetSuppressionEntryId(value *string)
 }

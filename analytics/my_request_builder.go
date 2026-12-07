@@ -77,6 +77,12 @@ func (m *MyRequestBuilder) Get(ctx context.Context, requestConfiguration *i2ae41
 	return res.(i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.CustomerAnalyticsResponseable), nil
 }
 
+// Sources the sources property
+// returns a *MySourcesRequestBuilder when successful
+func (m *MyRequestBuilder) Sources() *MySourcesRequestBuilder {
+	return NewMySourcesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // ToGetRequestInformation returns current-organization analytics for lead communication, including event volume, response metrics, and date-range filtering.
 // returns a *RequestInformation when successful
 func (m *MyRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[MyRequestBuilderGetQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
