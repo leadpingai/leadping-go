@@ -54,7 +54,7 @@ type OrganizationResponse struct {
 	description *string
 	// Domain name connected to the organization website or activation workflow.
 	domain *string
-	// Days to look back for possible duplicate leads across the organization. Zero disables detection.
+	// Days to look back when rejecting duplicate submissions across the organization. Zero allows duplicates.
 	duplicateLeadLookbackDays *int32
 	// Employer Identification Number used for organization and 10DLC verification.
 	ein *string
@@ -253,7 +253,7 @@ func (m *OrganizationResponse) GetDomain() *string {
 	return m.domain
 }
 
-// GetDuplicateLeadLookbackDays gets the duplicateLeadLookbackDays property value. Days to look back for possible duplicate leads across the organization. Zero disables detection.
+// GetDuplicateLeadLookbackDays gets the duplicateLeadLookbackDays property value. Days to look back when rejecting duplicate submissions across the organization. Zero allows duplicates.
 // returns a *int32 when successful
 func (m *OrganizationResponse) GetDuplicateLeadLookbackDays() *int32 {
 	return m.duplicateLeadLookbackDays
@@ -1330,7 +1330,7 @@ func (m *OrganizationResponse) SetDomain(value *string) {
 	m.domain = value
 }
 
-// SetDuplicateLeadLookbackDays sets the duplicateLeadLookbackDays property value. Days to look back for possible duplicate leads across the organization. Zero disables detection.
+// SetDuplicateLeadLookbackDays sets the duplicateLeadLookbackDays property value. Days to look back when rejecting duplicate submissions across the organization. Zero allows duplicates.
 func (m *OrganizationResponse) SetDuplicateLeadLookbackDays(value *int32) {
 	m.duplicateLeadLookbackDays = value
 }

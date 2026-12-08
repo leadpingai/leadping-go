@@ -30,6 +30,8 @@ type CustomerAnalyticsResponse struct {
 	leadTrend CustomerLeadTrendable
 	// Date and time when this Leadping customer analytics was needs attention.
 	needsAttention []CustomerNeedsAttentionItemable
+	// Period totals and daily or weekly communication trends.
+	performance CommunicationPerformanceable
 	// Defines the inclusive reporting window and comparison window used to calculate Leadping analytics.
 	rangeEscaped AnalyticsDateRangeable
 	// Measures how quickly and consistently an organization responds to leads across supported communication channels.
@@ -40,6 +42,8 @@ type CustomerAnalyticsResponse struct {
 	sourceName *string
 	// Summarizes an organization's primary lead, response, communication, and conversion KPIs for the selected period.
 	summary CustomerAnalyticsSummaryable
+	// Selected-period lead outcomes by current assignee for each organization user.
+	userMetrics []UserMetricsRowable
 }
 
 // NewCustomerAnalyticsResponse instantiates a new CustomerAnalyticsResponse and sets the default values.
@@ -185,6 +189,16 @@ func (m *CustomerAnalyticsResponse) GetFieldDeserializers() map[string]func(i878
 		}
 		return nil
 	}
+	res["performance"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateCommunicationPerformanceFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPerformance(val.(CommunicationPerformanceable))
+		}
+		return nil
+	}
 	res["range"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetObjectValue(CreateAnalyticsDateRangeFromDiscriminatorValue)
 		if err != nil {
@@ -241,6 +255,22 @@ func (m *CustomerAnalyticsResponse) GetFieldDeserializers() map[string]func(i878
 		}
 		return nil
 	}
+	res["userMetrics"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfObjectValues(CreateUserMetricsRowFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]UserMetricsRowable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(UserMetricsRowable)
+				}
+			}
+			m.SetUserMetrics(res)
+		}
+		return nil
+	}
 	return res
 }
 
@@ -280,6 +310,12 @@ func (m *CustomerAnalyticsResponse) GetNeedsAttention() []CustomerNeedsAttention
 	return m.needsAttention
 }
 
+// GetPerformance gets the performance property value. Period totals and daily or weekly communication trends.
+// returns a CommunicationPerformanceable when successful
+func (m *CustomerAnalyticsResponse) GetPerformance() CommunicationPerformanceable {
+	return m.performance
+}
+
 // GetRangeEscaped gets the range property value. Defines the inclusive reporting window and comparison window used to calculate Leadping analytics.
 // returns a AnalyticsDateRangeable when successful
 func (m *CustomerAnalyticsResponse) GetRangeEscaped() AnalyticsDateRangeable {
@@ -308,6 +344,12 @@ func (m *CustomerAnalyticsResponse) GetSourceName() *string {
 // returns a CustomerAnalyticsSummaryable when successful
 func (m *CustomerAnalyticsResponse) GetSummary() CustomerAnalyticsSummaryable {
 	return m.summary
+}
+
+// GetUserMetrics gets the userMetrics property value. Selected-period lead outcomes by current assignee for each organization user.
+// returns a []UserMetricsRowable when successful
+func (m *CustomerAnalyticsResponse) GetUserMetrics() []UserMetricsRowable {
+	return m.userMetrics
 }
 
 // Serialize serializes information the current object
@@ -379,6 +421,12 @@ func (m *CustomerAnalyticsResponse) Serialize(writer i878a80d2330e89d26896388a3f
 		}
 	}
 	{
+		err := writer.WriteObjectValue("performance", m.GetPerformance())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteObjectValue("range", m.GetRangeEscaped())
 		if err != nil {
 			return err
@@ -410,6 +458,18 @@ func (m *CustomerAnalyticsResponse) Serialize(writer i878a80d2330e89d26896388a3f
 	}
 	{
 		err := writer.WriteObjectValue("summary", m.GetSummary())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetUserMetrics() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetUserMetrics()))
+		for i, v := range m.GetUserMetrics() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err := writer.WriteCollectionOfObjectValues("userMetrics", cast)
 		if err != nil {
 			return err
 		}
@@ -473,6 +533,11 @@ func (m *CustomerAnalyticsResponse) SetNeedsAttention(value []CustomerNeedsAtten
 	m.needsAttention = value
 }
 
+// SetPerformance sets the performance property value. Period totals and daily or weekly communication trends.
+func (m *CustomerAnalyticsResponse) SetPerformance(value CommunicationPerformanceable) {
+	m.performance = value
+}
+
 // SetRangeEscaped sets the range property value. Defines the inclusive reporting window and comparison window used to calculate Leadping analytics.
 func (m *CustomerAnalyticsResponse) SetRangeEscaped(value AnalyticsDateRangeable) {
 	m.rangeEscaped = value
@@ -498,6 +563,11 @@ func (m *CustomerAnalyticsResponse) SetSummary(value CustomerAnalyticsSummaryabl
 	m.summary = value
 }
 
+// SetUserMetrics sets the userMetrics property value. Selected-period lead outcomes by current assignee for each organization user.
+func (m *CustomerAnalyticsResponse) SetUserMetrics(value []UserMetricsRowable) {
+	m.userMetrics = value
+}
+
 type CustomerAnalyticsResponseable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
@@ -510,11 +580,13 @@ type CustomerAnalyticsResponseable interface {
 	GetLeadSources() []CustomerLeadSourceBreakdownable
 	GetLeadTrend() CustomerLeadTrendable
 	GetNeedsAttention() []CustomerNeedsAttentionItemable
+	GetPerformance() CommunicationPerformanceable
 	GetRangeEscaped() AnalyticsDateRangeable
 	GetResponseMetrics() CustomerResponseMetricsable
 	GetSourceMetrics() []SourceMetricsRowable
 	GetSourceName() *string
 	GetSummary() CustomerAnalyticsSummaryable
+	GetUserMetrics() []UserMetricsRowable
 	SetActivationHealth(value CustomerActivationHealthable)
 	SetAutomationHealth(value CustomerAutomationHealthable)
 	SetCommunicationUsage(value CustomerCommunicationUsageable)
@@ -524,9 +596,11 @@ type CustomerAnalyticsResponseable interface {
 	SetLeadSources(value []CustomerLeadSourceBreakdownable)
 	SetLeadTrend(value CustomerLeadTrendable)
 	SetNeedsAttention(value []CustomerNeedsAttentionItemable)
+	SetPerformance(value CommunicationPerformanceable)
 	SetRangeEscaped(value AnalyticsDateRangeable)
 	SetResponseMetrics(value CustomerResponseMetricsable)
 	SetSourceMetrics(value []SourceMetricsRowable)
 	SetSourceName(value *string)
 	SetSummary(value CustomerAnalyticsSummaryable)
+	SetUserMetrics(value []UserMetricsRowable)
 }

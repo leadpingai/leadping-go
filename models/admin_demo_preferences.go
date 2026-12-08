@@ -7,7 +7,7 @@ import (
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
-// AdminDemoPreferences controls demo presentation for an individual platform admin.
+// AdminDemoPreferences controls display preferences for an individual platform admin.
 type AdminDemoPreferences struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
@@ -15,6 +15,8 @@ type AdminDemoPreferences struct {
 	showDemoData *bool
 	// Whether demo records display a demo indicator.
 	showDemoMarkers *bool
+	// Whether platform admin controls appear when viewing an organization.
+	showOrganizationAdminControls *bool
 }
 
 // NewAdminDemoPreferences instantiates a new AdminDemoPreferences and sets the default values.
@@ -60,6 +62,16 @@ func (m *AdminDemoPreferences) GetFieldDeserializers() map[string]func(i878a80d2
 		}
 		return nil
 	}
+	res["showOrganizationAdminControls"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetShowOrganizationAdminControls(val)
+		}
+		return nil
+	}
 	return res
 }
 
@@ -75,6 +87,12 @@ func (m *AdminDemoPreferences) GetShowDemoMarkers() *bool {
 	return m.showDemoMarkers
 }
 
+// GetShowOrganizationAdminControls gets the showOrganizationAdminControls property value. Whether platform admin controls appear when viewing an organization.
+// returns a *bool when successful
+func (m *AdminDemoPreferences) GetShowOrganizationAdminControls() *bool {
+	return m.showOrganizationAdminControls
+}
+
 // Serialize serializes information the current object
 func (m *AdminDemoPreferences) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
@@ -85,6 +103,12 @@ func (m *AdminDemoPreferences) Serialize(writer i878a80d2330e89d26896388a3f487ee
 	}
 	{
 		err := writer.WriteBoolValue("showDemoMarkers", m.GetShowDemoMarkers())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteBoolValue("showOrganizationAdminControls", m.GetShowOrganizationAdminControls())
 		if err != nil {
 			return err
 		}
@@ -113,11 +137,18 @@ func (m *AdminDemoPreferences) SetShowDemoMarkers(value *bool) {
 	m.showDemoMarkers = value
 }
 
+// SetShowOrganizationAdminControls sets the showOrganizationAdminControls property value. Whether platform admin controls appear when viewing an organization.
+func (m *AdminDemoPreferences) SetShowOrganizationAdminControls(value *bool) {
+	m.showOrganizationAdminControls = value
+}
+
 type AdminDemoPreferencesable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetShowDemoData() *bool
 	GetShowDemoMarkers() *bool
+	GetShowOrganizationAdminControls() *bool
 	SetShowDemoData(value *bool)
 	SetShowDemoMarkers(value *bool)
+	SetShowOrganizationAdminControls(value *bool)
 }

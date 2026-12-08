@@ -54,6 +54,16 @@ type LeadMetadata struct {
 	landingPage *string
 	// Server-issued timestamp for successful Leadping Consent evidence and recipient validation.
 	leadpingConsentCheckedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	// The marketId property
+	marketId *string
+	// The marketIntakeId property
+	marketIntakeId *string
+	// The marketName property
+	marketName *string
+	// The marketPoolId property
+	marketPoolId *string
+	// The marketPoolName property
+	marketPoolName *string
 	// Organization ID that owns this lead's attribution metadata.
 	organizationId *string
 	// Organization name captured at intake for searching lead attribution.
@@ -437,6 +447,56 @@ func (m *LeadMetadata) GetFieldDeserializers() map[string]func(i878a80d2330e89d2
 		}
 		return nil
 	}
+	res["marketId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetMarketId(val)
+		}
+		return nil
+	}
+	res["marketIntakeId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetMarketIntakeId(val)
+		}
+		return nil
+	}
+	res["marketName"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetMarketName(val)
+		}
+		return nil
+	}
+	res["marketPoolId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetMarketPoolId(val)
+		}
+		return nil
+	}
+	res["marketPoolName"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetMarketPoolName(val)
+		}
+		return nil
+	}
 	res["organizationId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -766,6 +826,36 @@ func (m *LeadMetadata) GetLeadpingConsentCheckedAt() *i336074805fc853987abe6f7fe
 	return m.leadpingConsentCheckedAt
 }
 
+// GetMarketId gets the marketId property value. The marketId property
+// returns a *string when successful
+func (m *LeadMetadata) GetMarketId() *string {
+	return m.marketId
+}
+
+// GetMarketIntakeId gets the marketIntakeId property value. The marketIntakeId property
+// returns a *string when successful
+func (m *LeadMetadata) GetMarketIntakeId() *string {
+	return m.marketIntakeId
+}
+
+// GetMarketName gets the marketName property value. The marketName property
+// returns a *string when successful
+func (m *LeadMetadata) GetMarketName() *string {
+	return m.marketName
+}
+
+// GetMarketPoolId gets the marketPoolId property value. The marketPoolId property
+// returns a *string when successful
+func (m *LeadMetadata) GetMarketPoolId() *string {
+	return m.marketPoolId
+}
+
+// GetMarketPoolName gets the marketPoolName property value. The marketPoolName property
+// returns a *string when successful
+func (m *LeadMetadata) GetMarketPoolName() *string {
+	return m.marketPoolName
+}
+
 // GetOrganizationId gets the organizationId property value. Organization ID that owns this lead's attribution metadata.
 // returns a *string when successful
 func (m *LeadMetadata) GetOrganizationId() *string {
@@ -1071,6 +1161,36 @@ func (m *LeadMetadata) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e
 		}
 	}
 	{
+		err := writer.WriteStringValue("marketId", m.GetMarketId())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("marketIntakeId", m.GetMarketIntakeId())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("marketName", m.GetMarketName())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("marketPoolId", m.GetMarketPoolId())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("marketPoolName", m.GetMarketPoolName())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("organizationId", m.GetOrganizationId())
 		if err != nil {
 			return err
@@ -1364,6 +1484,31 @@ func (m *LeadMetadata) SetLeadpingConsentCheckedAt(value *i336074805fc853987abe6
 	m.leadpingConsentCheckedAt = value
 }
 
+// SetMarketId sets the marketId property value. The marketId property
+func (m *LeadMetadata) SetMarketId(value *string) {
+	m.marketId = value
+}
+
+// SetMarketIntakeId sets the marketIntakeId property value. The marketIntakeId property
+func (m *LeadMetadata) SetMarketIntakeId(value *string) {
+	m.marketIntakeId = value
+}
+
+// SetMarketName sets the marketName property value. The marketName property
+func (m *LeadMetadata) SetMarketName(value *string) {
+	m.marketName = value
+}
+
+// SetMarketPoolId sets the marketPoolId property value. The marketPoolId property
+func (m *LeadMetadata) SetMarketPoolId(value *string) {
+	m.marketPoolId = value
+}
+
+// SetMarketPoolName sets the marketPoolName property value. The marketPoolName property
+func (m *LeadMetadata) SetMarketPoolName(value *string) {
+	m.marketPoolName = value
+}
+
 // SetOrganizationId sets the organizationId property value. Organization ID that owns this lead's attribution metadata.
 func (m *LeadMetadata) SetOrganizationId(value *string) {
 	m.organizationId = value
@@ -1533,6 +1678,11 @@ type LeadMetadataable interface {
 	GetIsImported() *bool
 	GetLandingPage() *string
 	GetLeadpingConsentCheckedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	GetMarketId() *string
+	GetMarketIntakeId() *string
+	GetMarketName() *string
+	GetMarketPoolId() *string
+	GetMarketPoolName() *string
 	GetOrganizationId() *string
 	GetOrganizationName() *string
 	GetOrigin() *string
@@ -1583,6 +1733,11 @@ type LeadMetadataable interface {
 	SetIsImported(value *bool)
 	SetLandingPage(value *string)
 	SetLeadpingConsentCheckedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
+	SetMarketId(value *string)
+	SetMarketIntakeId(value *string)
+	SetMarketName(value *string)
+	SetMarketPoolId(value *string)
+	SetMarketPoolName(value *string)
 	SetOrganizationId(value *string)
 	SetOrganizationName(value *string)
 	SetOrigin(value *string)

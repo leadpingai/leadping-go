@@ -21,10 +21,11 @@ const (
 	PAYMENT_TRANSACTIONRESPONSE_BILLINGCHANNEL
 	CONNECTION_TRANSACTIONRESPONSE_BILLINGCHANNEL
 	AUTOMATION_TRANSACTIONRESPONSE_BILLINGCHANNEL
+	MARKETS_TRANSACTIONRESPONSE_BILLINGCHANNEL
 )
 
 func (i TransactionResponse_billingChannel) String() string {
-	return []string{"lead", "sms", "mms", "email", "voice", "phone_number", "warmup", "website", "openai", "domain", "10dlc", "payment", "connection", "automation"}[i]
+	return []string{"lead", "sms", "mms", "email", "voice", "phone_number", "warmup", "website", "openai", "domain", "10dlc", "payment", "connection", "automation", "markets"}[i]
 }
 
 func ParseTransactionResponse_billingChannel(v string) (any, error) {
@@ -58,6 +59,8 @@ func ParseTransactionResponse_billingChannel(v string) (any, error) {
 		result = CONNECTION_TRANSACTIONRESPONSE_BILLINGCHANNEL
 	case "automation":
 		result = AUTOMATION_TRANSACTIONRESPONSE_BILLINGCHANNEL
+	case "markets":
+		result = MARKETS_TRANSACTIONRESPONSE_BILLINGCHANNEL
 	default:
 		return nil, nil
 	}

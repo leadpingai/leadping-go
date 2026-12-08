@@ -21,10 +21,11 @@ const (
 	PAYMENT_USAGECHANNEL
 	CONNECTION_USAGECHANNEL
 	AUTOMATION_USAGECHANNEL
+	MARKETS_USAGECHANNEL
 )
 
 func (i UsageChannel) String() string {
-	return []string{"lead", "sms", "mms", "email", "voice", "phone_number", "warmup", "website", "openai", "domain", "10dlc", "payment", "connection", "automation"}[i]
+	return []string{"lead", "sms", "mms", "email", "voice", "phone_number", "warmup", "website", "openai", "domain", "10dlc", "payment", "connection", "automation", "markets"}[i]
 }
 
 func ParseUsageChannel(v string) (any, error) {
@@ -58,6 +59,8 @@ func ParseUsageChannel(v string) (any, error) {
 		result = CONNECTION_USAGECHANNEL
 	case "automation":
 		result = AUTOMATION_USAGECHANNEL
+	case "markets":
+		result = MARKETS_USAGECHANNEL
 	default:
 		return nil, nil
 	}

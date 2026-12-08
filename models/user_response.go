@@ -12,7 +12,7 @@ import (
 type UserResponse struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
-	// Controls demo presentation for an individual platform admin.
+	// Controls display preferences for an individual platform admin.
 	adminDemoPreferences UserResponse_adminDemoPreferencesable
 	// Identifies the Leadping subscription plan that determines organization features, allowances, and billing behavior.
 	billingPlan *UserResponse_billingPlan
@@ -83,7 +83,7 @@ func (m *UserResponse) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
-// GetAdminDemoPreferences gets the adminDemoPreferences property value. Controls demo presentation for an individual platform admin.
+// GetAdminDemoPreferences gets the adminDemoPreferences property value. Controls display preferences for an individual platform admin.
 // returns a UserResponse_adminDemoPreferencesable when successful
 func (m *UserResponse) GetAdminDemoPreferences() UserResponse_adminDemoPreferencesable {
 	return m.adminDemoPreferences
@@ -676,7 +676,7 @@ func (m *UserResponse) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
-// SetAdminDemoPreferences sets the adminDemoPreferences property value. Controls demo presentation for an individual platform admin.
+// SetAdminDemoPreferences sets the adminDemoPreferences property value. Controls display preferences for an individual platform admin.
 func (m *UserResponse) SetAdminDemoPreferences(value UserResponse_adminDemoPreferencesable) {
 	m.adminDemoPreferences = value
 }

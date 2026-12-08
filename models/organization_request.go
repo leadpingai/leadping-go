@@ -25,7 +25,7 @@ type OrganizationRequest struct {
 	calledLeadStatusId *string
 	// Human-readable description that explains this organization profile request to API users.
 	description *string
-	// Days to look back for possible duplicate leads across the organization. Zero disables detection.
+	// Days to look back when rejecting duplicate submissions across the organization. Zero allows duplicates.
 	duplicateLeadLookbackDays *int32
 	// Employer Identification Number used for organization and 10DLC verification.
 	ein *string
@@ -122,7 +122,7 @@ func (m *OrganizationRequest) GetDescription() *string {
 	return m.description
 }
 
-// GetDuplicateLeadLookbackDays gets the duplicateLeadLookbackDays property value. Days to look back for possible duplicate leads across the organization. Zero disables detection.
+// GetDuplicateLeadLookbackDays gets the duplicateLeadLookbackDays property value. Days to look back when rejecting duplicate submissions across the organization. Zero allows duplicates.
 // returns a *int32 when successful
 func (m *OrganizationRequest) GetDuplicateLeadLookbackDays() *int32 {
 	return m.duplicateLeadLookbackDays
@@ -690,7 +690,7 @@ func (m *OrganizationRequest) SetDescription(value *string) {
 	m.description = value
 }
 
-// SetDuplicateLeadLookbackDays sets the duplicateLeadLookbackDays property value. Days to look back for possible duplicate leads across the organization. Zero disables detection.
+// SetDuplicateLeadLookbackDays sets the duplicateLeadLookbackDays property value. Days to look back when rejecting duplicate submissions across the organization. Zero allows duplicates.
 func (m *OrganizationRequest) SetDuplicateLeadLookbackDays(value *int32) {
 	m.duplicateLeadLookbackDays = value
 }

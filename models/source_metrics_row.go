@@ -19,6 +19,8 @@ type SourceMetricsRow struct {
 	leads *int32
 	// The name property
 	name *string
+	// Current outcomes for non-deleted, non-demo leads created in the selected period.
+	outcomes CustomerLeadOutcomesable
 	// The sourceId property
 	sourceId *string
 }
@@ -98,6 +100,16 @@ func (m *SourceMetricsRow) GetFieldDeserializers() map[string]func(i878a80d2330e
 		}
 		return nil
 	}
+	res["outcomes"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateCustomerLeadOutcomesFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetOutcomes(val.(CustomerLeadOutcomesable))
+		}
+		return nil
+	}
 	res["sourceId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -121,6 +133,12 @@ func (m *SourceMetricsRow) GetLeads() *int32 {
 // returns a *string when successful
 func (m *SourceMetricsRow) GetName() *string {
 	return m.name
+}
+
+// GetOutcomes gets the outcomes property value. Current outcomes for non-deleted, non-demo leads created in the selected period.
+// returns a CustomerLeadOutcomesable when successful
+func (m *SourceMetricsRow) GetOutcomes() CustomerLeadOutcomesable {
+	return m.outcomes
 }
 
 // GetSourceId gets the sourceId property value. The sourceId property
@@ -151,6 +169,12 @@ func (m *SourceMetricsRow) Serialize(writer i878a80d2330e89d26896388a3f487eef27b
 	}
 	{
 		err := writer.WriteStringValue("name", m.GetName())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("outcomes", m.GetOutcomes())
 		if err != nil {
 			return err
 		}
@@ -195,6 +219,11 @@ func (m *SourceMetricsRow) SetName(value *string) {
 	m.name = value
 }
 
+// SetOutcomes sets the outcomes property value. Current outcomes for non-deleted, non-demo leads created in the selected period.
+func (m *SourceMetricsRow) SetOutcomes(value CustomerLeadOutcomesable) {
+	m.outcomes = value
+}
+
 // SetSourceId sets the sourceId property value. The sourceId property
 func (m *SourceMetricsRow) SetSourceId(value *string) {
 	m.sourceId = value
@@ -207,10 +236,12 @@ type SourceMetricsRowable interface {
 	GetErrors() *int32
 	GetLeads() *int32
 	GetName() *string
+	GetOutcomes() CustomerLeadOutcomesable
 	GetSourceId() *string
 	SetConverted(value *int32)
 	SetErrors(value *int32)
 	SetLeads(value *int32)
 	SetName(value *string)
+	SetOutcomes(value CustomerLeadOutcomesable)
 	SetSourceId(value *string)
 }
