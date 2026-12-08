@@ -11,13 +11,13 @@ import (
 type AutomationMetricsDay struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
-	// The date property
+	// Date.
 	date *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly
-	// The measuredRuns property
+	// Measured runs.
 	measuredRuns *int32
-	// The runs property
+	// Runs.
 	runs *int32
-	// The totalSeconds property
+	// Total seconds.
 	totalSeconds *float64
 }
 
@@ -40,7 +40,7 @@ func (m *AutomationMetricsDay) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
-// GetDate gets the date property value. The date property
+// GetDate gets the date property value. Date.
 // returns a *DateOnly when successful
 func (m *AutomationMetricsDay) GetDate() *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly {
 	return m.date
@@ -93,19 +93,19 @@ func (m *AutomationMetricsDay) GetFieldDeserializers() map[string]func(i878a80d2
 	return res
 }
 
-// GetMeasuredRuns gets the measuredRuns property value. The measuredRuns property
+// GetMeasuredRuns gets the measuredRuns property value. Measured runs.
 // returns a *int32 when successful
 func (m *AutomationMetricsDay) GetMeasuredRuns() *int32 {
 	return m.measuredRuns
 }
 
-// GetRuns gets the runs property value. The runs property
+// GetRuns gets the runs property value. Runs.
 // returns a *int32 when successful
 func (m *AutomationMetricsDay) GetRuns() *int32 {
 	return m.runs
 }
 
-// GetTotalSeconds gets the totalSeconds property value. The totalSeconds property
+// GetTotalSeconds gets the totalSeconds property value. Total seconds.
 // returns a *float64 when successful
 func (m *AutomationMetricsDay) GetTotalSeconds() *float64 {
 	return m.totalSeconds
@@ -151,22 +151,22 @@ func (m *AutomationMetricsDay) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
-// SetDate sets the date property value. The date property
+// SetDate sets the date property value. Date.
 func (m *AutomationMetricsDay) SetDate(value *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly) {
 	m.date = value
 }
 
-// SetMeasuredRuns sets the measuredRuns property value. The measuredRuns property
+// SetMeasuredRuns sets the measuredRuns property value. Measured runs.
 func (m *AutomationMetricsDay) SetMeasuredRuns(value *int32) {
 	m.measuredRuns = value
 }
 
-// SetRuns sets the runs property value. The runs property
+// SetRuns sets the runs property value. Runs.
 func (m *AutomationMetricsDay) SetRuns(value *int32) {
 	m.runs = value
 }
 
-// SetTotalSeconds sets the totalSeconds property value. The totalSeconds property
+// SetTotalSeconds sets the totalSeconds property value. Total seconds.
 func (m *AutomationMetricsDay) SetTotalSeconds(value *float64) {
 	m.totalSeconds = value
 }

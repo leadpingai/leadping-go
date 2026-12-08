@@ -12,7 +12,7 @@ import (
 type AutomationSmsDeliveryRecord struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
-	// The conversationId property
+	// Identifier of the conversation.
 	conversationId *string
 	// Machine-readable delivery failure code.
 	errorCode *string
@@ -49,7 +49,7 @@ func (m *AutomationSmsDeliveryRecord) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
-// GetConversationId gets the conversationId property value. The conversationId property
+// GetConversationId gets the conversationId property value. Identifier of the conversation.
 // returns a *string when successful
 func (m *AutomationSmsDeliveryRecord) GetConversationId() *string {
 	return m.conversationId
@@ -249,7 +249,7 @@ func (m *AutomationSmsDeliveryRecord) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
-// SetConversationId sets the conversationId property value. The conversationId property
+// SetConversationId sets the conversationId property value. Identifier of the conversation.
 func (m *AutomationSmsDeliveryRecord) SetConversationId(value *string) {
 	m.conversationId = value
 }

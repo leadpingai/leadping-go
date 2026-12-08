@@ -13,23 +13,23 @@ import (
 type AppointmentRequest struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
-	// The assignedToUserId property
+	// Identifier of the assigned to user.
 	assignedToUserId *string
 	// Reuse this identifier when retrying the same booking. It applies only to creation.
 	creationId *i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22.UUID
-	// The endAt property
+	// Timestamp for end on the appointment.
 	endAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
-	// The expectedRevision property
+	// Revision the caller expects when applying this change.
 	expectedRevision *int64
-	// The leadId property
+	// Identifier of the lead.
 	leadId *string
-	// The notes property
+	// Notes.
 	notes *string
-	// The startAt property
+	// Timestamp for start on the appointment.
 	startAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
-	// The timeZoneId property
+	// Time zone identifier used to interpret local times.
 	timeZoneId *string
-	// The title property
+	// Title for the appointment.
 	title *string
 }
 
@@ -52,7 +52,7 @@ func (m *AppointmentRequest) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
-// GetAssignedToUserId gets the assignedToUserId property value. The assignedToUserId property
+// GetAssignedToUserId gets the assignedToUserId property value. Identifier of the assigned to user.
 // returns a *string when successful
 func (m *AppointmentRequest) GetAssignedToUserId() *string {
 	return m.assignedToUserId
@@ -64,13 +64,13 @@ func (m *AppointmentRequest) GetCreationId() *i561e97a8befe7661a44c8f54600992b42
 	return m.creationId
 }
 
-// GetEndAt gets the endAt property value. The endAt property
+// GetEndAt gets the endAt property value. Timestamp for end on the appointment.
 // returns a *Time when successful
 func (m *AppointmentRequest) GetEndAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.endAt
 }
 
-// GetExpectedRevision gets the expectedRevision property value. The expectedRevision property
+// GetExpectedRevision gets the expectedRevision property value. Revision the caller expects when applying this change.
 // returns a *int64 when successful
 func (m *AppointmentRequest) GetExpectedRevision() *int64 {
 	return m.expectedRevision
@@ -173,31 +173,31 @@ func (m *AppointmentRequest) GetFieldDeserializers() map[string]func(i878a80d233
 	return res
 }
 
-// GetLeadId gets the leadId property value. The leadId property
+// GetLeadId gets the leadId property value. Identifier of the lead.
 // returns a *string when successful
 func (m *AppointmentRequest) GetLeadId() *string {
 	return m.leadId
 }
 
-// GetNotes gets the notes property value. The notes property
+// GetNotes gets the notes property value. Notes.
 // returns a *string when successful
 func (m *AppointmentRequest) GetNotes() *string {
 	return m.notes
 }
 
-// GetStartAt gets the startAt property value. The startAt property
+// GetStartAt gets the startAt property value. Timestamp for start on the appointment.
 // returns a *Time when successful
 func (m *AppointmentRequest) GetStartAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.startAt
 }
 
-// GetTimeZoneId gets the timeZoneId property value. The timeZoneId property
+// GetTimeZoneId gets the timeZoneId property value. Time zone identifier used to interpret local times.
 // returns a *string when successful
 func (m *AppointmentRequest) GetTimeZoneId() *string {
 	return m.timeZoneId
 }
 
-// GetTitle gets the title property value. The title property
+// GetTitle gets the title property value. Title for the appointment.
 // returns a *string when successful
 func (m *AppointmentRequest) GetTitle() *string {
 	return m.title
@@ -273,7 +273,7 @@ func (m *AppointmentRequest) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
-// SetAssignedToUserId sets the assignedToUserId property value. The assignedToUserId property
+// SetAssignedToUserId sets the assignedToUserId property value. Identifier of the assigned to user.
 func (m *AppointmentRequest) SetAssignedToUserId(value *string) {
 	m.assignedToUserId = value
 }
@@ -283,37 +283,37 @@ func (m *AppointmentRequest) SetCreationId(value *i561e97a8befe7661a44c8f5460099
 	m.creationId = value
 }
 
-// SetEndAt sets the endAt property value. The endAt property
+// SetEndAt sets the endAt property value. Timestamp for end on the appointment.
 func (m *AppointmentRequest) SetEndAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.endAt = value
 }
 
-// SetExpectedRevision sets the expectedRevision property value. The expectedRevision property
+// SetExpectedRevision sets the expectedRevision property value. Revision the caller expects when applying this change.
 func (m *AppointmentRequest) SetExpectedRevision(value *int64) {
 	m.expectedRevision = value
 }
 
-// SetLeadId sets the leadId property value. The leadId property
+// SetLeadId sets the leadId property value. Identifier of the lead.
 func (m *AppointmentRequest) SetLeadId(value *string) {
 	m.leadId = value
 }
 
-// SetNotes sets the notes property value. The notes property
+// SetNotes sets the notes property value. Notes.
 func (m *AppointmentRequest) SetNotes(value *string) {
 	m.notes = value
 }
 
-// SetStartAt sets the startAt property value. The startAt property
+// SetStartAt sets the startAt property value. Timestamp for start on the appointment.
 func (m *AppointmentRequest) SetStartAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.startAt = value
 }
 
-// SetTimeZoneId sets the timeZoneId property value. The timeZoneId property
+// SetTimeZoneId sets the timeZoneId property value. Time zone identifier used to interpret local times.
 func (m *AppointmentRequest) SetTimeZoneId(value *string) {
 	m.timeZoneId = value
 }
 
-// SetTitle sets the title property value. The title property
+// SetTitle sets the title property value. Title for the appointment.
 func (m *AppointmentRequest) SetTitle(value *string) {
 	m.title = value
 }

@@ -13,7 +13,7 @@ type CommunicationPerformance struct {
 	additionalData map[string]any
 	// Communication outcomes over a reporting interval. Missing samples produce a null rate or average.
 	total CommunicationPerformancePointable
-	// The trend property
+	// Trend.
 	trend []CommunicationPerformancePointable
 }
 
@@ -75,7 +75,7 @@ func (m *CommunicationPerformance) GetTotal() CommunicationPerformancePointable 
 	return m.total
 }
 
-// GetTrend gets the trend property value. The trend property
+// GetTrend gets the trend property value. Trend.
 // returns a []CommunicationPerformancePointable when successful
 func (m *CommunicationPerformance) GetTrend() []CommunicationPerformancePointable {
 	return m.trend
@@ -120,7 +120,7 @@ func (m *CommunicationPerformance) SetTotal(value CommunicationPerformancePointa
 	m.total = value
 }
 
-// SetTrend sets the trend property value. The trend property
+// SetTrend sets the trend property value. Trend.
 func (m *CommunicationPerformance) SetTrend(value []CommunicationPerformancePointable) {
 	m.trend = value
 }

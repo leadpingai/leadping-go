@@ -11,11 +11,11 @@ import (
 type MessageTemplateRequest struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
-	// The body property
+	// Body for the message template.
 	body *string
-	// The enabled property
+	// Whether the message template is enabled.
 	enabled *bool
-	// The name property
+	// Name for the message template.
 	name *string
 }
 
@@ -38,13 +38,13 @@ func (m *MessageTemplateRequest) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
-// GetBody gets the body property value. The body property
+// GetBody gets the body property value. Body for the message template.
 // returns a *string when successful
 func (m *MessageTemplateRequest) GetBody() *string {
 	return m.body
 }
 
-// GetEnabled gets the enabled property value. The enabled property
+// GetEnabled gets the enabled property value. Whether the message template is enabled.
 // returns a *bool when successful
 func (m *MessageTemplateRequest) GetEnabled() *bool {
 	return m.enabled
@@ -87,7 +87,7 @@ func (m *MessageTemplateRequest) GetFieldDeserializers() map[string]func(i878a80
 	return res
 }
 
-// GetName gets the name property value. The name property
+// GetName gets the name property value. Name for the message template.
 // returns a *string when successful
 func (m *MessageTemplateRequest) GetName() *string {
 	return m.name
@@ -127,17 +127,17 @@ func (m *MessageTemplateRequest) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
-// SetBody sets the body property value. The body property
+// SetBody sets the body property value. Body for the message template.
 func (m *MessageTemplateRequest) SetBody(value *string) {
 	m.body = value
 }
 
-// SetEnabled sets the enabled property value. The enabled property
+// SetEnabled sets the enabled property value. Whether the message template is enabled.
 func (m *MessageTemplateRequest) SetEnabled(value *bool) {
 	m.enabled = value
 }
 
-// SetName sets the name property value. The name property
+// SetName sets the name property value. Name for the message template.
 func (m *MessageTemplateRequest) SetName(value *string) {
 	m.name = value
 }

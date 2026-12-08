@@ -11,13 +11,13 @@ import (
 type MessageTemplate struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
-	// The body property
+	// Body for the message template.
 	body *string
-	// The enabled property
+	// Whether the message template is enabled.
 	enabled *bool
-	// The id property
+	// Identifier for the message template.
 	id *string
-	// The name property
+	// Name for the message template.
 	name *string
 }
 
@@ -40,13 +40,13 @@ func (m *MessageTemplate) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
-// GetBody gets the body property value. The body property
+// GetBody gets the body property value. Body for the message template.
 // returns a *string when successful
 func (m *MessageTemplate) GetBody() *string {
 	return m.body
 }
 
-// GetEnabled gets the enabled property value. The enabled property
+// GetEnabled gets the enabled property value. Whether the message template is enabled.
 // returns a *bool when successful
 func (m *MessageTemplate) GetEnabled() *bool {
 	return m.enabled
@@ -99,13 +99,13 @@ func (m *MessageTemplate) GetFieldDeserializers() map[string]func(i878a80d2330e8
 	return res
 }
 
-// GetId gets the id property value. The id property
+// GetId gets the id property value. Identifier for the message template.
 // returns a *string when successful
 func (m *MessageTemplate) GetId() *string {
 	return m.id
 }
 
-// GetName gets the name property value. The name property
+// GetName gets the name property value. Name for the message template.
 // returns a *string when successful
 func (m *MessageTemplate) GetName() *string {
 	return m.name
@@ -151,22 +151,22 @@ func (m *MessageTemplate) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
-// SetBody sets the body property value. The body property
+// SetBody sets the body property value. Body for the message template.
 func (m *MessageTemplate) SetBody(value *string) {
 	m.body = value
 }
 
-// SetEnabled sets the enabled property value. The enabled property
+// SetEnabled sets the enabled property value. Whether the message template is enabled.
 func (m *MessageTemplate) SetEnabled(value *bool) {
 	m.enabled = value
 }
 
-// SetId sets the id property value. The id property
+// SetId sets the id property value. Identifier for the message template.
 func (m *MessageTemplate) SetId(value *string) {
 	m.id = value
 }
 
-// SetName sets the name property value. The name property
+// SetName sets the name property value. Name for the message template.
 func (m *MessageTemplate) SetName(value *string) {
 	m.name = value
 }

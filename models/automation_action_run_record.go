@@ -32,7 +32,7 @@ type AutomationActionRunRecord struct {
 	order *int32
 	// Number of processing attempts made for this workflow or delivery request.
 	processingAttempts *int32
-	// The replyTimedOut property
+	// Indicates reply timed out for the automation action run record.
 	replyTimedOut *bool
 	// UTC timestamp when this automation action run record was scheduled.
 	scheduledAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
@@ -304,7 +304,7 @@ func (m *AutomationActionRunRecord) GetProcessingAttempts() *int32 {
 	return m.processingAttempts
 }
 
-// GetReplyTimedOut gets the replyTimedOut property value. The replyTimedOut property
+// GetReplyTimedOut gets the replyTimedOut property value. Indicates reply timed out for the automation action run record.
 // returns a *bool when successful
 func (m *AutomationActionRunRecord) GetReplyTimedOut() *bool {
 	return m.replyTimedOut
@@ -514,7 +514,7 @@ func (m *AutomationActionRunRecord) SetProcessingAttempts(value *int32) {
 	m.processingAttempts = value
 }
 
-// SetReplyTimedOut sets the replyTimedOut property value. The replyTimedOut property
+// SetReplyTimedOut sets the replyTimedOut property value. Indicates reply timed out for the automation action run record.
 func (m *AutomationActionRunRecord) SetReplyTimedOut(value *bool) {
 	m.replyTimedOut = value
 }

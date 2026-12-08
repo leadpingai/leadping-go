@@ -62,7 +62,7 @@ type SmsEventTableRow struct {
 	isDemo *bool
 	// Provides a compact API reference to another resource using its stable identifier and human-readable display name.
 	lead IdNamePairable
-	// The leadAvatarUrl property
+	// Lead avatar URL.
 	leadAvatarUrl *string
 	// Media attached to this SMS/MMS event.
 	media []MessageMediaAttachmentable
@@ -766,7 +766,7 @@ func (m *SmsEventTableRow) GetLead() IdNamePairable {
 	return m.lead
 }
 
-// GetLeadAvatarUrl gets the leadAvatarUrl property value. The leadAvatarUrl property
+// GetLeadAvatarUrl gets the leadAvatarUrl property value. Lead avatar URL.
 // returns a *string when successful
 func (m *SmsEventTableRow) GetLeadAvatarUrl() *string {
 	return m.leadAvatarUrl
@@ -1336,7 +1336,7 @@ func (m *SmsEventTableRow) SetLead(value IdNamePairable) {
 	m.lead = value
 }
 
-// SetLeadAvatarUrl sets the leadAvatarUrl property value. The leadAvatarUrl property
+// SetLeadAvatarUrl sets the leadAvatarUrl property value. Lead avatar URL.
 func (m *SmsEventTableRow) SetLeadAvatarUrl(value *string) {
 	m.leadAvatarUrl = value
 }

@@ -12,11 +12,11 @@ import (
 type PossibleDuplicateLead struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
-	// The leadId property
+	// Identifier of the lead.
 	leadId *string
-	// The receivedAt property
+	// When the possible duplicate lead was received.
 	receivedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
-	// The sourceName property
+	// Source name.
 	sourceName *string
 }
 
@@ -76,19 +76,19 @@ func (m *PossibleDuplicateLead) GetFieldDeserializers() map[string]func(i878a80d
 	return res
 }
 
-// GetLeadId gets the leadId property value. The leadId property
+// GetLeadId gets the leadId property value. Identifier of the lead.
 // returns a *string when successful
 func (m *PossibleDuplicateLead) GetLeadId() *string {
 	return m.leadId
 }
 
-// GetReceivedAt gets the receivedAt property value. The receivedAt property
+// GetReceivedAt gets the receivedAt property value. When the possible duplicate lead was received.
 // returns a *Time when successful
 func (m *PossibleDuplicateLead) GetReceivedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.receivedAt
 }
 
-// GetSourceName gets the sourceName property value. The sourceName property
+// GetSourceName gets the sourceName property value. Source name.
 // returns a *string when successful
 func (m *PossibleDuplicateLead) GetSourceName() *string {
 	return m.sourceName
@@ -128,17 +128,17 @@ func (m *PossibleDuplicateLead) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
-// SetLeadId sets the leadId property value. The leadId property
+// SetLeadId sets the leadId property value. Identifier of the lead.
 func (m *PossibleDuplicateLead) SetLeadId(value *string) {
 	m.leadId = value
 }
 
-// SetReceivedAt sets the receivedAt property value. The receivedAt property
+// SetReceivedAt sets the receivedAt property value. When the possible duplicate lead was received.
 func (m *PossibleDuplicateLead) SetReceivedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.receivedAt = value
 }
 
-// SetSourceName sets the sourceName property value. The sourceName property
+// SetSourceName sets the sourceName property value. Source name.
 func (m *PossibleDuplicateLead) SetSourceName(value *string) {
 	m.sourceName = value
 }

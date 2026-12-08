@@ -13,11 +13,11 @@ type AutomationPreviewRequest struct {
 	additionalData map[string]any
 	// Public Leadping API schema for automation request snapshot data.
 	automation AutomationRequestSnapshotable
-	// The decisionActionId property
+	// Identifier of the decision action.
 	decisionActionId *string
-	// The exampleReply property
+	// Example reply.
 	exampleReply *string
-	// The previousMessage property
+	// Previous message.
 	previousMessage *string
 	// Automation trigger type that starts the workflow.
 	triggerType *string
@@ -48,13 +48,13 @@ func (m *AutomationPreviewRequest) GetAutomation() AutomationRequestSnapshotable
 	return m.automation
 }
 
-// GetDecisionActionId gets the decisionActionId property value. The decisionActionId property
+// GetDecisionActionId gets the decisionActionId property value. Identifier of the decision action.
 // returns a *string when successful
 func (m *AutomationPreviewRequest) GetDecisionActionId() *string {
 	return m.decisionActionId
 }
 
-// GetExampleReply gets the exampleReply property value. The exampleReply property
+// GetExampleReply gets the exampleReply property value. Example reply.
 // returns a *string when successful
 func (m *AutomationPreviewRequest) GetExampleReply() *string {
 	return m.exampleReply
@@ -117,7 +117,7 @@ func (m *AutomationPreviewRequest) GetFieldDeserializers() map[string]func(i878a
 	return res
 }
 
-// GetPreviousMessage gets the previousMessage property value. The previousMessage property
+// GetPreviousMessage gets the previousMessage property value. Previous message.
 // returns a *string when successful
 func (m *AutomationPreviewRequest) GetPreviousMessage() *string {
 	return m.previousMessage
@@ -180,17 +180,17 @@ func (m *AutomationPreviewRequest) SetAutomation(value AutomationRequestSnapshot
 	m.automation = value
 }
 
-// SetDecisionActionId sets the decisionActionId property value. The decisionActionId property
+// SetDecisionActionId sets the decisionActionId property value. Identifier of the decision action.
 func (m *AutomationPreviewRequest) SetDecisionActionId(value *string) {
 	m.decisionActionId = value
 }
 
-// SetExampleReply sets the exampleReply property value. The exampleReply property
+// SetExampleReply sets the exampleReply property value. Example reply.
 func (m *AutomationPreviewRequest) SetExampleReply(value *string) {
 	m.exampleReply = value
 }
 
-// SetPreviousMessage sets the previousMessage property value. The previousMessage property
+// SetPreviousMessage sets the previousMessage property value. Previous message.
 func (m *AutomationPreviewRequest) SetPreviousMessage(value *string) {
 	m.previousMessage = value
 }

@@ -11,7 +11,7 @@ import (
 type OrganizationInvitationTokenRequest struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
-	// The token property
+	// Token.
 	token *string
 }
 
@@ -51,7 +51,7 @@ func (m *OrganizationInvitationTokenRequest) GetFieldDeserializers() map[string]
 	return res
 }
 
-// GetToken gets the token property value. The token property
+// GetToken gets the token property value. Token.
 // returns a *string when successful
 func (m *OrganizationInvitationTokenRequest) GetToken() *string {
 	return m.token
@@ -79,7 +79,7 @@ func (m *OrganizationInvitationTokenRequest) SetAdditionalData(value map[string]
 	m.additionalData = value
 }
 
-// SetToken sets the token property value. The token property
+// SetToken sets the token property value. Token.
 func (m *OrganizationInvitationTokenRequest) SetToken(value *string) {
 	m.token = value
 }

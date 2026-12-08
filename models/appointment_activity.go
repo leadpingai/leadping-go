@@ -10,29 +10,29 @@ import (
 
 // AppointmentActivity an immutable snapshot of an appointment change and its actor.
 type AppointmentActivity struct {
-	// The actorId property
+	// Identifier of the actor.
 	actorId *string
-	// The actorName property
+	// Actor name.
 	actorName *string
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
-	// The assignedToName property
+	// Assigned to name.
 	assignedToName *string
-	// The at property
+	// Timestamp for on the appointment activity.
 	at *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
-	// The endAt property
+	// Timestamp for end on the appointment activity.
 	endAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
-	// The notes property
+	// Notes.
 	notes *string
-	// The reminderAt property
+	// Timestamp for reminder on the appointment activity.
 	reminderAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
-	// The revision property
+	// Revision.
 	revision *int64
-	// The startAt property
+	// Timestamp for start on the appointment activity.
 	startAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
-	// The title property
+	// Title for the appointment activity.
 	title *string
-	// The type property
+	// Type for the appointment activity.
 	typeEscaped *string
 }
 
@@ -49,13 +49,13 @@ func CreateAppointmentActivityFromDiscriminatorValue(parseNode i878a80d2330e89d2
 	return NewAppointmentActivity(), nil
 }
 
-// GetActorId gets the actorId property value. The actorId property
+// GetActorId gets the actorId property value. Identifier of the actor.
 // returns a *string when successful
 func (m *AppointmentActivity) GetActorId() *string {
 	return m.actorId
 }
 
-// GetActorName gets the actorName property value. The actorName property
+// GetActorName gets the actorName property value. Actor name.
 // returns a *string when successful
 func (m *AppointmentActivity) GetActorName() *string {
 	return m.actorName
@@ -67,19 +67,19 @@ func (m *AppointmentActivity) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
-// GetAssignedToName gets the assignedToName property value. The assignedToName property
+// GetAssignedToName gets the assignedToName property value. Assigned to name.
 // returns a *string when successful
 func (m *AppointmentActivity) GetAssignedToName() *string {
 	return m.assignedToName
 }
 
-// GetAt gets the at property value. The at property
+// GetAt gets the at property value. Timestamp for on the appointment activity.
 // returns a *Time when successful
 func (m *AppointmentActivity) GetAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.at
 }
 
-// GetEndAt gets the endAt property value. The endAt property
+// GetEndAt gets the endAt property value. Timestamp for end on the appointment activity.
 // returns a *Time when successful
 func (m *AppointmentActivity) GetEndAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.endAt
@@ -202,37 +202,37 @@ func (m *AppointmentActivity) GetFieldDeserializers() map[string]func(i878a80d23
 	return res
 }
 
-// GetNotes gets the notes property value. The notes property
+// GetNotes gets the notes property value. Notes.
 // returns a *string when successful
 func (m *AppointmentActivity) GetNotes() *string {
 	return m.notes
 }
 
-// GetReminderAt gets the reminderAt property value. The reminderAt property
+// GetReminderAt gets the reminderAt property value. Timestamp for reminder on the appointment activity.
 // returns a *Time when successful
 func (m *AppointmentActivity) GetReminderAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.reminderAt
 }
 
-// GetRevision gets the revision property value. The revision property
+// GetRevision gets the revision property value. Revision.
 // returns a *int64 when successful
 func (m *AppointmentActivity) GetRevision() *int64 {
 	return m.revision
 }
 
-// GetStartAt gets the startAt property value. The startAt property
+// GetStartAt gets the startAt property value. Timestamp for start on the appointment activity.
 // returns a *Time when successful
 func (m *AppointmentActivity) GetStartAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.startAt
 }
 
-// GetTitle gets the title property value. The title property
+// GetTitle gets the title property value. Title for the appointment activity.
 // returns a *string when successful
 func (m *AppointmentActivity) GetTitle() *string {
 	return m.title
 }
 
-// GetTypeEscaped gets the type property value. The type property
+// GetTypeEscaped gets the type property value. Type for the appointment activity.
 // returns a *string when successful
 func (m *AppointmentActivity) GetTypeEscaped() *string {
 	return m.typeEscaped
@@ -315,12 +315,12 @@ func (m *AppointmentActivity) Serialize(writer i878a80d2330e89d26896388a3f487eef
 	return nil
 }
 
-// SetActorId sets the actorId property value. The actorId property
+// SetActorId sets the actorId property value. Identifier of the actor.
 func (m *AppointmentActivity) SetActorId(value *string) {
 	m.actorId = value
 }
 
-// SetActorName sets the actorName property value. The actorName property
+// SetActorName sets the actorName property value. Actor name.
 func (m *AppointmentActivity) SetActorName(value *string) {
 	m.actorName = value
 }
@@ -330,47 +330,47 @@ func (m *AppointmentActivity) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
-// SetAssignedToName sets the assignedToName property value. The assignedToName property
+// SetAssignedToName sets the assignedToName property value. Assigned to name.
 func (m *AppointmentActivity) SetAssignedToName(value *string) {
 	m.assignedToName = value
 }
 
-// SetAt sets the at property value. The at property
+// SetAt sets the at property value. Timestamp for on the appointment activity.
 func (m *AppointmentActivity) SetAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.at = value
 }
 
-// SetEndAt sets the endAt property value. The endAt property
+// SetEndAt sets the endAt property value. Timestamp for end on the appointment activity.
 func (m *AppointmentActivity) SetEndAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.endAt = value
 }
 
-// SetNotes sets the notes property value. The notes property
+// SetNotes sets the notes property value. Notes.
 func (m *AppointmentActivity) SetNotes(value *string) {
 	m.notes = value
 }
 
-// SetReminderAt sets the reminderAt property value. The reminderAt property
+// SetReminderAt sets the reminderAt property value. Timestamp for reminder on the appointment activity.
 func (m *AppointmentActivity) SetReminderAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.reminderAt = value
 }
 
-// SetRevision sets the revision property value. The revision property
+// SetRevision sets the revision property value. Revision.
 func (m *AppointmentActivity) SetRevision(value *int64) {
 	m.revision = value
 }
 
-// SetStartAt sets the startAt property value. The startAt property
+// SetStartAt sets the startAt property value. Timestamp for start on the appointment activity.
 func (m *AppointmentActivity) SetStartAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.startAt = value
 }
 
-// SetTitle sets the title property value. The title property
+// SetTitle sets the title property value. Title for the appointment activity.
 func (m *AppointmentActivity) SetTitle(value *string) {
 	m.title = value
 }
 
-// SetTypeEscaped sets the type property value. The type property
+// SetTypeEscaped sets the type property value. Type for the appointment activity.
 func (m *AppointmentActivity) SetTypeEscaped(value *string) {
 	m.typeEscaped = value
 }

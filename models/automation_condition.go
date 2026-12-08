@@ -17,7 +17,7 @@ type AutomationCondition struct {
 	isEnabled *bool
 	// Automation comparison operator used by this condition.
 	operator *string
-	// The priority property
+	// Priority.
 	priority *int32
 	// Key-value settings that configure how this automation condition behaves.
 	settings AutomationCondition_settingsable
@@ -129,7 +129,7 @@ func (m *AutomationCondition) GetOperator() *string {
 	return m.operator
 }
 
-// GetPriority gets the priority property value. The priority property
+// GetPriority gets the priority property value. Priority.
 // returns a *int32 when successful
 func (m *AutomationCondition) GetPriority() *int32 {
 	return m.priority
@@ -214,7 +214,7 @@ func (m *AutomationCondition) SetOperator(value *string) {
 	m.operator = value
 }
 
-// SetPriority sets the priority property value. The priority property
+// SetPriority sets the priority property value. Priority.
 func (m *AutomationCondition) SetPriority(value *int32) {
 	m.priority = value
 }

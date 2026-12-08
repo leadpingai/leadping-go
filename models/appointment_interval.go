@@ -12,9 +12,9 @@ import (
 type AppointmentInterval struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
-	// The endAt property
+	// Timestamp for end on the appointment interval.
 	endAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
-	// The startAt property
+	// Timestamp for start on the appointment interval.
 	startAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 }
 
@@ -37,7 +37,7 @@ func (m *AppointmentInterval) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
-// GetEndAt gets the endAt property value. The endAt property
+// GetEndAt gets the endAt property value. Timestamp for end on the appointment interval.
 // returns a *Time when successful
 func (m *AppointmentInterval) GetEndAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.endAt
@@ -70,7 +70,7 @@ func (m *AppointmentInterval) GetFieldDeserializers() map[string]func(i878a80d23
 	return res
 }
 
-// GetStartAt gets the startAt property value. The startAt property
+// GetStartAt gets the startAt property value. Timestamp for start on the appointment interval.
 // returns a *Time when successful
 func (m *AppointmentInterval) GetStartAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.startAt
@@ -104,12 +104,12 @@ func (m *AppointmentInterval) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
-// SetEndAt sets the endAt property value. The endAt property
+// SetEndAt sets the endAt property value. Timestamp for end on the appointment interval.
 func (m *AppointmentInterval) SetEndAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.endAt = value
 }
 
-// SetStartAt sets the startAt property value. The startAt property
+// SetStartAt sets the startAt property value. Timestamp for start on the appointment interval.
 func (m *AppointmentInterval) SetStartAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.startAt = value
 }

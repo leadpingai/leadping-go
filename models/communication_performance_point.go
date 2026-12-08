@@ -12,23 +12,23 @@ import (
 type CommunicationPerformancePoint struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
-	// The answeredCalls property
+	// Answered calls.
 	answeredCalls *int32
-	// The automatedOptOuts property
+	// Automated opt outs.
 	automatedOptOuts *int32
-	// The averageCallSeconds property
+	// Average call seconds.
 	averageCallSeconds *float64
-	// The averageResponseSeconds property
+	// Average response seconds.
 	averageResponseSeconds *float64
-	// The optedOutLeads property
+	// Opted out leads.
 	optedOutLeads *int32
-	// The optOutPercent property
+	// Opt out percent.
 	optOutPercent *float64
-	// The replies property
+	// Replies.
 	replies *int32
-	// The startAt property
+	// Timestamp for start on the communication performance point.
 	startAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
-	// The textedLeads property
+	// Texted leads.
 	textedLeads *int32
 }
 
@@ -51,25 +51,25 @@ func (m *CommunicationPerformancePoint) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
-// GetAnsweredCalls gets the answeredCalls property value. The answeredCalls property
+// GetAnsweredCalls gets the answeredCalls property value. Answered calls.
 // returns a *int32 when successful
 func (m *CommunicationPerformancePoint) GetAnsweredCalls() *int32 {
 	return m.answeredCalls
 }
 
-// GetAutomatedOptOuts gets the automatedOptOuts property value. The automatedOptOuts property
+// GetAutomatedOptOuts gets the automatedOptOuts property value. Automated opt outs.
 // returns a *int32 when successful
 func (m *CommunicationPerformancePoint) GetAutomatedOptOuts() *int32 {
 	return m.automatedOptOuts
 }
 
-// GetAverageCallSeconds gets the averageCallSeconds property value. The averageCallSeconds property
+// GetAverageCallSeconds gets the averageCallSeconds property value. Average call seconds.
 // returns a *float64 when successful
 func (m *CommunicationPerformancePoint) GetAverageCallSeconds() *float64 {
 	return m.averageCallSeconds
 }
 
-// GetAverageResponseSeconds gets the averageResponseSeconds property value. The averageResponseSeconds property
+// GetAverageResponseSeconds gets the averageResponseSeconds property value. Average response seconds.
 // returns a *float64 when successful
 func (m *CommunicationPerformancePoint) GetAverageResponseSeconds() *float64 {
 	return m.averageResponseSeconds
@@ -172,31 +172,31 @@ func (m *CommunicationPerformancePoint) GetFieldDeserializers() map[string]func(
 	return res
 }
 
-// GetOptedOutLeads gets the optedOutLeads property value. The optedOutLeads property
+// GetOptedOutLeads gets the optedOutLeads property value. Opted out leads.
 // returns a *int32 when successful
 func (m *CommunicationPerformancePoint) GetOptedOutLeads() *int32 {
 	return m.optedOutLeads
 }
 
-// GetOptOutPercent gets the optOutPercent property value. The optOutPercent property
+// GetOptOutPercent gets the optOutPercent property value. Opt out percent.
 // returns a *float64 when successful
 func (m *CommunicationPerformancePoint) GetOptOutPercent() *float64 {
 	return m.optOutPercent
 }
 
-// GetReplies gets the replies property value. The replies property
+// GetReplies gets the replies property value. Replies.
 // returns a *int32 when successful
 func (m *CommunicationPerformancePoint) GetReplies() *int32 {
 	return m.replies
 }
 
-// GetStartAt gets the startAt property value. The startAt property
+// GetStartAt gets the startAt property value. Timestamp for start on the communication performance point.
 // returns a *Time when successful
 func (m *CommunicationPerformancePoint) GetStartAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.startAt
 }
 
-// GetTextedLeads gets the textedLeads property value. The textedLeads property
+// GetTextedLeads gets the textedLeads property value. Texted leads.
 // returns a *int32 when successful
 func (m *CommunicationPerformancePoint) GetTextedLeads() *int32 {
 	return m.textedLeads
@@ -272,47 +272,47 @@ func (m *CommunicationPerformancePoint) SetAdditionalData(value map[string]any) 
 	m.additionalData = value
 }
 
-// SetAnsweredCalls sets the answeredCalls property value. The answeredCalls property
+// SetAnsweredCalls sets the answeredCalls property value. Answered calls.
 func (m *CommunicationPerformancePoint) SetAnsweredCalls(value *int32) {
 	m.answeredCalls = value
 }
 
-// SetAutomatedOptOuts sets the automatedOptOuts property value. The automatedOptOuts property
+// SetAutomatedOptOuts sets the automatedOptOuts property value. Automated opt outs.
 func (m *CommunicationPerformancePoint) SetAutomatedOptOuts(value *int32) {
 	m.automatedOptOuts = value
 }
 
-// SetAverageCallSeconds sets the averageCallSeconds property value. The averageCallSeconds property
+// SetAverageCallSeconds sets the averageCallSeconds property value. Average call seconds.
 func (m *CommunicationPerformancePoint) SetAverageCallSeconds(value *float64) {
 	m.averageCallSeconds = value
 }
 
-// SetAverageResponseSeconds sets the averageResponseSeconds property value. The averageResponseSeconds property
+// SetAverageResponseSeconds sets the averageResponseSeconds property value. Average response seconds.
 func (m *CommunicationPerformancePoint) SetAverageResponseSeconds(value *float64) {
 	m.averageResponseSeconds = value
 }
 
-// SetOptedOutLeads sets the optedOutLeads property value. The optedOutLeads property
+// SetOptedOutLeads sets the optedOutLeads property value. Opted out leads.
 func (m *CommunicationPerformancePoint) SetOptedOutLeads(value *int32) {
 	m.optedOutLeads = value
 }
 
-// SetOptOutPercent sets the optOutPercent property value. The optOutPercent property
+// SetOptOutPercent sets the optOutPercent property value. Opt out percent.
 func (m *CommunicationPerformancePoint) SetOptOutPercent(value *float64) {
 	m.optOutPercent = value
 }
 
-// SetReplies sets the replies property value. The replies property
+// SetReplies sets the replies property value. Replies.
 func (m *CommunicationPerformancePoint) SetReplies(value *int32) {
 	m.replies = value
 }
 
-// SetStartAt sets the startAt property value. The startAt property
+// SetStartAt sets the startAt property value. Timestamp for start on the communication performance point.
 func (m *CommunicationPerformancePoint) SetStartAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.startAt = value
 }
 
-// SetTextedLeads sets the textedLeads property value. The textedLeads property
+// SetTextedLeads sets the textedLeads property value. Texted leads.
 func (m *CommunicationPerformancePoint) SetTextedLeads(value *int32) {
 	m.textedLeads = value
 }

@@ -48,7 +48,7 @@ type CallEventTableRow struct {
 	id *string
 	// Whether this record belongs to demo data.
 	isDemo *bool
-	// The leadAvatarUrl property
+	// Lead avatar URL.
 	leadAvatarUrl *string
 	// Lead ID associated with this call event.
 	leadId *string
@@ -550,7 +550,7 @@ func (m *CallEventTableRow) GetIsDemo() *bool {
 	return m.isDemo
 }
 
-// GetLeadAvatarUrl gets the leadAvatarUrl property value. The leadAvatarUrl property
+// GetLeadAvatarUrl gets the leadAvatarUrl property value. Lead avatar URL.
 // returns a *string when successful
 func (m *CallEventTableRow) GetLeadAvatarUrl() *string {
 	return m.leadAvatarUrl
@@ -952,7 +952,7 @@ func (m *CallEventTableRow) SetIsDemo(value *bool) {
 	m.isDemo = value
 }
 
-// SetLeadAvatarUrl sets the leadAvatarUrl property value. The leadAvatarUrl property
+// SetLeadAvatarUrl sets the leadAvatarUrl property value. Lead avatar URL.
 func (m *CallEventTableRow) SetLeadAvatarUrl(value *string) {
 	m.leadAvatarUrl = value
 }

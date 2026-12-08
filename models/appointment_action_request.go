@@ -11,7 +11,7 @@ import (
 type AppointmentActionRequest struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
-	// The expectedRevision property
+	// Revision the caller expects when applying this change.
 	expectedRevision *int64
 }
 
@@ -34,7 +34,7 @@ func (m *AppointmentActionRequest) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
-// GetExpectedRevision gets the expectedRevision property value. The expectedRevision property
+// GetExpectedRevision gets the expectedRevision property value. Revision the caller expects when applying this change.
 // returns a *int64 when successful
 func (m *AppointmentActionRequest) GetExpectedRevision() *int64 {
 	return m.expectedRevision
@@ -79,7 +79,7 @@ func (m *AppointmentActionRequest) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
-// SetExpectedRevision sets the expectedRevision property value. The expectedRevision property
+// SetExpectedRevision sets the expectedRevision property value. Revision the caller expects when applying this change.
 func (m *AppointmentActionRequest) SetExpectedRevision(value *int64) {
 	m.expectedRevision = value
 }

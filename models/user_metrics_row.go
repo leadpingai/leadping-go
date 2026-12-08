@@ -11,13 +11,13 @@ import (
 type UserMetricsRow struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
-	// The name property
+	// Name for the lead metrics row.
 	name *string
 	// Current outcomes for non-deleted, non-demo leads created in the selected period.
 	outcomes CustomerLeadOutcomesable
 	// Period totals and daily or weekly communication trends.
 	performance CommunicationPerformanceable
-	// The userId property
+	// Identifier of the user.
 	userId *string
 }
 
@@ -87,7 +87,7 @@ func (m *UserMetricsRow) GetFieldDeserializers() map[string]func(i878a80d2330e89
 	return res
 }
 
-// GetName gets the name property value. The name property
+// GetName gets the name property value. Name for the lead metrics row.
 // returns a *string when successful
 func (m *UserMetricsRow) GetName() *string {
 	return m.name
@@ -105,7 +105,7 @@ func (m *UserMetricsRow) GetPerformance() CommunicationPerformanceable {
 	return m.performance
 }
 
-// GetUserId gets the userId property value. The userId property
+// GetUserId gets the userId property value. Identifier of the user.
 // returns a *string when successful
 func (m *UserMetricsRow) GetUserId() *string {
 	return m.userId
@@ -151,7 +151,7 @@ func (m *UserMetricsRow) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
-// SetName sets the name property value. The name property
+// SetName sets the name property value. Name for the lead metrics row.
 func (m *UserMetricsRow) SetName(value *string) {
 	m.name = value
 }
@@ -166,7 +166,7 @@ func (m *UserMetricsRow) SetPerformance(value CommunicationPerformanceable) {
 	m.performance = value
 }
 
-// SetUserId sets the userId property value. The userId property
+// SetUserId sets the userId property value. Identifier of the user.
 func (m *UserMetricsRow) SetUserId(value *string) {
 	m.userId = value
 }

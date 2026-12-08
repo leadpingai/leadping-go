@@ -18,7 +18,7 @@ type AutomationRunRecord struct {
 	automationId *string
 	// Persisted origin of an automation run and the events produced by its actions.
 	automationLineage AutomationRunRecord_automationLineageable
-	// The awaitingSmsReply property
+	// Indicates awaiting SMS reply for the automation run record.
 	awaitingSmsReply *bool
 	// UTC timestamp when processing completed for this automation run record.
 	completedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
@@ -38,9 +38,9 @@ type AutomationRunRecord struct {
 	organizationId *string
 	// Number of processing attempts made for this workflow or delivery request.
 	processingAttempts *int32
-	// The replyConversationId property
+	// Identifier of the reply conversation.
 	replyConversationId *string
-	// The replyEventId property
+	// Identifier of the reply event.
 	replyEventId *string
 	// Human-readable reason explaining why Leadping skipped this automation run.
 	skippedReason *string
@@ -48,7 +48,7 @@ type AutomationRunRecord struct {
 	startedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// Current lifecycle status for this automation run record in the Leadping API.
 	status *string
-	// The stopOnReply property
+	// Indicates stop on reply for the automation run record.
 	stopOnReply *bool
 	// Identifier of the trigger node selected when this run was queued.
 	triggerId *string
@@ -93,7 +93,7 @@ func (m *AutomationRunRecord) GetAutomationLineage() AutomationRunRecord_automat
 	return m.automationLineage
 }
 
-// GetAwaitingSmsReply gets the awaitingSmsReply property value. The awaitingSmsReply property
+// GetAwaitingSmsReply gets the awaitingSmsReply property value. Indicates awaiting SMS reply for the automation run record.
 // returns a *bool when successful
 func (m *AutomationRunRecord) GetAwaitingSmsReply() *bool {
 	return m.awaitingSmsReply
@@ -376,13 +376,13 @@ func (m *AutomationRunRecord) GetProcessingAttempts() *int32 {
 	return m.processingAttempts
 }
 
-// GetReplyConversationId gets the replyConversationId property value. The replyConversationId property
+// GetReplyConversationId gets the replyConversationId property value. Identifier of the reply conversation.
 // returns a *string when successful
 func (m *AutomationRunRecord) GetReplyConversationId() *string {
 	return m.replyConversationId
 }
 
-// GetReplyEventId gets the replyEventId property value. The replyEventId property
+// GetReplyEventId gets the replyEventId property value. Identifier of the reply event.
 // returns a *string when successful
 func (m *AutomationRunRecord) GetReplyEventId() *string {
 	return m.replyEventId
@@ -406,7 +406,7 @@ func (m *AutomationRunRecord) GetStatus() *string {
 	return m.status
 }
 
-// GetStopOnReply gets the stopOnReply property value. The stopOnReply property
+// GetStopOnReply gets the stopOnReply property value. Indicates stop on reply for the automation run record.
 // returns a *bool when successful
 func (m *AutomationRunRecord) GetStopOnReply() *bool {
 	return m.stopOnReply
@@ -587,7 +587,7 @@ func (m *AutomationRunRecord) SetAutomationLineage(value AutomationRunRecord_aut
 	m.automationLineage = value
 }
 
-// SetAwaitingSmsReply sets the awaitingSmsReply property value. The awaitingSmsReply property
+// SetAwaitingSmsReply sets the awaitingSmsReply property value. Indicates awaiting SMS reply for the automation run record.
 func (m *AutomationRunRecord) SetAwaitingSmsReply(value *bool) {
 	m.awaitingSmsReply = value
 }
@@ -637,12 +637,12 @@ func (m *AutomationRunRecord) SetProcessingAttempts(value *int32) {
 	m.processingAttempts = value
 }
 
-// SetReplyConversationId sets the replyConversationId property value. The replyConversationId property
+// SetReplyConversationId sets the replyConversationId property value. Identifier of the reply conversation.
 func (m *AutomationRunRecord) SetReplyConversationId(value *string) {
 	m.replyConversationId = value
 }
 
-// SetReplyEventId sets the replyEventId property value. The replyEventId property
+// SetReplyEventId sets the replyEventId property value. Identifier of the reply event.
 func (m *AutomationRunRecord) SetReplyEventId(value *string) {
 	m.replyEventId = value
 }
@@ -662,7 +662,7 @@ func (m *AutomationRunRecord) SetStatus(value *string) {
 	m.status = value
 }
 
-// SetStopOnReply sets the stopOnReply property value. The stopOnReply property
+// SetStopOnReply sets the stopOnReply property value. Indicates stop on reply for the automation run record.
 func (m *AutomationRunRecord) SetStopOnReply(value *bool) {
 	m.stopOnReply = value
 }

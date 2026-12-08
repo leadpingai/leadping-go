@@ -17,7 +17,7 @@ type AutomationPreviewResponse struct {
 	conditionResults []AutomationPreviewConditionResultable
 	// Example payload clients can use to understand this automation preview response format.
 	samplePayload AutomationPreviewResponse_samplePayloadable
-	// The selectedConnectionId property
+	// Identifier of the selected connection.
 	selectedConnectionId *string
 	// Automation trigger type that starts the workflow.
 	triggerType *string
@@ -159,7 +159,7 @@ func (m *AutomationPreviewResponse) GetSamplePayload() AutomationPreviewResponse
 	return m.samplePayload
 }
 
-// GetSelectedConnectionId gets the selectedConnectionId property value. The selectedConnectionId property
+// GetSelectedConnectionId gets the selectedConnectionId property value. Identifier of the selected connection.
 // returns a *string when successful
 func (m *AutomationPreviewResponse) GetSelectedConnectionId() *string {
 	return m.selectedConnectionId
@@ -268,7 +268,7 @@ func (m *AutomationPreviewResponse) SetSamplePayload(value AutomationPreviewResp
 	m.samplePayload = value
 }
 
-// SetSelectedConnectionId sets the selectedConnectionId property value. The selectedConnectionId property
+// SetSelectedConnectionId sets the selectedConnectionId property value. Identifier of the selected connection.
 func (m *AutomationPreviewResponse) SetSelectedConnectionId(value *string) {
 	m.selectedConnectionId = value
 }

@@ -12,53 +12,53 @@ import (
 type AppointmentResponse struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
-	// The assignedToName property
+	// Assigned to name.
 	assignedToName *string
-	// The assignedToUserId property
+	// Identifier of the assigned to user.
 	assignedToUserId *string
-	// The createdAt property
+	// When the appointment was created.
 	createdAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
-	// The dismissedAt property
+	// Timestamp for dismissed on the appointment.
 	dismissedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
-	// The endAt property
+	// Timestamp for end on the appointment.
 	endAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
-	// The history property
+	// History.
 	history []AppointmentActivityable
-	// The id property
+	// Identifier for the appointment.
 	id *string
 	// The isDemo property
 	isDemo *bool
-	// The leadAvatarUrl property
+	// Lead avatar URL.
 	leadAvatarUrl *string
-	// The leadEmail property
+	// Lead email.
 	leadEmail *string
-	// The leadFirstName property
+	// Lead first name.
 	leadFirstName *string
-	// The leadId property
+	// Identifier of the lead.
 	leadId *string
-	// The leadLastName property
+	// Lead last name.
 	leadLastName *string
-	// The leadName property
+	// Lead name.
 	leadName *string
-	// The modifiedAt property
+	// When the appointment was modified.
 	modifiedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
-	// The notes property
+	// Notes.
 	notes *string
-	// The organizationId property
+	// Identifier of the organization.
 	organizationId *string
-	// The organizationName property
+	// Organization name.
 	organizationName *string
-	// The reminderAt property
+	// Timestamp for reminder on the appointment.
 	reminderAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
-	// The revision property
+	// Revision.
 	revision *int64
-	// The startAt property
+	// Timestamp for start on the appointment.
 	startAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
-	// The status property
+	// Status for the appointment.
 	status *string
-	// The timeZoneId property
+	// Time zone identifier used to interpret local times.
 	timeZoneId *string
-	// The title property
+	// Title for the appointment.
 	title *string
 }
 
@@ -81,31 +81,31 @@ func (m *AppointmentResponse) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
-// GetAssignedToName gets the assignedToName property value. The assignedToName property
+// GetAssignedToName gets the assignedToName property value. Assigned to name.
 // returns a *string when successful
 func (m *AppointmentResponse) GetAssignedToName() *string {
 	return m.assignedToName
 }
 
-// GetAssignedToUserId gets the assignedToUserId property value. The assignedToUserId property
+// GetAssignedToUserId gets the assignedToUserId property value. Identifier of the assigned to user.
 // returns a *string when successful
 func (m *AppointmentResponse) GetAssignedToUserId() *string {
 	return m.assignedToUserId
 }
 
-// GetCreatedAt gets the createdAt property value. The createdAt property
+// GetCreatedAt gets the createdAt property value. When the appointment was created.
 // returns a *Time when successful
 func (m *AppointmentResponse) GetCreatedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.createdAt
 }
 
-// GetDismissedAt gets the dismissedAt property value. The dismissedAt property
+// GetDismissedAt gets the dismissedAt property value. Timestamp for dismissed on the appointment.
 // returns a *Time when successful
 func (m *AppointmentResponse) GetDismissedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.dismissedAt
 }
 
-// GetEndAt gets the endAt property value. The endAt property
+// GetEndAt gets the endAt property value. Timestamp for end on the appointment.
 // returns a *Time when successful
 func (m *AppointmentResponse) GetEndAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.endAt
@@ -364,13 +364,13 @@ func (m *AppointmentResponse) GetFieldDeserializers() map[string]func(i878a80d23
 	return res
 }
 
-// GetHistory gets the history property value. The history property
+// GetHistory gets the history property value. History.
 // returns a []AppointmentActivityable when successful
 func (m *AppointmentResponse) GetHistory() []AppointmentActivityable {
 	return m.history
 }
 
-// GetId gets the id property value. The id property
+// GetId gets the id property value. Identifier for the appointment.
 // returns a *string when successful
 func (m *AppointmentResponse) GetId() *string {
 	return m.id
@@ -382,97 +382,97 @@ func (m *AppointmentResponse) GetIsDemo() *bool {
 	return m.isDemo
 }
 
-// GetLeadAvatarUrl gets the leadAvatarUrl property value. The leadAvatarUrl property
+// GetLeadAvatarUrl gets the leadAvatarUrl property value. Lead avatar URL.
 // returns a *string when successful
 func (m *AppointmentResponse) GetLeadAvatarUrl() *string {
 	return m.leadAvatarUrl
 }
 
-// GetLeadEmail gets the leadEmail property value. The leadEmail property
+// GetLeadEmail gets the leadEmail property value. Lead email.
 // returns a *string when successful
 func (m *AppointmentResponse) GetLeadEmail() *string {
 	return m.leadEmail
 }
 
-// GetLeadFirstName gets the leadFirstName property value. The leadFirstName property
+// GetLeadFirstName gets the leadFirstName property value. Lead first name.
 // returns a *string when successful
 func (m *AppointmentResponse) GetLeadFirstName() *string {
 	return m.leadFirstName
 }
 
-// GetLeadId gets the leadId property value. The leadId property
+// GetLeadId gets the leadId property value. Identifier of the lead.
 // returns a *string when successful
 func (m *AppointmentResponse) GetLeadId() *string {
 	return m.leadId
 }
 
-// GetLeadLastName gets the leadLastName property value. The leadLastName property
+// GetLeadLastName gets the leadLastName property value. Lead last name.
 // returns a *string when successful
 func (m *AppointmentResponse) GetLeadLastName() *string {
 	return m.leadLastName
 }
 
-// GetLeadName gets the leadName property value. The leadName property
+// GetLeadName gets the leadName property value. Lead name.
 // returns a *string when successful
 func (m *AppointmentResponse) GetLeadName() *string {
 	return m.leadName
 }
 
-// GetModifiedAt gets the modifiedAt property value. The modifiedAt property
+// GetModifiedAt gets the modifiedAt property value. When the appointment was modified.
 // returns a *Time when successful
 func (m *AppointmentResponse) GetModifiedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.modifiedAt
 }
 
-// GetNotes gets the notes property value. The notes property
+// GetNotes gets the notes property value. Notes.
 // returns a *string when successful
 func (m *AppointmentResponse) GetNotes() *string {
 	return m.notes
 }
 
-// GetOrganizationId gets the organizationId property value. The organizationId property
+// GetOrganizationId gets the organizationId property value. Identifier of the organization.
 // returns a *string when successful
 func (m *AppointmentResponse) GetOrganizationId() *string {
 	return m.organizationId
 }
 
-// GetOrganizationName gets the organizationName property value. The organizationName property
+// GetOrganizationName gets the organizationName property value. Organization name.
 // returns a *string when successful
 func (m *AppointmentResponse) GetOrganizationName() *string {
 	return m.organizationName
 }
 
-// GetReminderAt gets the reminderAt property value. The reminderAt property
+// GetReminderAt gets the reminderAt property value. Timestamp for reminder on the appointment.
 // returns a *Time when successful
 func (m *AppointmentResponse) GetReminderAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.reminderAt
 }
 
-// GetRevision gets the revision property value. The revision property
+// GetRevision gets the revision property value. Revision.
 // returns a *int64 when successful
 func (m *AppointmentResponse) GetRevision() *int64 {
 	return m.revision
 }
 
-// GetStartAt gets the startAt property value. The startAt property
+// GetStartAt gets the startAt property value. Timestamp for start on the appointment.
 // returns a *Time when successful
 func (m *AppointmentResponse) GetStartAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.startAt
 }
 
-// GetStatus gets the status property value. The status property
+// GetStatus gets the status property value. Status for the appointment.
 // returns a *string when successful
 func (m *AppointmentResponse) GetStatus() *string {
 	return m.status
 }
 
-// GetTimeZoneId gets the timeZoneId property value. The timeZoneId property
+// GetTimeZoneId gets the timeZoneId property value. Time zone identifier used to interpret local times.
 // returns a *string when successful
 func (m *AppointmentResponse) GetTimeZoneId() *string {
 	return m.timeZoneId
 }
 
-// GetTitle gets the title property value. The title property
+// GetTitle gets the title property value. Title for the appointment.
 // returns a *string when successful
 func (m *AppointmentResponse) GetTitle() *string {
 	return m.title
@@ -644,37 +644,37 @@ func (m *AppointmentResponse) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
-// SetAssignedToName sets the assignedToName property value. The assignedToName property
+// SetAssignedToName sets the assignedToName property value. Assigned to name.
 func (m *AppointmentResponse) SetAssignedToName(value *string) {
 	m.assignedToName = value
 }
 
-// SetAssignedToUserId sets the assignedToUserId property value. The assignedToUserId property
+// SetAssignedToUserId sets the assignedToUserId property value. Identifier of the assigned to user.
 func (m *AppointmentResponse) SetAssignedToUserId(value *string) {
 	m.assignedToUserId = value
 }
 
-// SetCreatedAt sets the createdAt property value. The createdAt property
+// SetCreatedAt sets the createdAt property value. When the appointment was created.
 func (m *AppointmentResponse) SetCreatedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.createdAt = value
 }
 
-// SetDismissedAt sets the dismissedAt property value. The dismissedAt property
+// SetDismissedAt sets the dismissedAt property value. Timestamp for dismissed on the appointment.
 func (m *AppointmentResponse) SetDismissedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.dismissedAt = value
 }
 
-// SetEndAt sets the endAt property value. The endAt property
+// SetEndAt sets the endAt property value. Timestamp for end on the appointment.
 func (m *AppointmentResponse) SetEndAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.endAt = value
 }
 
-// SetHistory sets the history property value. The history property
+// SetHistory sets the history property value. History.
 func (m *AppointmentResponse) SetHistory(value []AppointmentActivityable) {
 	m.history = value
 }
 
-// SetId sets the id property value. The id property
+// SetId sets the id property value. Identifier for the appointment.
 func (m *AppointmentResponse) SetId(value *string) {
 	m.id = value
 }
@@ -684,82 +684,82 @@ func (m *AppointmentResponse) SetIsDemo(value *bool) {
 	m.isDemo = value
 }
 
-// SetLeadAvatarUrl sets the leadAvatarUrl property value. The leadAvatarUrl property
+// SetLeadAvatarUrl sets the leadAvatarUrl property value. Lead avatar URL.
 func (m *AppointmentResponse) SetLeadAvatarUrl(value *string) {
 	m.leadAvatarUrl = value
 }
 
-// SetLeadEmail sets the leadEmail property value. The leadEmail property
+// SetLeadEmail sets the leadEmail property value. Lead email.
 func (m *AppointmentResponse) SetLeadEmail(value *string) {
 	m.leadEmail = value
 }
 
-// SetLeadFirstName sets the leadFirstName property value. The leadFirstName property
+// SetLeadFirstName sets the leadFirstName property value. Lead first name.
 func (m *AppointmentResponse) SetLeadFirstName(value *string) {
 	m.leadFirstName = value
 }
 
-// SetLeadId sets the leadId property value. The leadId property
+// SetLeadId sets the leadId property value. Identifier of the lead.
 func (m *AppointmentResponse) SetLeadId(value *string) {
 	m.leadId = value
 }
 
-// SetLeadLastName sets the leadLastName property value. The leadLastName property
+// SetLeadLastName sets the leadLastName property value. Lead last name.
 func (m *AppointmentResponse) SetLeadLastName(value *string) {
 	m.leadLastName = value
 }
 
-// SetLeadName sets the leadName property value. The leadName property
+// SetLeadName sets the leadName property value. Lead name.
 func (m *AppointmentResponse) SetLeadName(value *string) {
 	m.leadName = value
 }
 
-// SetModifiedAt sets the modifiedAt property value. The modifiedAt property
+// SetModifiedAt sets the modifiedAt property value. When the appointment was modified.
 func (m *AppointmentResponse) SetModifiedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.modifiedAt = value
 }
 
-// SetNotes sets the notes property value. The notes property
+// SetNotes sets the notes property value. Notes.
 func (m *AppointmentResponse) SetNotes(value *string) {
 	m.notes = value
 }
 
-// SetOrganizationId sets the organizationId property value. The organizationId property
+// SetOrganizationId sets the organizationId property value. Identifier of the organization.
 func (m *AppointmentResponse) SetOrganizationId(value *string) {
 	m.organizationId = value
 }
 
-// SetOrganizationName sets the organizationName property value. The organizationName property
+// SetOrganizationName sets the organizationName property value. Organization name.
 func (m *AppointmentResponse) SetOrganizationName(value *string) {
 	m.organizationName = value
 }
 
-// SetReminderAt sets the reminderAt property value. The reminderAt property
+// SetReminderAt sets the reminderAt property value. Timestamp for reminder on the appointment.
 func (m *AppointmentResponse) SetReminderAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.reminderAt = value
 }
 
-// SetRevision sets the revision property value. The revision property
+// SetRevision sets the revision property value. Revision.
 func (m *AppointmentResponse) SetRevision(value *int64) {
 	m.revision = value
 }
 
-// SetStartAt sets the startAt property value. The startAt property
+// SetStartAt sets the startAt property value. Timestamp for start on the appointment.
 func (m *AppointmentResponse) SetStartAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.startAt = value
 }
 
-// SetStatus sets the status property value. The status property
+// SetStatus sets the status property value. Status for the appointment.
 func (m *AppointmentResponse) SetStatus(value *string) {
 	m.status = value
 }
 
-// SetTimeZoneId sets the timeZoneId property value. The timeZoneId property
+// SetTimeZoneId sets the timeZoneId property value. Time zone identifier used to interpret local times.
 func (m *AppointmentResponse) SetTimeZoneId(value *string) {
 	m.timeZoneId = value
 }
 
-// SetTitle sets the title property value. The title property
+// SetTitle sets the title property value. Title for the appointment.
 func (m *AppointmentResponse) SetTitle(value *string) {
 	m.title = value
 }

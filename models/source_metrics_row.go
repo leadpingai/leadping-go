@@ -11,17 +11,17 @@ import (
 type SourceMetricsRow struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
-	// The converted property
+	// Converted.
 	converted *int32
-	// The errors property
+	// Errors.
 	errors *int32
-	// The leads property
+	// Leads.
 	leads *int32
-	// The name property
+	// Name for the lead metrics row.
 	name *string
 	// Current outcomes for non-deleted, non-demo leads created in the selected period.
 	outcomes CustomerLeadOutcomesable
-	// The sourceId property
+	// Identifier of the source.
 	sourceId *string
 }
 
@@ -44,13 +44,13 @@ func (m *SourceMetricsRow) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
-// GetConverted gets the converted property value. The converted property
+// GetConverted gets the converted property value. Converted.
 // returns a *int32 when successful
 func (m *SourceMetricsRow) GetConverted() *int32 {
 	return m.converted
 }
 
-// GetErrors gets the errors property value. The errors property
+// GetErrors gets the errors property value. Errors.
 // returns a *int32 when successful
 func (m *SourceMetricsRow) GetErrors() *int32 {
 	return m.errors
@@ -123,13 +123,13 @@ func (m *SourceMetricsRow) GetFieldDeserializers() map[string]func(i878a80d2330e
 	return res
 }
 
-// GetLeads gets the leads property value. The leads property
+// GetLeads gets the leads property value. Leads.
 // returns a *int32 when successful
 func (m *SourceMetricsRow) GetLeads() *int32 {
 	return m.leads
 }
 
-// GetName gets the name property value. The name property
+// GetName gets the name property value. Name for the lead metrics row.
 // returns a *string when successful
 func (m *SourceMetricsRow) GetName() *string {
 	return m.name
@@ -141,7 +141,7 @@ func (m *SourceMetricsRow) GetOutcomes() CustomerLeadOutcomesable {
 	return m.outcomes
 }
 
-// GetSourceId gets the sourceId property value. The sourceId property
+// GetSourceId gets the sourceId property value. Identifier of the source.
 // returns a *string when successful
 func (m *SourceMetricsRow) GetSourceId() *string {
 	return m.sourceId
@@ -199,22 +199,22 @@ func (m *SourceMetricsRow) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
-// SetConverted sets the converted property value. The converted property
+// SetConverted sets the converted property value. Converted.
 func (m *SourceMetricsRow) SetConverted(value *int32) {
 	m.converted = value
 }
 
-// SetErrors sets the errors property value. The errors property
+// SetErrors sets the errors property value. Errors.
 func (m *SourceMetricsRow) SetErrors(value *int32) {
 	m.errors = value
 }
 
-// SetLeads sets the leads property value. The leads property
+// SetLeads sets the leads property value. Leads.
 func (m *SourceMetricsRow) SetLeads(value *int32) {
 	m.leads = value
 }
 
-// SetName sets the name property value. The name property
+// SetName sets the name property value. Name for the lead metrics row.
 func (m *SourceMetricsRow) SetName(value *string) {
 	m.name = value
 }
@@ -224,7 +224,7 @@ func (m *SourceMetricsRow) SetOutcomes(value CustomerLeadOutcomesable) {
 	m.outcomes = value
 }
 
-// SetSourceId sets the sourceId property value. The sourceId property
+// SetSourceId sets the sourceId property value. Identifier of the source.
 func (m *SourceMetricsRow) SetSourceId(value *string) {
 	m.sourceId = value
 }

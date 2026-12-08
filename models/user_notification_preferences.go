@@ -10,7 +10,7 @@ import (
 
 // UserNotificationPreferences describes user notification preferences data used in Leadping API requests and responses.
 type UserNotificationPreferences struct {
-	// The accountSmsAlertsEnabled property
+	// Indicates account SMS alerts enabled for the user notification preferences.
 	accountSmsAlertsEnabled *bool
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
@@ -111,7 +111,7 @@ func CreateUserNotificationPreferencesFromDiscriminatorValue(parseNode i878a80d2
 	return NewUserNotificationPreferences(), nil
 }
 
-// GetAccountSmsAlertsEnabled gets the accountSmsAlertsEnabled property value. The accountSmsAlertsEnabled property
+// GetAccountSmsAlertsEnabled gets the accountSmsAlertsEnabled property value. Indicates account SMS alerts enabled for the user notification preferences.
 // returns a *bool when successful
 func (m *UserNotificationPreferences) GetAccountSmsAlertsEnabled() *bool {
 	return m.accountSmsAlertsEnabled
@@ -1059,7 +1059,7 @@ func (m *UserNotificationPreferences) Serialize(writer i878a80d2330e89d26896388a
 	return nil
 }
 
-// SetAccountSmsAlertsEnabled sets the accountSmsAlertsEnabled property value. The accountSmsAlertsEnabled property
+// SetAccountSmsAlertsEnabled sets the accountSmsAlertsEnabled property value. Indicates account SMS alerts enabled for the user notification preferences.
 func (m *UserNotificationPreferences) SetAccountSmsAlertsEnabled(value *bool) {
 	m.accountSmsAlertsEnabled = value
 }

@@ -44,9 +44,9 @@ type SpendLimitsResponse struct {
 	textingPeriod *SpendPeriod
 	// Settled texting charges this period plus pending texting reservations.
 	textingUsed *float64
-	// The timeZoneId property
+	// Time zone identifier used to interpret local times.
 	timeZoneId *string
-	// The weeklyResetsAt property
+	// Timestamp for weekly resets on the spend limits.
 	weeklyResetsAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 }
 
@@ -352,13 +352,13 @@ func (m *SpendLimitsResponse) GetTextingUsed() *float64 {
 	return m.textingUsed
 }
 
-// GetTimeZoneId gets the timeZoneId property value. The timeZoneId property
+// GetTimeZoneId gets the timeZoneId property value. Time zone identifier used to interpret local times.
 // returns a *string when successful
 func (m *SpendLimitsResponse) GetTimeZoneId() *string {
 	return m.timeZoneId
 }
 
-// GetWeeklyResetsAt gets the weeklyResetsAt property value. The weeklyResetsAt property
+// GetWeeklyResetsAt gets the weeklyResetsAt property value. Timestamp for weekly resets on the spend limits.
 // returns a *Time when successful
 func (m *SpendLimitsResponse) GetWeeklyResetsAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.weeklyResetsAt
@@ -571,12 +571,12 @@ func (m *SpendLimitsResponse) SetTextingUsed(value *float64) {
 	m.textingUsed = value
 }
 
-// SetTimeZoneId sets the timeZoneId property value. The timeZoneId property
+// SetTimeZoneId sets the timeZoneId property value. Time zone identifier used to interpret local times.
 func (m *SpendLimitsResponse) SetTimeZoneId(value *string) {
 	m.timeZoneId = value
 }
 
-// SetWeeklyResetsAt sets the weeklyResetsAt property value. The weeklyResetsAt property
+// SetWeeklyResetsAt sets the weeklyResetsAt property value. Timestamp for weekly resets on the spend limits.
 func (m *SpendLimitsResponse) SetWeeklyResetsAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.weeklyResetsAt = value
 }

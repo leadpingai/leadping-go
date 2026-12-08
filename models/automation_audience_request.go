@@ -14,9 +14,9 @@ type AutomationAudienceRequest struct {
 	additionalData map[string]any
 	// Active leads in the current organization, optionally limited to one assignee, as of the selection time.
 	audience AutomationLeadAudienceable
-	// The excludedLeadIds property
+	// Identifiers of the associated excluded lead records.
 	excludedLeadIds []string
-	// The requestId property
+	// Identifier of the request.
 	requestId *i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22.UUID
 }
 
@@ -45,7 +45,7 @@ func (m *AutomationAudienceRequest) GetAudience() AutomationLeadAudienceable {
 	return m.audience
 }
 
-// GetExcludedLeadIds gets the excludedLeadIds property value. The excludedLeadIds property
+// GetExcludedLeadIds gets the excludedLeadIds property value. Identifiers of the associated excluded lead records.
 // returns a []string when successful
 func (m *AutomationAudienceRequest) GetExcludedLeadIds() []string {
 	return m.excludedLeadIds
@@ -94,7 +94,7 @@ func (m *AutomationAudienceRequest) GetFieldDeserializers() map[string]func(i878
 	return res
 }
 
-// GetRequestId gets the requestId property value. The requestId property
+// GetRequestId gets the requestId property value. Identifier of the request.
 // returns a *UUID when successful
 func (m *AutomationAudienceRequest) GetRequestId() *i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22.UUID {
 	return m.requestId
@@ -139,12 +139,12 @@ func (m *AutomationAudienceRequest) SetAudience(value AutomationLeadAudienceable
 	m.audience = value
 }
 
-// SetExcludedLeadIds sets the excludedLeadIds property value. The excludedLeadIds property
+// SetExcludedLeadIds sets the excludedLeadIds property value. Identifiers of the associated excluded lead records.
 func (m *AutomationAudienceRequest) SetExcludedLeadIds(value []string) {
 	m.excludedLeadIds = value
 }
 
-// SetRequestId sets the requestId property value. The requestId property
+// SetRequestId sets the requestId property value. Identifier of the request.
 func (m *AutomationAudienceRequest) SetRequestId(value *i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22.UUID) {
 	m.requestId = value
 }

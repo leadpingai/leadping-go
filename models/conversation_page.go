@@ -11,23 +11,23 @@ import (
 type ConversationPage struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
-	// The continuationToken property
+	// Continuation token.
 	continuationToken *string
 	// Time until a scheduled eligibility change, excluding periodic score re-ranking.
 	eligibilityRefreshAfter *string
-	// The items property
+	// Items.
 	items []ConversationResponseable
 	// Visible unanswered conversations, capped at ReplyCountDisplayLimit + 1. Included on request.
 	needsReplyCount *int32
 	// The authorized conversation IDs included in the capped reply count.
 	needsReplyIds []string
-	// The pageSize property
+	// Page size.
 	pageSize *int32
 	// Time remaining until a scheduled action or contact window could change this page, measured on the server.
 	refreshAfter *string
 	// Describes conversation data returned by Leadping.
 	selectedConversation ConversationPage_selectedConversationable
-	// The totalCount property
+	// Total count.
 	totalCount *int32
 }
 
@@ -50,7 +50,7 @@ func (m *ConversationPage) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
-// GetContinuationToken gets the continuationToken property value. The continuationToken property
+// GetContinuationToken gets the continuationToken property value. Continuation token.
 // returns a *string when successful
 func (m *ConversationPage) GetContinuationToken() *string {
 	return m.continuationToken
@@ -171,7 +171,7 @@ func (m *ConversationPage) GetFieldDeserializers() map[string]func(i878a80d2330e
 	return res
 }
 
-// GetItems gets the items property value. The items property
+// GetItems gets the items property value. Items.
 // returns a []ConversationResponseable when successful
 func (m *ConversationPage) GetItems() []ConversationResponseable {
 	return m.items
@@ -189,7 +189,7 @@ func (m *ConversationPage) GetNeedsReplyIds() []string {
 	return m.needsReplyIds
 }
 
-// GetPageSize gets the pageSize property value. The pageSize property
+// GetPageSize gets the pageSize property value. Page size.
 // returns a *int32 when successful
 func (m *ConversationPage) GetPageSize() *int32 {
 	return m.pageSize
@@ -207,7 +207,7 @@ func (m *ConversationPage) GetSelectedConversation() ConversationPage_selectedCo
 	return m.selectedConversation
 }
 
-// GetTotalCount gets the totalCount property value. The totalCount property
+// GetTotalCount gets the totalCount property value. Total count.
 // returns a *int32 when successful
 func (m *ConversationPage) GetTotalCount() *int32 {
 	return m.totalCount
@@ -289,7 +289,7 @@ func (m *ConversationPage) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
-// SetContinuationToken sets the continuationToken property value. The continuationToken property
+// SetContinuationToken sets the continuationToken property value. Continuation token.
 func (m *ConversationPage) SetContinuationToken(value *string) {
 	m.continuationToken = value
 }
@@ -299,7 +299,7 @@ func (m *ConversationPage) SetEligibilityRefreshAfter(value *string) {
 	m.eligibilityRefreshAfter = value
 }
 
-// SetItems sets the items property value. The items property
+// SetItems sets the items property value. Items.
 func (m *ConversationPage) SetItems(value []ConversationResponseable) {
 	m.items = value
 }
@@ -314,7 +314,7 @@ func (m *ConversationPage) SetNeedsReplyIds(value []string) {
 	m.needsReplyIds = value
 }
 
-// SetPageSize sets the pageSize property value. The pageSize property
+// SetPageSize sets the pageSize property value. Page size.
 func (m *ConversationPage) SetPageSize(value *int32) {
 	m.pageSize = value
 }
@@ -329,7 +329,7 @@ func (m *ConversationPage) SetSelectedConversation(value ConversationPage_select
 	m.selectedConversation = value
 }
 
-// SetTotalCount sets the totalCount property value. The totalCount property
+// SetTotalCount sets the totalCount property value. Total count.
 func (m *ConversationPage) SetTotalCount(value *int32) {
 	m.totalCount = value
 }

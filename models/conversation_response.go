@@ -50,7 +50,7 @@ type ConversationResponse struct {
 	id *string
 	// The reason a conversation appears in the priority inbox.
 	inboxAction *int32
-	// The inboxActionAssignedAt property
+	// Timestamp for inbox action assigned on the conversation.
 	inboxActionAssignedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// Customer reply time, due time, or request time explaining the action.
 	inboxActionAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
@@ -60,7 +60,7 @@ type ConversationResponse struct {
 	isDemo *bool
 	// Indicates whether the current user has unread activity in the conversation.
 	isUnread *bool
-	// The lastAgentReplyAt property
+	// Timestamp for last agent reply on the conversation.
 	lastAgentReplyAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// UTC timestamp when the most recent conversation event occurred.
 	lastEventAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
@@ -96,11 +96,11 @@ type ConversationResponse struct {
 	phoneNumber ConversationResponse_phoneNumberable
 	// The reason a conversation appears in the priority inbox.
 	priorityCallAction *int32
-	// The priorityCallAt property
+	// Timestamp for priority call on the conversation.
 	priorityCallAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
-	// The priorityLabel property
+	// Priority label.
 	priorityLabel *string
-	// The priorityPreview property
+	// Priority preview.
 	priorityPreview *string
 	// Monotonic inbound reply boundary used when marking a conversation handled.
 	replyVersion *int64
@@ -742,7 +742,7 @@ func (m *ConversationResponse) GetInboxAction() *int32 {
 	return m.inboxAction
 }
 
-// GetInboxActionAssignedAt gets the inboxActionAssignedAt property value. The inboxActionAssignedAt property
+// GetInboxActionAssignedAt gets the inboxActionAssignedAt property value. Timestamp for inbox action assigned on the conversation.
 // returns a *Time when successful
 func (m *ConversationResponse) GetInboxActionAssignedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.inboxActionAssignedAt
@@ -772,7 +772,7 @@ func (m *ConversationResponse) GetIsUnread() *bool {
 	return m.isUnread
 }
 
-// GetLastAgentReplyAt gets the lastAgentReplyAt property value. The lastAgentReplyAt property
+// GetLastAgentReplyAt gets the lastAgentReplyAt property value. Timestamp for last agent reply on the conversation.
 // returns a *Time when successful
 func (m *ConversationResponse) GetLastAgentReplyAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.lastAgentReplyAt
@@ -880,19 +880,19 @@ func (m *ConversationResponse) GetPriorityCallAction() *int32 {
 	return m.priorityCallAction
 }
 
-// GetPriorityCallAt gets the priorityCallAt property value. The priorityCallAt property
+// GetPriorityCallAt gets the priorityCallAt property value. Timestamp for priority call on the conversation.
 // returns a *Time when successful
 func (m *ConversationResponse) GetPriorityCallAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.priorityCallAt
 }
 
-// GetPriorityLabel gets the priorityLabel property value. The priorityLabel property
+// GetPriorityLabel gets the priorityLabel property value. Priority label.
 // returns a *string when successful
 func (m *ConversationResponse) GetPriorityLabel() *string {
 	return m.priorityLabel
 }
 
-// GetPriorityPreview gets the priorityPreview property value. The priorityPreview property
+// GetPriorityPreview gets the priorityPreview property value. Priority preview.
 // returns a *string when successful
 func (m *ConversationResponse) GetPriorityPreview() *string {
 	return m.priorityPreview
@@ -1316,7 +1316,7 @@ func (m *ConversationResponse) SetInboxAction(value *int32) {
 	m.inboxAction = value
 }
 
-// SetInboxActionAssignedAt sets the inboxActionAssignedAt property value. The inboxActionAssignedAt property
+// SetInboxActionAssignedAt sets the inboxActionAssignedAt property value. Timestamp for inbox action assigned on the conversation.
 func (m *ConversationResponse) SetInboxActionAssignedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.inboxActionAssignedAt = value
 }
@@ -1341,7 +1341,7 @@ func (m *ConversationResponse) SetIsUnread(value *bool) {
 	m.isUnread = value
 }
 
-// SetLastAgentReplyAt sets the lastAgentReplyAt property value. The lastAgentReplyAt property
+// SetLastAgentReplyAt sets the lastAgentReplyAt property value. Timestamp for last agent reply on the conversation.
 func (m *ConversationResponse) SetLastAgentReplyAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.lastAgentReplyAt = value
 }
@@ -1431,17 +1431,17 @@ func (m *ConversationResponse) SetPriorityCallAction(value *int32) {
 	m.priorityCallAction = value
 }
 
-// SetPriorityCallAt sets the priorityCallAt property value. The priorityCallAt property
+// SetPriorityCallAt sets the priorityCallAt property value. Timestamp for priority call on the conversation.
 func (m *ConversationResponse) SetPriorityCallAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.priorityCallAt = value
 }
 
-// SetPriorityLabel sets the priorityLabel property value. The priorityLabel property
+// SetPriorityLabel sets the priorityLabel property value. Priority label.
 func (m *ConversationResponse) SetPriorityLabel(value *string) {
 	m.priorityLabel = value
 }
 
-// SetPriorityPreview sets the priorityPreview property value. The priorityPreview property
+// SetPriorityPreview sets the priorityPreview property value. Priority preview.
 func (m *ConversationResponse) SetPriorityPreview(value *string) {
 	m.priorityPreview = value
 }

@@ -12,15 +12,15 @@ import (
 type AutomationLeadAudience struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
-	// The assignedToUserId property
+	// Identifier of the assigned to user.
 	assignedToUserId *string
-	// The count property
+	// Count.
 	count *int32
-	// The includeDemo property
+	// Whether to include demo.
 	includeDemo *bool
-	// The organizationId property
+	// Identifier of the organization.
 	organizationId *string
-	// The selectedAt property
+	// Timestamp for selected on the automation lead audience.
 	selectedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 }
 
@@ -43,13 +43,13 @@ func (m *AutomationLeadAudience) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
-// GetAssignedToUserId gets the assignedToUserId property value. The assignedToUserId property
+// GetAssignedToUserId gets the assignedToUserId property value. Identifier of the assigned to user.
 // returns a *string when successful
 func (m *AutomationLeadAudience) GetAssignedToUserId() *string {
 	return m.assignedToUserId
 }
 
-// GetCount gets the count property value. The count property
+// GetCount gets the count property value. Count.
 // returns a *int32 when successful
 func (m *AutomationLeadAudience) GetCount() *int32 {
 	return m.count
@@ -112,19 +112,19 @@ func (m *AutomationLeadAudience) GetFieldDeserializers() map[string]func(i878a80
 	return res
 }
 
-// GetIncludeDemo gets the includeDemo property value. The includeDemo property
+// GetIncludeDemo gets the includeDemo property value. Whether to include demo.
 // returns a *bool when successful
 func (m *AutomationLeadAudience) GetIncludeDemo() *bool {
 	return m.includeDemo
 }
 
-// GetOrganizationId gets the organizationId property value. The organizationId property
+// GetOrganizationId gets the organizationId property value. Identifier of the organization.
 // returns a *string when successful
 func (m *AutomationLeadAudience) GetOrganizationId() *string {
 	return m.organizationId
 }
 
-// GetSelectedAt gets the selectedAt property value. The selectedAt property
+// GetSelectedAt gets the selectedAt property value. Timestamp for selected on the automation lead audience.
 // returns a *Time when successful
 func (m *AutomationLeadAudience) GetSelectedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.selectedAt
@@ -176,27 +176,27 @@ func (m *AutomationLeadAudience) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
-// SetAssignedToUserId sets the assignedToUserId property value. The assignedToUserId property
+// SetAssignedToUserId sets the assignedToUserId property value. Identifier of the assigned to user.
 func (m *AutomationLeadAudience) SetAssignedToUserId(value *string) {
 	m.assignedToUserId = value
 }
 
-// SetCount sets the count property value. The count property
+// SetCount sets the count property value. Count.
 func (m *AutomationLeadAudience) SetCount(value *int32) {
 	m.count = value
 }
 
-// SetIncludeDemo sets the includeDemo property value. The includeDemo property
+// SetIncludeDemo sets the includeDemo property value. Whether to include demo.
 func (m *AutomationLeadAudience) SetIncludeDemo(value *bool) {
 	m.includeDemo = value
 }
 
-// SetOrganizationId sets the organizationId property value. The organizationId property
+// SetOrganizationId sets the organizationId property value. Identifier of the organization.
 func (m *AutomationLeadAudience) SetOrganizationId(value *string) {
 	m.organizationId = value
 }
 
-// SetSelectedAt sets the selectedAt property value. The selectedAt property
+// SetSelectedAt sets the selectedAt property value. Timestamp for selected on the automation lead audience.
 func (m *AutomationLeadAudience) SetSelectedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.selectedAt = value
 }

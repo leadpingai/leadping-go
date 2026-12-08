@@ -12,9 +12,9 @@ import (
 type CallBudgetResponse struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
-	// The reason property
+	// Reason for the call budget.
 	reason *string
-	// The resetsAt property
+	// Timestamp for resets on the call budget.
 	resetsAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 }
 
@@ -64,13 +64,13 @@ func (m *CallBudgetResponse) GetFieldDeserializers() map[string]func(i878a80d233
 	return res
 }
 
-// GetReason gets the reason property value. The reason property
+// GetReason gets the reason property value. Reason for the call budget.
 // returns a *string when successful
 func (m *CallBudgetResponse) GetReason() *string {
 	return m.reason
 }
 
-// GetResetsAt gets the resetsAt property value. The resetsAt property
+// GetResetsAt gets the resetsAt property value. Timestamp for resets on the call budget.
 // returns a *Time when successful
 func (m *CallBudgetResponse) GetResetsAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.resetsAt
@@ -104,12 +104,12 @@ func (m *CallBudgetResponse) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
-// SetReason sets the reason property value. The reason property
+// SetReason sets the reason property value. Reason for the call budget.
 func (m *CallBudgetResponse) SetReason(value *string) {
 	m.reason = value
 }
 
-// SetResetsAt sets the resetsAt property value. The resetsAt property
+// SetResetsAt sets the resetsAt property value. Timestamp for resets on the call budget.
 func (m *CallBudgetResponse) SetResetsAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.resetsAt = value
 }

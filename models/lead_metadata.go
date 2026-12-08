@@ -54,15 +54,15 @@ type LeadMetadata struct {
 	landingPage *string
 	// Server-issued timestamp for successful Leadping Consent evidence and recipient validation.
 	leadpingConsentCheckedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
-	// The marketId property
+	// Identifier of the market.
 	marketId *string
-	// The marketIntakeId property
+	// Identifier of the market intake.
 	marketIntakeId *string
-	// The marketName property
+	// Market name.
 	marketName *string
-	// The marketPoolId property
+	// Identifier of the market pool.
 	marketPoolId *string
-	// The marketPoolName property
+	// Market pool name.
 	marketPoolName *string
 	// Organization ID that owns this lead's attribution metadata.
 	organizationId *string
@@ -826,31 +826,31 @@ func (m *LeadMetadata) GetLeadpingConsentCheckedAt() *i336074805fc853987abe6f7fe
 	return m.leadpingConsentCheckedAt
 }
 
-// GetMarketId gets the marketId property value. The marketId property
+// GetMarketId gets the marketId property value. Identifier of the market.
 // returns a *string when successful
 func (m *LeadMetadata) GetMarketId() *string {
 	return m.marketId
 }
 
-// GetMarketIntakeId gets the marketIntakeId property value. The marketIntakeId property
+// GetMarketIntakeId gets the marketIntakeId property value. Identifier of the market intake.
 // returns a *string when successful
 func (m *LeadMetadata) GetMarketIntakeId() *string {
 	return m.marketIntakeId
 }
 
-// GetMarketName gets the marketName property value. The marketName property
+// GetMarketName gets the marketName property value. Market name.
 // returns a *string when successful
 func (m *LeadMetadata) GetMarketName() *string {
 	return m.marketName
 }
 
-// GetMarketPoolId gets the marketPoolId property value. The marketPoolId property
+// GetMarketPoolId gets the marketPoolId property value. Identifier of the market pool.
 // returns a *string when successful
 func (m *LeadMetadata) GetMarketPoolId() *string {
 	return m.marketPoolId
 }
 
-// GetMarketPoolName gets the marketPoolName property value. The marketPoolName property
+// GetMarketPoolName gets the marketPoolName property value. Market pool name.
 // returns a *string when successful
 func (m *LeadMetadata) GetMarketPoolName() *string {
 	return m.marketPoolName
@@ -1484,27 +1484,27 @@ func (m *LeadMetadata) SetLeadpingConsentCheckedAt(value *i336074805fc853987abe6
 	m.leadpingConsentCheckedAt = value
 }
 
-// SetMarketId sets the marketId property value. The marketId property
+// SetMarketId sets the marketId property value. Identifier of the market.
 func (m *LeadMetadata) SetMarketId(value *string) {
 	m.marketId = value
 }
 
-// SetMarketIntakeId sets the marketIntakeId property value. The marketIntakeId property
+// SetMarketIntakeId sets the marketIntakeId property value. Identifier of the market intake.
 func (m *LeadMetadata) SetMarketIntakeId(value *string) {
 	m.marketIntakeId = value
 }
 
-// SetMarketName sets the marketName property value. The marketName property
+// SetMarketName sets the marketName property value. Market name.
 func (m *LeadMetadata) SetMarketName(value *string) {
 	m.marketName = value
 }
 
-// SetMarketPoolId sets the marketPoolId property value. The marketPoolId property
+// SetMarketPoolId sets the marketPoolId property value. Identifier of the market pool.
 func (m *LeadMetadata) SetMarketPoolId(value *string) {
 	m.marketPoolId = value
 }
 
-// SetMarketPoolName sets the marketPoolName property value. The marketPoolName property
+// SetMarketPoolName sets the marketPoolName property value. Market pool name.
 func (m *LeadMetadata) SetMarketPoolName(value *string) {
 	m.marketPoolName = value
 }
