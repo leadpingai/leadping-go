@@ -24,6 +24,8 @@ type EventTableRow struct {
 	automationName *string
 	// Automation run ID opened from this automation event.
 	automationRunId *string
+	// Customer-visible reason a text step failed in the associated automation run.
+	automationTextFailure *string
 	// Monetary amount billed for this Leadping communication or transaction.
 	billableAmount *float64
 	// Billing state for this communication, charge, or transaction.
@@ -183,6 +185,12 @@ func (m *EventTableRow) GetAutomationName() *string {
 // returns a *string when successful
 func (m *EventTableRow) GetAutomationRunId() *string {
 	return m.automationRunId
+}
+
+// GetAutomationTextFailure gets the automationTextFailure property value. Customer-visible reason a text step failed in the associated automation run.
+// returns a *string when successful
+func (m *EventTableRow) GetAutomationTextFailure() *string {
+	return m.automationTextFailure
 }
 
 // GetBillableAmount gets the billableAmount property value. Monetary amount billed for this Leadping communication or transaction.
@@ -360,6 +368,16 @@ func (m *EventTableRow) GetFieldDeserializers() map[string]func(i878a80d2330e89d
 		}
 		if val != nil {
 			m.SetAutomationRunId(val)
+		}
+		return nil
+	}
+	res["automationTextFailure"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetAutomationTextFailure(val)
 		}
 		return nil
 	}
@@ -1135,6 +1153,12 @@ func (m *EventTableRow) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
 		}
 	}
 	{
+		err := writer.WriteStringValue("automationTextFailure", m.GetAutomationTextFailure())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteFloat64Value("billableAmount", m.GetBillableAmount())
 		if err != nil {
 			return err
@@ -1506,6 +1530,11 @@ func (m *EventTableRow) SetAutomationRunId(value *string) {
 	m.automationRunId = value
 }
 
+// SetAutomationTextFailure sets the automationTextFailure property value. Customer-visible reason a text step failed in the associated automation run.
+func (m *EventTableRow) SetAutomationTextFailure(value *string) {
+	m.automationTextFailure = value
+}
+
 // SetBillableAmount sets the billableAmount property value. Monetary amount billed for this Leadping communication or transaction.
 func (m *EventTableRow) SetBillableAmount(value *float64) {
 	m.billableAmount = value
@@ -1775,6 +1804,7 @@ type EventTableRowable interface {
 	GetActorUserId() *string
 	GetAutomationName() *string
 	GetAutomationRunId() *string
+	GetAutomationTextFailure() *string
 	GetBillableAmount() *float64
 	GetBillingStatus() *string
 	GetBlockedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
@@ -1833,6 +1863,7 @@ type EventTableRowable interface {
 	SetActorUserId(value *string)
 	SetAutomationName(value *string)
 	SetAutomationRunId(value *string)
+	SetAutomationTextFailure(value *string)
 	SetBillableAmount(value *float64)
 	SetBillingStatus(value *string)
 	SetBlockedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)

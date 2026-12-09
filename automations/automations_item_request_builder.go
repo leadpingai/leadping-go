@@ -142,6 +142,12 @@ func (m *AutomationsItemRequestBuilder) Put(ctx context.Context, body i01c1fcf10
 	return res.(i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.AutomationResponseable), nil
 }
 
+// RemoveAudience the removeAudience property
+// returns a *ItemRemoveAudienceRequestBuilder when successful
+func (m *AutomationsItemRequestBuilder) RemoveAudience() *ItemRemoveAudienceRequestBuilder {
+	return NewItemRemoveAudienceRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // Run the run property
 // returns a *ItemRunRequestBuilder when successful
 func (m *AutomationsItemRequestBuilder) Run() *ItemRunRequestBuilder {
