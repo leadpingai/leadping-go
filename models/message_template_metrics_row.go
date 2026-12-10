@@ -11,6 +11,8 @@ import (
 type MessageTemplateMetricsRow struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
+	// Median minutes from an accepted send to its first attributed reply, or null for no replies.
+	medianReplyMinutes *float64
 	// The current template name or its recorded name for a deleted template.
 	name *string
 	// Sends followed by a prospect reply within seven days and before another accepted send.
@@ -44,6 +46,16 @@ func (m *MessageTemplateMetricsRow) GetAdditionalData() map[string]any {
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *MessageTemplateMetricsRow) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+	res["medianReplyMinutes"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetFloat64Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetMedianReplyMinutes(val)
+		}
+		return nil
+	}
 	res["name"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -87,6 +99,12 @@ func (m *MessageTemplateMetricsRow) GetFieldDeserializers() map[string]func(i878
 	return res
 }
 
+// GetMedianReplyMinutes gets the medianReplyMinutes property value. Median minutes from an accepted send to its first attributed reply, or null for no replies.
+// returns a *float64 when successful
+func (m *MessageTemplateMetricsRow) GetMedianReplyMinutes() *float64 {
+	return m.medianReplyMinutes
+}
+
 // GetName gets the name property value. The current template name or its recorded name for a deleted template.
 // returns a *string when successful
 func (m *MessageTemplateMetricsRow) GetName() *string {
@@ -113,6 +131,12 @@ func (m *MessageTemplateMetricsRow) GetTemplateId() *string {
 
 // Serialize serializes information the current object
 func (m *MessageTemplateMetricsRow) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	{
+		err := writer.WriteFloat64Value("medianReplyMinutes", m.GetMedianReplyMinutes())
+		if err != nil {
+			return err
+		}
+	}
 	{
 		err := writer.WriteStringValue("name", m.GetName())
 		if err != nil {
@@ -151,6 +175,11 @@ func (m *MessageTemplateMetricsRow) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
+// SetMedianReplyMinutes sets the medianReplyMinutes property value. Median minutes from an accepted send to its first attributed reply, or null for no replies.
+func (m *MessageTemplateMetricsRow) SetMedianReplyMinutes(value *float64) {
+	m.medianReplyMinutes = value
+}
+
 // SetName sets the name property value. The current template name or its recorded name for a deleted template.
 func (m *MessageTemplateMetricsRow) SetName(value *string) {
 	m.name = value
@@ -174,10 +203,12 @@ func (m *MessageTemplateMetricsRow) SetTemplateId(value *string) {
 type MessageTemplateMetricsRowable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetMedianReplyMinutes() *float64
 	GetName() *string
 	GetReplied() *int32
 	GetSent() *int32
 	GetTemplateId() *string
+	SetMedianReplyMinutes(value *float64)
 	SetName(value *string)
 	SetReplied(value *int32)
 	SetSent(value *int32)
