@@ -15,9 +15,11 @@ type MySourcesWithSourceItemRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// MySourcesWithSourceItemRequestBuilderGetQueryParameters get dashboard metrics for one source in the current organization.
+// MySourcesWithSourceItemRequestBuilderGetQueryParameters returns the organization's dashboard metrics filtered to the selected lead source and date range.
 type MySourcesWithSourceItemRequestBuilderGetQueryParameters struct {
-	EndAt   *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time "uriparametername:\"endAt\""
+	// Optional end of the reporting period.
+	EndAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time "uriparametername:\"endAt\""
+	// Optional start of the reporting period.
 	StartAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time "uriparametername:\"startAt\""
 }
 
@@ -36,7 +38,7 @@ func NewMySourcesWithSourceItemRequestBuilder(rawUrl string, requestAdapter i2ae
 	return NewMySourcesWithSourceItemRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Get get dashboard metrics for one source in the current organization.
+// Get returns the organization's dashboard metrics filtered to the selected lead source and date range.
 // returns a MetricsDashboardResponseable when successful
 // returns a ProblemDetails error when the service returns a 401 status code
 // returns a ProblemDetails error when the service returns a 403 status code
@@ -61,7 +63,7 @@ func (m *MySourcesWithSourceItemRequestBuilder) Get(ctx context.Context, request
 	return res.(i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.MetricsDashboardResponseable), nil
 }
 
-// ToGetRequestInformation get dashboard metrics for one source in the current organization.
+// ToGetRequestInformation returns the organization's dashboard metrics filtered to the selected lead source and date range.
 // returns a *RequestInformation when successful
 func (m *MySourcesWithSourceItemRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[MySourcesWithSourceItemRequestBuilderGetQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

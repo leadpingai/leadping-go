@@ -29,7 +29,7 @@ func NewItemRemoveAudienceRequestBuilder(rawUrl string, requestAdapter i2ae4187f
 	return NewItemRemoveAudienceRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Post queues removal of a selected audience from this automation.
+// Post returns 202 when the removal is queued. The background job cancels open runs for the selected leads.
 // returns a *bool when successful
 // returns a ProblemDetails error when the service returns a 401 status code
 // returns a ProblemDetails error when the service returns a 403 status code
@@ -54,7 +54,7 @@ func (m *ItemRemoveAudienceRequestBuilder) Post(ctx context.Context, body i01c1f
 	return res.(*bool), nil
 }
 
-// ToPostRequestInformation queues removal of a selected audience from this automation.
+// ToPostRequestInformation returns 202 when the removal is queued. The background job cancels open runs for the selected leads.
 // returns a *RequestInformation when successful
 func (m *ItemRemoveAudienceRequestBuilder) ToPostRequestInformation(ctx context.Context, body i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.AutomationAudienceRequestable, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

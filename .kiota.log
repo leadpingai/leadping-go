@@ -1,7 +1,9 @@
 Warning: KiotaBuilder OpenAPI warning: #/paths/~1automations/post/responses/201/headers/Location/schema - The format uri-reference is not supported by Kiota and the string type will be used.
 Warning: KiotaBuilder OpenAPI warning: #/paths/~1automations~1{id}~1clone/post/responses/201/headers/Location/schema - The format uri-reference is not supported by Kiota and the string type will be used.
 Warning: KiotaBuilder OpenAPI warning: #/paths/~1feedback/post/responses/201/headers/Location/schema - The format uri-reference is not supported by Kiota and the string type will be used.
+Warning: KiotaBuilder OpenAPI warning: #/paths/~1leads/post - The operation describes multiple response schemas that are divergent. Only the schema of the lowest success status code will be used.
 Warning: KiotaBuilder OpenAPI warning: #/paths/~1leads/post/responses/201/headers/Location/schema - The format uri-reference is not supported by Kiota and the string type will be used.
+Warning: KiotaBuilder OpenAPI warning: #/paths/~1leads~1intake/post - The operation describes multiple response schemas that are divergent. Only the schema of the lowest success status code will be used.
 Warning: KiotaBuilder OpenAPI warning: #/paths/~1leads~1intake/post/responses/201/headers/Location/schema - The format uri-reference is not supported by Kiota and the string type will be used.
 Warning: KiotaBuilder OpenAPI warning: #/paths/~1lead-statuses/post/responses/201/headers/Location/schema - The format uri-reference is not supported by Kiota and the string type will be used.
 Warning: KiotaBuilder OpenAPI warning: #/paths/~1sources/post/responses/201/headers/Location/schema - The format uri-reference is not supported by Kiota and the string type will be used.
@@ -49,6 +51,9 @@ Warning: KiotaBuilder OpenAPI warning: #/components/schemas/SuppressionEntryRequ
 Warning: KiotaBuilder OpenAPI warning: #/components/schemas/SuppressionEntryResponse/properties/leadEmail - The format email is not supported by Kiota and the string type will be used.
 Warning: KiotaBuilder OpenAPI warning: #/components/schemas/SuppressionEntryResponse/properties/leadAvatarUrl - The format uri is not supported by Kiota and the string type will be used.
 Warning: KiotaBuilder OpenAPI warning: #/components/schemas/SuppressionEntryResponse/properties/normalizedEmail - The format email is not supported by Kiota and the string type will be used.
+Warning: KiotaBuilder OpenAPI warning: #/components/schemas/SuppressionUpsertResponse/properties/leadEmail - The format email is not supported by Kiota and the string type will be used.
+Warning: KiotaBuilder OpenAPI warning: #/components/schemas/SuppressionUpsertResponse/properties/leadAvatarUrl - The format uri is not supported by Kiota and the string type will be used.
+Warning: KiotaBuilder OpenAPI warning: #/components/schemas/SuppressionUpsertResponse/properties/normalizedEmail - The format email is not supported by Kiota and the string type will be used.
 Warning: KiotaBuilder OpenAPI warning: #/components/schemas/TenDlcApplicationDraft/properties/businessContactEmail - The format email is not supported by Kiota and the string type will be used.
 Warning: KiotaBuilder OpenAPI warning: #/components/schemas/TenDlcApplicationDraft/properties/contactEmail - The format email is not supported by Kiota and the string type will be used.
 Warning: KiotaBuilder OpenAPI warning: #/components/schemas/TenDlcApplicationDraft/properties/websiteUrl - The format uri is not supported by Kiota and the string type will be used.

@@ -14,10 +14,12 @@ type ItemInboxActionRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// ItemInboxActionRequestBuilderPostQueryParameters assign an inbox action at the observed conversation reply version.
+// ItemInboxActionRequestBuilderPostQueryParameters returns false if the conversation's reply version has changed since the caller read it.
 type ItemInboxActionRequestBuilderPostQueryParameters struct {
-	Action       *string "uriparametername:\"action\""
-	ReplyVersion *int64  "uriparametername:\"replyVersion\""
+	// The inbox action to assign.
+	Action *string "uriparametername:\"action\""
+	// The reply version observed when the action was selected.
+	ReplyVersion *int64 "uriparametername:\"replyVersion\""
 }
 
 // NewItemInboxActionRequestBuilderInternal instantiates a new ItemInboxActionRequestBuilder and sets the default values.
@@ -35,7 +37,7 @@ func NewItemInboxActionRequestBuilder(rawUrl string, requestAdapter i2ae4187f7da
 	return NewItemInboxActionRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Post assign an inbox action at the observed conversation reply version.
+// Post returns false if the conversation's reply version has changed since the caller read it.
 // returns a *bool when successful
 // returns a ProblemDetails error when the service returns a 401 status code
 // returns a ProblemDetails error when the service returns a 403 status code
@@ -60,7 +62,7 @@ func (m *ItemInboxActionRequestBuilder) Post(ctx context.Context, requestConfigu
 	return res.(*bool), nil
 }
 
-// ToPostRequestInformation assign an inbox action at the observed conversation reply version.
+// ToPostRequestInformation returns false if the conversation's reply version has changed since the caller read it.
 // returns a *RequestInformation when successful
 func (m *ItemInboxActionRequestBuilder) ToPostRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[ItemInboxActionRequestBuilderPostQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

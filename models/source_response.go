@@ -50,6 +50,8 @@ type SourceResponse struct {
 	isDemo *bool
 	// UTC timestamp when this source most recently delivered a lead to Leadping.
 	lastLeadReceivedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	// Destination market for new submissions when attached.
+	marketId *string
 	// UTC timestamp when the resource was last modified, or null when it has not been updated.
 	modifiedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// Provides a compact API reference to another resource using its stable identifier and human-readable display name.
@@ -389,6 +391,16 @@ func (m *SourceResponse) GetFieldDeserializers() map[string]func(i878a80d2330e89
 		}
 		return nil
 	}
+	res["marketId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetMarketId(val)
+		}
+		return nil
+	}
 	res["modifiedAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetTimeValue()
 		if err != nil {
@@ -500,6 +512,12 @@ func (m *SourceResponse) GetIsDemo() *bool {
 // returns a *Time when successful
 func (m *SourceResponse) GetLastLeadReceivedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.lastLeadReceivedAt
+}
+
+// GetMarketId gets the marketId property value. Destination market for new submissions when attached.
+// returns a *string when successful
+func (m *SourceResponse) GetMarketId() *string {
+	return m.marketId
 }
 
 // GetModifiedAt gets the modifiedAt property value. UTC timestamp when the resource was last modified, or null when it has not been updated.
@@ -673,6 +691,12 @@ func (m *SourceResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a
 		}
 	}
 	{
+		err := writer.WriteStringValue("marketId", m.GetMarketId())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteTimeValue("modifiedAt", m.GetModifiedAt())
 		if err != nil {
 			return err
@@ -829,6 +853,11 @@ func (m *SourceResponse) SetLastLeadReceivedAt(value *i336074805fc853987abe6f7fe
 	m.lastLeadReceivedAt = value
 }
 
+// SetMarketId sets the marketId property value. Destination market for new submissions when attached.
+func (m *SourceResponse) SetMarketId(value *string) {
+	m.marketId = value
+}
+
 // SetModifiedAt sets the modifiedAt property value. UTC timestamp when the resource was last modified, or null when it has not been updated.
 func (m *SourceResponse) SetModifiedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.modifiedAt = value
@@ -891,6 +920,7 @@ type SourceResponseable interface {
 	GetId() *string
 	GetIsDemo() *bool
 	GetLastLeadReceivedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	GetMarketId() *string
 	GetModifiedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetModifiedByUser() SourceResponse_modifiedByUserable
 	GetName() *string
@@ -918,6 +948,7 @@ type SourceResponseable interface {
 	SetId(value *string)
 	SetIsDemo(value *bool)
 	SetLastLeadReceivedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
+	SetMarketId(value *string)
 	SetModifiedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetModifiedByUser(value SourceResponse_modifiedByUserable)
 	SetName(value *string)
