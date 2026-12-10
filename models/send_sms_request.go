@@ -20,6 +20,8 @@ type SendSmsRequest struct {
 	fromPhoneNumberId *string
 	// HTTPS media URLs to send. Single-page PDFs are delivered as JPEG attachments and multi-page PDFs as expiring links in the message body.
 	mediaUrls []string
+	// Last message template inserted into the outgoing draft.
+	messageTemplateId *string
 	// Idempotency key used to prevent duplicate outbound delivery.
 	outboundIdempotencyKey *string
 	// Version of the incoming conversation reply displayed to the agent when composing this response.
@@ -117,6 +119,16 @@ func (m *SendSmsRequest) GetFieldDeserializers() map[string]func(i878a80d2330e89
 		}
 		return nil
 	}
+	res["messageTemplateId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetMessageTemplateId(val)
+		}
+		return nil
+	}
 	res["outboundIdempotencyKey"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -202,6 +214,12 @@ func (m *SendSmsRequest) GetMediaUrls() []string {
 	return m.mediaUrls
 }
 
+// GetMessageTemplateId gets the messageTemplateId property value. Last message template inserted into the outgoing draft.
+// returns a *string when successful
+func (m *SendSmsRequest) GetMessageTemplateId() *string {
+	return m.messageTemplateId
+}
+
 // GetOutboundIdempotencyKey gets the outboundIdempotencyKey property value. Idempotency key used to prevent duplicate outbound delivery.
 // returns a *string when successful
 func (m *SendSmsRequest) GetOutboundIdempotencyKey() *string {
@@ -266,6 +284,12 @@ func (m *SendSmsRequest) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a
 	}
 	if m.GetMediaUrls() != nil {
 		err := writer.WriteCollectionOfStringValues("mediaUrls", m.GetMediaUrls())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("messageTemplateId", m.GetMessageTemplateId())
 		if err != nil {
 			return err
 		}
@@ -346,6 +370,11 @@ func (m *SendSmsRequest) SetMediaUrls(value []string) {
 	m.mediaUrls = value
 }
 
+// SetMessageTemplateId sets the messageTemplateId property value. Last message template inserted into the outgoing draft.
+func (m *SendSmsRequest) SetMessageTemplateId(value *string) {
+	m.messageTemplateId = value
+}
+
 // SetOutboundIdempotencyKey sets the outboundIdempotencyKey property value. Idempotency key used to prevent duplicate outbound delivery.
 func (m *SendSmsRequest) SetOutboundIdempotencyKey(value *string) {
 	m.outboundIdempotencyKey = value
@@ -388,6 +417,7 @@ type SendSmsRequestable interface {
 	GetConversationId() *string
 	GetFromPhoneNumberId() *string
 	GetMediaUrls() []string
+	GetMessageTemplateId() *string
 	GetOutboundIdempotencyKey() *string
 	GetReplyVersion() *int64
 	GetScheduledFor() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
@@ -399,6 +429,7 @@ type SendSmsRequestable interface {
 	SetConversationId(value *string)
 	SetFromPhoneNumberId(value *string)
 	SetMediaUrls(value []string)
+	SetMessageTemplateId(value *string)
 	SetOutboundIdempotencyKey(value *string)
 	SetReplyVersion(value *int64)
 	SetScheduledFor(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)

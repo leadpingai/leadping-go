@@ -26,7 +26,7 @@ type AppointmentResponse struct {
 	history []AppointmentActivityable
 	// Identifier for the appointment.
 	id *string
-	// The isDemo property
+	// Whether the appointment belongs to demo data.
 	isDemo *bool
 	// Lead avatar URL.
 	leadAvatarUrl *string
@@ -376,7 +376,7 @@ func (m *AppointmentResponse) GetId() *string {
 	return m.id
 }
 
-// GetIsDemo gets the isDemo property value. The isDemo property
+// GetIsDemo gets the isDemo property value. Whether the appointment belongs to demo data.
 // returns a *bool when successful
 func (m *AppointmentResponse) GetIsDemo() *bool {
 	return m.isDemo
@@ -679,7 +679,7 @@ func (m *AppointmentResponse) SetId(value *string) {
 	m.id = value
 }
 
-// SetIsDemo sets the isDemo property value. The isDemo property
+// SetIsDemo sets the isDemo property value. Whether the appointment belongs to demo data.
 func (m *AppointmentResponse) SetIsDemo(value *bool) {
 	m.isDemo = value
 }

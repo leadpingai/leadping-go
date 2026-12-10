@@ -5,6 +5,7 @@ package models
 
 import (
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
+	i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e "time"
 )
 
 // MessageTemplate a reusable message draft shared by an organization.
@@ -13,12 +14,16 @@ type MessageTemplate struct {
 	additionalData map[string]any
 	// Body for the message template.
 	body *string
+	// UTC time when this template was created.
+	createdAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// Whether the message template is enabled.
 	enabled *bool
 	// Identifier for the message template.
 	id *string
 	// Name for the message template.
 	name *string
+	// UTC time of the most recent change to the name, message, or enabled state.
+	updatedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 }
 
 // NewMessageTemplate instantiates a new MessageTemplate and sets the default values.
@@ -46,6 +51,12 @@ func (m *MessageTemplate) GetBody() *string {
 	return m.body
 }
 
+// GetCreatedAt gets the createdAt property value. UTC time when this template was created.
+// returns a *Time when successful
+func (m *MessageTemplate) GetCreatedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
+	return m.createdAt
+}
+
 // GetEnabled gets the enabled property value. Whether the message template is enabled.
 // returns a *bool when successful
 func (m *MessageTemplate) GetEnabled() *bool {
@@ -63,6 +74,16 @@ func (m *MessageTemplate) GetFieldDeserializers() map[string]func(i878a80d2330e8
 		}
 		if val != nil {
 			m.SetBody(val)
+		}
+		return nil
+	}
+	res["createdAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetTimeValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetCreatedAt(val)
 		}
 		return nil
 	}
@@ -96,6 +117,16 @@ func (m *MessageTemplate) GetFieldDeserializers() map[string]func(i878a80d2330e8
 		}
 		return nil
 	}
+	res["updatedAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetTimeValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetUpdatedAt(val)
+		}
+		return nil
+	}
 	return res
 }
 
@@ -111,10 +142,22 @@ func (m *MessageTemplate) GetName() *string {
 	return m.name
 }
 
+// GetUpdatedAt gets the updatedAt property value. UTC time of the most recent change to the name, message, or enabled state.
+// returns a *Time when successful
+func (m *MessageTemplate) GetUpdatedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
+	return m.updatedAt
+}
+
 // Serialize serializes information the current object
 func (m *MessageTemplate) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
 		err := writer.WriteStringValue("body", m.GetBody())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteTimeValue("createdAt", m.GetCreatedAt())
 		if err != nil {
 			return err
 		}
@@ -138,6 +181,12 @@ func (m *MessageTemplate) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0
 		}
 	}
 	{
+		err := writer.WriteTimeValue("updatedAt", m.GetUpdatedAt())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteAdditionalData(m.GetAdditionalData())
 		if err != nil {
 			return err
@@ -156,6 +205,11 @@ func (m *MessageTemplate) SetBody(value *string) {
 	m.body = value
 }
 
+// SetCreatedAt sets the createdAt property value. UTC time when this template was created.
+func (m *MessageTemplate) SetCreatedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
+	m.createdAt = value
+}
+
 // SetEnabled sets the enabled property value. Whether the message template is enabled.
 func (m *MessageTemplate) SetEnabled(value *bool) {
 	m.enabled = value
@@ -171,15 +225,24 @@ func (m *MessageTemplate) SetName(value *string) {
 	m.name = value
 }
 
+// SetUpdatedAt sets the updatedAt property value. UTC time of the most recent change to the name, message, or enabled state.
+func (m *MessageTemplate) SetUpdatedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
+	m.updatedAt = value
+}
+
 type MessageTemplateable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetBody() *string
+	GetCreatedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetEnabled() *bool
 	GetId() *string
 	GetName() *string
+	GetUpdatedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	SetBody(value *string)
+	SetCreatedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetEnabled(value *bool)
 	SetId(value *string)
 	SetName(value *string)
+	SetUpdatedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 }

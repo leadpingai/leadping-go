@@ -15,11 +15,14 @@ type ItemMetricsRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// ItemMetricsRequestBuilderGetQueryParameters daily execution metrics grouped by date in the requested time zone.
+// ItemMetricsRequestBuilderGetQueryParameters the start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
 type ItemMetricsRequestBuilderGetQueryParameters struct {
-	End        *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly "uriparametername:\"end\""
-	Start      *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly "uriparametername:\"start\""
-	TimeZoneId *string                                                                     "uriparametername:\"timeZoneId\""
+	// The last local reporting date.
+	End *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly "uriparametername:\"end\""
+	// The first local reporting date.
+	Start *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly "uriparametername:\"start\""
+	// The time zone used to group runs into calendar days.
+	TimeZoneId *string "uriparametername:\"timeZoneId\""
 }
 
 // NewItemMetricsRequestBuilderInternal instantiates a new ItemMetricsRequestBuilder and sets the default values.
@@ -37,20 +40,26 @@ func NewItemMetricsRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee26
 	return NewItemMetricsRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Get daily execution metrics grouped by date in the requested time zone.
+// Get the start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
 // returns a []AutomationMetricsDayable when successful
+// returns a ProblemDetails error when the service returns a 400 status code
 // returns a ProblemDetails error when the service returns a 401 status code
 // returns a ProblemDetails error when the service returns a 403 status code
+// returns a ProblemDetails error when the service returns a 404 status code
 // returns a ProblemDetails error when the service returns a 429 status code
+// returns a ProblemDetails error when the service returns a 500 status code
 func (m *ItemMetricsRequestBuilder) Get(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[ItemMetricsRequestBuilderGetQueryParameters]) ([]i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.AutomationMetricsDayable, error) {
 	requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration)
 	if err != nil {
 		return nil, err
 	}
 	errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings{
+		"400": i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.CreateProblemDetailsFromDiscriminatorValue,
 		"401": i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.CreateProblemDetailsFromDiscriminatorValue,
 		"403": i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.CreateProblemDetailsFromDiscriminatorValue,
+		"404": i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.CreateProblemDetailsFromDiscriminatorValue,
 		"429": i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.CreateProblemDetailsFromDiscriminatorValue,
+		"500": i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.CreateProblemDetailsFromDiscriminatorValue,
 	}
 	res, err := m.BaseRequestBuilder.RequestAdapter.SendCollection(ctx, requestInfo, i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.CreateAutomationMetricsDayFromDiscriminatorValue, errorMapping)
 	if err != nil {
@@ -65,12 +74,12 @@ func (m *ItemMetricsRequestBuilder) Get(ctx context.Context, requestConfiguratio
 	return val, nil
 }
 
-// ToGetRequestInformation daily execution metrics grouped by date in the requested time zone.
+// ToGetRequestInformation the start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
 // returns a *RequestInformation when successful
 func (m *ItemMetricsRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[ItemMetricsRequestBuilderGetQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ConfigureRequestInformation(requestInfo, requestConfiguration)
-	requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9")
+	requestInfo.Headers.TryAdd("Accept", "application/json")
 	return requestInfo, nil
 }
 

@@ -77,6 +77,12 @@ func (m *MyRequestBuilder) Get(ctx context.Context, requestConfiguration *i2ae41
 	return res.(i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.CustomerAnalyticsResponseable), nil
 }
 
+// MessageTemplates the messageTemplates property
+// returns a *MyMessageTemplatesRequestBuilder when successful
+func (m *MyRequestBuilder) MessageTemplates() *MyMessageTemplatesRequestBuilder {
+	return NewMyMessageTemplatesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // Sources the sources property
 // returns a *MySourcesRequestBuilder when successful
 func (m *MyRequestBuilder) Sources() *MySourcesRequestBuilder {
