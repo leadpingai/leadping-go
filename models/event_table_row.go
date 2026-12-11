@@ -32,6 +32,8 @@ type EventTableRow struct {
 	billingStatus *string
 	// UTC timestamp when Leadping blocked this communication.
 	blockedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	// Archived conversation audio available through the protected files endpoint.
+	callRecordingFileId *string
 	// Messaging campaign identifier associated with this event timeline table row.
 	campaignId *string
 	// UTC timestamp when this delivery or workflow was canceled.
@@ -209,6 +211,12 @@ func (m *EventTableRow) GetBillingStatus() *string {
 // returns a *Time when successful
 func (m *EventTableRow) GetBlockedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.blockedAt
+}
+
+// GetCallRecordingFileId gets the callRecordingFileId property value. Archived conversation audio available through the protected files endpoint.
+// returns a *string when successful
+func (m *EventTableRow) GetCallRecordingFileId() *string {
+	return m.callRecordingFileId
 }
 
 // GetCampaignId gets the campaignId property value. Messaging campaign identifier associated with this event timeline table row.
@@ -408,6 +416,16 @@ func (m *EventTableRow) GetFieldDeserializers() map[string]func(i878a80d2330e89d
 		}
 		if val != nil {
 			m.SetBlockedAt(val)
+		}
+		return nil
+	}
+	res["callRecordingFileId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetCallRecordingFileId(val)
 		}
 		return nil
 	}
@@ -1177,6 +1195,12 @@ func (m *EventTableRow) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
 		}
 	}
 	{
+		err := writer.WriteStringValue("callRecordingFileId", m.GetCallRecordingFileId())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("campaignId", m.GetCampaignId())
 		if err != nil {
 			return err
@@ -1550,6 +1574,11 @@ func (m *EventTableRow) SetBlockedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f
 	m.blockedAt = value
 }
 
+// SetCallRecordingFileId sets the callRecordingFileId property value. Archived conversation audio available through the protected files endpoint.
+func (m *EventTableRow) SetCallRecordingFileId(value *string) {
+	m.callRecordingFileId = value
+}
+
 // SetCampaignId sets the campaignId property value. Messaging campaign identifier associated with this event timeline table row.
 func (m *EventTableRow) SetCampaignId(value *string) {
 	m.campaignId = value
@@ -1808,6 +1837,7 @@ type EventTableRowable interface {
 	GetBillableAmount() *float64
 	GetBillingStatus() *string
 	GetBlockedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	GetCallRecordingFileId() *string
 	GetCampaignId() *string
 	GetCanceledAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetCancelReason() *string
@@ -1867,6 +1897,7 @@ type EventTableRowable interface {
 	SetBillableAmount(value *float64)
 	SetBillingStatus(value *string)
 	SetBlockedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
+	SetCallRecordingFileId(value *string)
 	SetCampaignId(value *string)
 	SetCanceledAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetCancelReason(value *string)

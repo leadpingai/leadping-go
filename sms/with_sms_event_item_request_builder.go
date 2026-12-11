@@ -32,3 +32,9 @@ func NewWithSmsEventItemRequestBuilder(rawUrl string, requestAdapter i2ae4187f7d
 	urlParams["request-raw-url"] = rawUrl
 	return NewWithSmsEventItemRequestBuilderInternal(urlParams, requestAdapter)
 }
+
+// Rewrite the rewrite property
+// returns a *ItemRewriteRequestBuilder when successful
+func (m *WithSmsEventItemRequestBuilder) Rewrite() *ItemRewriteRequestBuilder {
+	return NewItemRewriteRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}

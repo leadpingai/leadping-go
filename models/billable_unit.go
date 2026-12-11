@@ -13,6 +13,9 @@ const (
 	MMS_MESSAGE_BILLABLEUNIT
 	EMAIL_MESSAGE_BILLABLEUNIT
 	VOICE_MINUTE_BILLABLEUNIT
+	CALL_ANALYSIS_BILLABLEUNIT
+	CALL_RECORDING_MINUTE_BILLABLEUNIT
+	CALL_TRANSCRIPTION_MINUTE_BILLABLEUNIT
 	CALL_ATTEMPT_BILLABLEUNIT
 	PHONE_NUMBER_MONTH_BILLABLEUNIT
 	WARMUP_SMS_SEGMENT_BILLABLEUNIT
@@ -30,7 +33,7 @@ const (
 )
 
 func (i BillableUnit) String() string {
-	return []string{"lead_received", "phone_identity_lookup", "sms_segment", "mms_message", "email_message", "voice_minute", "call_attempt", "phone_number_month", "warmup_sms_segment", "warmup_voice_minute", "website_setup", "openai_operation", "domain_registration", "10dlc_application", "10dlc_campaign_month", "payment_processing_fee", "connection_action", "automation_run", "market_lead", "ai_credit"}[i]
+	return []string{"lead_received", "phone_identity_lookup", "sms_segment", "mms_message", "email_message", "voice_minute", "call_analysis", "call_recording_minute", "call_transcription_minute", "call_attempt", "phone_number_month", "warmup_sms_segment", "warmup_voice_minute", "website_setup", "openai_operation", "domain_registration", "10dlc_application", "10dlc_campaign_month", "payment_processing_fee", "connection_action", "automation_run", "market_lead", "ai_credit"}[i]
 }
 
 func ParseBillableUnit(v string) (any, error) {
@@ -48,6 +51,12 @@ func ParseBillableUnit(v string) (any, error) {
 		result = EMAIL_MESSAGE_BILLABLEUNIT
 	case "voice_minute":
 		result = VOICE_MINUTE_BILLABLEUNIT
+	case "call_analysis":
+		result = CALL_ANALYSIS_BILLABLEUNIT
+	case "call_recording_minute":
+		result = CALL_RECORDING_MINUTE_BILLABLEUNIT
+	case "call_transcription_minute":
+		result = CALL_TRANSCRIPTION_MINUTE_BILLABLEUNIT
 	case "call_attempt":
 		result = CALL_ATTEMPT_BILLABLEUNIT
 	case "phone_number_month":

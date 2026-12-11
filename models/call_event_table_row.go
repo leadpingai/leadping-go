@@ -24,8 +24,14 @@ type CallEventTableRow struct {
 	billableSeconds *int32
 	// Billing state for this communication, charge, or transaction.
 	billingStatus *string
+	// The callAnalysis property
+	callAnalysis *string
 	// Caller ID phone number presented during the outbound call.
 	callerId *string
+	// The callRecordingFileId property
+	callRecordingFileId *string
+	// The callTranscriptionEnabled property
+	callTranscriptionEnabled *bool
 	// Ordered diagnostic entries recorded while Leadping processed this call.
 	consoleEntries []CommunicationConsoleEntryable
 	// Conversation ID that links this call event table row to the Leadping inbox thread.
@@ -68,6 +74,12 @@ type CallEventTableRow struct {
 	statusReason *string
 	// Recipient phone number used for this communication.
 	toPhoneNumber *string
+	// The transcript property
+	transcript *string
+	// The transcriptTurns property
+	transcriptTurns []CallTranscriptTurnable
+	// The transcriptUnavailable property
+	transcriptUnavailable *bool
 	// User summary connected to this call event table row.
 	user *string
 	// Email address for the person or agent who initiated this call event.
@@ -135,10 +147,28 @@ func (m *CallEventTableRow) GetBillingStatus() *string {
 	return m.billingStatus
 }
 
+// GetCallAnalysis gets the callAnalysis property value. The callAnalysis property
+// returns a *string when successful
+func (m *CallEventTableRow) GetCallAnalysis() *string {
+	return m.callAnalysis
+}
+
 // GetCallerId gets the callerId property value. Caller ID phone number presented during the outbound call.
 // returns a *string when successful
 func (m *CallEventTableRow) GetCallerId() *string {
 	return m.callerId
+}
+
+// GetCallRecordingFileId gets the callRecordingFileId property value. The callRecordingFileId property
+// returns a *string when successful
+func (m *CallEventTableRow) GetCallRecordingFileId() *string {
+	return m.callRecordingFileId
+}
+
+// GetCallTranscriptionEnabled gets the callTranscriptionEnabled property value. The callTranscriptionEnabled property
+// returns a *bool when successful
+func (m *CallEventTableRow) GetCallTranscriptionEnabled() *bool {
+	return m.callTranscriptionEnabled
 }
 
 // GetConsoleEntries gets the consoleEntries property value. Ordered diagnostic entries recorded while Leadping processed this call.
@@ -247,6 +277,16 @@ func (m *CallEventTableRow) GetFieldDeserializers() map[string]func(i878a80d2330
 		}
 		return nil
 	}
+	res["callAnalysis"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetCallAnalysis(val)
+		}
+		return nil
+	}
 	res["callerId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -254,6 +294,26 @@ func (m *CallEventTableRow) GetFieldDeserializers() map[string]func(i878a80d2330
 		}
 		if val != nil {
 			m.SetCallerId(val)
+		}
+		return nil
+	}
+	res["callRecordingFileId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetCallRecordingFileId(val)
+		}
+		return nil
+	}
+	res["callTranscriptionEnabled"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetCallTranscriptionEnabled(val)
 		}
 		return nil
 	}
@@ -473,6 +533,42 @@ func (m *CallEventTableRow) GetFieldDeserializers() map[string]func(i878a80d2330
 		}
 		return nil
 	}
+	res["transcript"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTranscript(val)
+		}
+		return nil
+	}
+	res["transcriptTurns"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfObjectValues(CreateCallTranscriptTurnFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]CallTranscriptTurnable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(CallTranscriptTurnable)
+				}
+			}
+			m.SetTranscriptTurns(res)
+		}
+		return nil
+	}
+	res["transcriptUnavailable"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTranscriptUnavailable(val)
+		}
+		return nil
+	}
 	res["user"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -610,6 +706,24 @@ func (m *CallEventTableRow) GetToPhoneNumber() *string {
 	return m.toPhoneNumber
 }
 
+// GetTranscript gets the transcript property value. The transcript property
+// returns a *string when successful
+func (m *CallEventTableRow) GetTranscript() *string {
+	return m.transcript
+}
+
+// GetTranscriptTurns gets the transcriptTurns property value. The transcriptTurns property
+// returns a []CallTranscriptTurnable when successful
+func (m *CallEventTableRow) GetTranscriptTurns() []CallTranscriptTurnable {
+	return m.transcriptTurns
+}
+
+// GetTranscriptUnavailable gets the transcriptUnavailable property value. The transcriptUnavailable property
+// returns a *bool when successful
+func (m *CallEventTableRow) GetTranscriptUnavailable() *bool {
+	return m.transcriptUnavailable
+}
+
 // GetUser gets the user property value. User summary connected to this call event table row.
 // returns a *string when successful
 func (m *CallEventTableRow) GetUser() *string {
@@ -679,7 +793,25 @@ func (m *CallEventTableRow) Serialize(writer i878a80d2330e89d26896388a3f487eef27
 		}
 	}
 	{
+		err := writer.WriteStringValue("callAnalysis", m.GetCallAnalysis())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("callerId", m.GetCallerId())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("callRecordingFileId", m.GetCallRecordingFileId())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteBoolValue("callTranscriptionEnabled", m.GetCallTranscriptionEnabled())
 		if err != nil {
 			return err
 		}
@@ -819,6 +951,30 @@ func (m *CallEventTableRow) Serialize(writer i878a80d2330e89d26896388a3f487eef27
 		}
 	}
 	{
+		err := writer.WriteStringValue("transcript", m.GetTranscript())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetTranscriptTurns() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetTranscriptTurns()))
+		for i, v := range m.GetTranscriptTurns() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err := writer.WriteCollectionOfObjectValues("transcriptTurns", cast)
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteBoolValue("transcriptUnavailable", m.GetTranscriptUnavailable())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("user", m.GetUser())
 		if err != nil {
 			return err
@@ -892,9 +1048,24 @@ func (m *CallEventTableRow) SetBillingStatus(value *string) {
 	m.billingStatus = value
 }
 
+// SetCallAnalysis sets the callAnalysis property value. The callAnalysis property
+func (m *CallEventTableRow) SetCallAnalysis(value *string) {
+	m.callAnalysis = value
+}
+
 // SetCallerId sets the callerId property value. Caller ID phone number presented during the outbound call.
 func (m *CallEventTableRow) SetCallerId(value *string) {
 	m.callerId = value
+}
+
+// SetCallRecordingFileId sets the callRecordingFileId property value. The callRecordingFileId property
+func (m *CallEventTableRow) SetCallRecordingFileId(value *string) {
+	m.callRecordingFileId = value
+}
+
+// SetCallTranscriptionEnabled sets the callTranscriptionEnabled property value. The callTranscriptionEnabled property
+func (m *CallEventTableRow) SetCallTranscriptionEnabled(value *bool) {
+	m.callTranscriptionEnabled = value
 }
 
 // SetConsoleEntries sets the consoleEntries property value. Ordered diagnostic entries recorded while Leadping processed this call.
@@ -1002,6 +1173,21 @@ func (m *CallEventTableRow) SetToPhoneNumber(value *string) {
 	m.toPhoneNumber = value
 }
 
+// SetTranscript sets the transcript property value. The transcript property
+func (m *CallEventTableRow) SetTranscript(value *string) {
+	m.transcript = value
+}
+
+// SetTranscriptTurns sets the transcriptTurns property value. The transcriptTurns property
+func (m *CallEventTableRow) SetTranscriptTurns(value []CallTranscriptTurnable) {
+	m.transcriptTurns = value
+}
+
+// SetTranscriptUnavailable sets the transcriptUnavailable property value. The transcriptUnavailable property
+func (m *CallEventTableRow) SetTranscriptUnavailable(value *bool) {
+	m.transcriptUnavailable = value
+}
+
 // SetUser sets the user property value. User summary connected to this call event table row.
 func (m *CallEventTableRow) SetUser(value *string) {
 	m.user = value
@@ -1036,7 +1222,10 @@ type CallEventTableRowable interface {
 	GetBillableAmount() *float64
 	GetBillableSeconds() *int32
 	GetBillingStatus() *string
+	GetCallAnalysis() *string
 	GetCallerId() *string
+	GetCallRecordingFileId() *string
+	GetCallTranscriptionEnabled() *bool
 	GetConsoleEntries() []CommunicationConsoleEntryable
 	GetConversationId() *string
 	GetCreatedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
@@ -1058,6 +1247,9 @@ type CallEventTableRowable interface {
 	GetStatus() *CallEventTableRow_status
 	GetStatusReason() *string
 	GetToPhoneNumber() *string
+	GetTranscript() *string
+	GetTranscriptTurns() []CallTranscriptTurnable
+	GetTranscriptUnavailable() *bool
 	GetUser() *string
 	GetUserEmail() *string
 	GetUserId() *string
@@ -1069,7 +1261,10 @@ type CallEventTableRowable interface {
 	SetBillableAmount(value *float64)
 	SetBillableSeconds(value *int32)
 	SetBillingStatus(value *string)
+	SetCallAnalysis(value *string)
 	SetCallerId(value *string)
+	SetCallRecordingFileId(value *string)
+	SetCallTranscriptionEnabled(value *bool)
 	SetConsoleEntries(value []CommunicationConsoleEntryable)
 	SetConversationId(value *string)
 	SetCreatedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
@@ -1091,6 +1286,9 @@ type CallEventTableRowable interface {
 	SetStatus(value *CallEventTableRow_status)
 	SetStatusReason(value *string)
 	SetToPhoneNumber(value *string)
+	SetTranscript(value *string)
+	SetTranscriptTurns(value []CallTranscriptTurnable)
+	SetTranscriptUnavailable(value *bool)
 	SetUser(value *string)
 	SetUserEmail(value *string)
 	SetUserId(value *string)

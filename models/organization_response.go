@@ -46,6 +46,8 @@ type OrganizationResponse struct {
 	billingTaxId *string
 	// Destination status for outbound call attempts. Null uses the built-in Called status.
 	calledLeadStatusId *string
+	// Organization preferences for call processing.
+	callingSettings OrganizationCallingSettingsable
 	// Describes organization compliance policy data used in Leadping API requests and responses.
 	compliancePolicy OrganizationResponse_compliancePolicyable
 	// UTC timestamp when the resource was created.
@@ -227,6 +229,12 @@ func (m *OrganizationResponse) GetBillingTaxId() *string {
 // returns a *string when successful
 func (m *OrganizationResponse) GetCalledLeadStatusId() *string {
 	return m.calledLeadStatusId
+}
+
+// GetCallingSettings gets the callingSettings property value. Organization preferences for call processing.
+// returns a OrganizationCallingSettingsable when successful
+func (m *OrganizationResponse) GetCallingSettings() OrganizationCallingSettingsable {
+	return m.callingSettings
 }
 
 // GetCompliancePolicy gets the compliancePolicy property value. Describes organization compliance policy data used in Leadping API requests and responses.
@@ -454,6 +462,16 @@ func (m *OrganizationResponse) GetFieldDeserializers() map[string]func(i878a80d2
 		}
 		if val != nil {
 			m.SetCalledLeadStatusId(val)
+		}
+		return nil
+	}
+	res["callingSettings"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateOrganizationCallingSettingsFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetCallingSettings(val.(OrganizationCallingSettingsable))
 		}
 		return nil
 	}
@@ -1022,6 +1040,12 @@ func (m *OrganizationResponse) Serialize(writer i878a80d2330e89d26896388a3f487ee
 		}
 	}
 	{
+		err := writer.WriteObjectValue("callingSettings", m.GetCallingSettings())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteObjectValue("compliancePolicy", m.GetCompliancePolicy())
 		if err != nil {
 			return err
@@ -1310,6 +1334,11 @@ func (m *OrganizationResponse) SetCalledLeadStatusId(value *string) {
 	m.calledLeadStatusId = value
 }
 
+// SetCallingSettings sets the callingSettings property value. Organization preferences for call processing.
+func (m *OrganizationResponse) SetCallingSettings(value OrganizationCallingSettingsable) {
+	m.callingSettings = value
+}
+
 // SetCompliancePolicy sets the compliancePolicy property value. Describes organization compliance policy data used in Leadping API requests and responses.
 func (m *OrganizationResponse) SetCompliancePolicy(value OrganizationResponse_compliancePolicyable) {
 	m.compliancePolicy = value
@@ -1480,6 +1509,7 @@ type OrganizationResponseable interface {
 	GetBillingState() OrganizationResponse_billingStateable
 	GetBillingTaxId() *string
 	GetCalledLeadStatusId() *string
+	GetCallingSettings() OrganizationCallingSettingsable
 	GetCompliancePolicy() OrganizationResponse_compliancePolicyable
 	GetCreatedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetDescription() *string
@@ -1527,6 +1557,7 @@ type OrganizationResponseable interface {
 	SetBillingState(value OrganizationResponse_billingStateable)
 	SetBillingTaxId(value *string)
 	SetCalledLeadStatusId(value *string)
+	SetCallingSettings(value OrganizationCallingSettingsable)
 	SetCompliancePolicy(value OrganizationResponse_compliancePolicyable)
 	SetCreatedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetDescription(value *string)

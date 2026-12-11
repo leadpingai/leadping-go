@@ -72,6 +72,8 @@ type UserNotificationPreferences struct {
 	quietHoursStart *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.TimeOnly
 	// The time zone used for quiet hours, including daylight saving changes.
 	quietHoursTimeZoneId *string
+	// Show live captions by default when this user views a transcribed call.
+	showLiveCaptions *bool
 	// Describes Leadping Consent certificate data used in Leadping API requests and responses.
 	smsConsentCertificate UserNotificationPreferences_smsConsentCertificateable
 	// Whether the user has consented to receive Leadping account notification SMS messages.
@@ -481,6 +483,16 @@ func (m *UserNotificationPreferences) GetFieldDeserializers() map[string]func(i8
 		}
 		return nil
 	}
+	res["showLiveCaptions"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetShowLiveCaptions(val)
+		}
+		return nil
+	}
 	res["smsConsentCertificate"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetObjectValue(CreateUserNotificationPreferences_smsConsentCertificateFromDiscriminatorValue)
 		if err != nil {
@@ -722,6 +734,12 @@ func (m *UserNotificationPreferences) GetQuietHoursStart() *i878a80d2330e89d2689
 // returns a *string when successful
 func (m *UserNotificationPreferences) GetQuietHoursTimeZoneId() *string {
 	return m.quietHoursTimeZoneId
+}
+
+// GetShowLiveCaptions gets the showLiveCaptions property value. Show live captions by default when this user views a transcribed call.
+// returns a *bool when successful
+func (m *UserNotificationPreferences) GetShowLiveCaptions() *bool {
+	return m.showLiveCaptions
 }
 
 // GetSmsConsentCertificate gets the smsConsentCertificate property value. Describes Leadping Consent certificate data used in Leadping API requests and responses.
@@ -979,6 +997,12 @@ func (m *UserNotificationPreferences) Serialize(writer i878a80d2330e89d26896388a
 		}
 	}
 	{
+		err := writer.WriteBoolValue("showLiveCaptions", m.GetShowLiveCaptions())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteObjectValue("smsConsentCertificate", m.GetSmsConsentCertificate())
 		if err != nil {
 			return err
@@ -1214,6 +1238,11 @@ func (m *UserNotificationPreferences) SetQuietHoursTimeZoneId(value *string) {
 	m.quietHoursTimeZoneId = value
 }
 
+// SetShowLiveCaptions sets the showLiveCaptions property value. Show live captions by default when this user views a transcribed call.
+func (m *UserNotificationPreferences) SetShowLiveCaptions(value *bool) {
+	m.showLiveCaptions = value
+}
+
 // SetSmsConsentCertificate sets the smsConsentCertificate property value. Describes Leadping Consent certificate data used in Leadping API requests and responses.
 func (m *UserNotificationPreferences) SetSmsConsentCertificate(value UserNotificationPreferences_smsConsentCertificateable) {
 	m.smsConsentCertificate = value
@@ -1307,6 +1336,7 @@ type UserNotificationPreferencesable interface {
 	GetQuietHoursQueueEnabled() *bool
 	GetQuietHoursStart() *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.TimeOnly
 	GetQuietHoursTimeZoneId() *string
+	GetShowLiveCaptions() *bool
 	GetSmsConsentCertificate() UserNotificationPreferences_smsConsentCertificateable
 	GetSmsConsentOptedIn() *bool
 	GetSmsConsentUpdatedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
@@ -1349,6 +1379,7 @@ type UserNotificationPreferencesable interface {
 	SetQuietHoursQueueEnabled(value *bool)
 	SetQuietHoursStart(value *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.TimeOnly)
 	SetQuietHoursTimeZoneId(value *string)
+	SetShowLiveCaptions(value *bool)
 	SetSmsConsentCertificate(value UserNotificationPreferences_smsConsentCertificateable)
 	SetSmsConsentOptedIn(value *bool)
 	SetSmsConsentUpdatedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)

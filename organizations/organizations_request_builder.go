@@ -18,6 +18,19 @@ func (m *OrganizationsRequestBuilder) ApiKeys() *ApiKeysRequestBuilder {
 	return NewApiKeysRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// ById gets an item from the github.com/leadpingai/leadping-go.organizations.item collection
+// returns a *OrganizationsItemRequestBuilder when successful
+func (m *OrganizationsRequestBuilder) ById(id string) *OrganizationsItemRequestBuilder {
+	urlTplParams := make(map[string]string)
+	for idx, item := range m.BaseRequestBuilder.PathParameters {
+		urlTplParams[idx] = item
+	}
+	if id != "" {
+		urlTplParams["id"] = id
+	}
+	return NewOrganizationsItemRequestBuilderInternal(urlTplParams, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // NewOrganizationsRequestBuilderInternal instantiates a new OrganizationsRequestBuilder and sets the default values.
 func NewOrganizationsRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *OrganizationsRequestBuilder {
 	m := &OrganizationsRequestBuilder{
