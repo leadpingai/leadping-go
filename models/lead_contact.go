@@ -25,7 +25,7 @@ type LeadContact struct {
 	phone LeadContact_phoneable
 	// Describes a physical or mailing address using international locality, administrative-area, postal-code, and country fields.
 	streetAddress LeadContact_streetAddressable
-	// IANA or Windows time zone identifier used for local scheduling and reporting.
+	// IANA time zone identifier used for local scheduling and reporting.
 	timeZoneId *string
 }
 
@@ -177,7 +177,7 @@ func (m *LeadContact) GetStreetAddress() LeadContact_streetAddressable {
 	return m.streetAddress
 }
 
-// GetTimeZoneId gets the timeZoneId property value. IANA or Windows time zone identifier used for local scheduling and reporting.
+// GetTimeZoneId gets the timeZoneId property value. IANA time zone identifier used for local scheduling and reporting.
 // returns a *string when successful
 func (m *LeadContact) GetTimeZoneId() *string {
 	return m.timeZoneId
@@ -282,7 +282,7 @@ func (m *LeadContact) SetStreetAddress(value LeadContact_streetAddressable) {
 	m.streetAddress = value
 }
 
-// SetTimeZoneId sets the timeZoneId property value. IANA or Windows time zone identifier used for local scheduling and reporting.
+// SetTimeZoneId sets the timeZoneId property value. IANA time zone identifier used for local scheduling and reporting.
 func (m *LeadContact) SetTimeZoneId(value *string) {
 	m.timeZoneId = value
 }

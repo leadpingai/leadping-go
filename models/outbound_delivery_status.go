@@ -7,7 +7,12 @@ package models
 type OutboundDeliveryStatus int
 
 const (
-	PENDING_OUTBOUNDDELIVERYSTATUS OutboundDeliveryStatus = iota
+	DELAYED_OUTBOUNDDELIVERYSTATUS OutboundDeliveryStatus = iota
+	DELIVERED_OUTBOUNDDELIVERYSTATUS
+	BOUNCED_OUTBOUNDDELIVERYSTATUS
+	SUPPRESSED_OUTBOUNDDELIVERYSTATUS
+	COMPLAINED_OUTBOUNDDELIVERYSTATUS
+	PENDING_OUTBOUNDDELIVERYSTATUS
 	SCHEDULED_OUTBOUNDDELIVERYSTATUS
 	RESERVED_OUTBOUNDDELIVERYSTATUS
 	SENDING_OUTBOUNDDELIVERYSTATUS
@@ -19,12 +24,22 @@ const (
 )
 
 func (i OutboundDeliveryStatus) String() string {
-	return []string{"pending", "scheduled", "reserved", "sending", "sent", "failed", "skipped", "blocked", "cancelled"}[i]
+	return []string{"delayed", "delivered", "bounced", "suppressed", "complained", "pending", "scheduled", "reserved", "sending", "sent", "failed", "skipped", "blocked", "cancelled"}[i]
 }
 
 func ParseOutboundDeliveryStatus(v string) (any, error) {
-	result := PENDING_OUTBOUNDDELIVERYSTATUS
+	result := DELAYED_OUTBOUNDDELIVERYSTATUS
 	switch v {
+	case "delayed":
+		result = DELAYED_OUTBOUNDDELIVERYSTATUS
+	case "delivered":
+		result = DELIVERED_OUTBOUNDDELIVERYSTATUS
+	case "bounced":
+		result = BOUNCED_OUTBOUNDDELIVERYSTATUS
+	case "suppressed":
+		result = SUPPRESSED_OUTBOUNDDELIVERYSTATUS
+	case "complained":
+		result = COMPLAINED_OUTBOUNDDELIVERYSTATUS
 	case "pending":
 		result = PENDING_OUTBOUNDDELIVERYSTATUS
 	case "scheduled":

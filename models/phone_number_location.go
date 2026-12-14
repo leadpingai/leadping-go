@@ -30,7 +30,7 @@ type PhoneNumberLocation struct {
 	resolvedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// State, province, or region for the lead or organization postal address.
 	state *string
-	// IANA or Windows time zone identifier used for local scheduling and reporting.
+	// IANA time zone identifier used for local scheduling and reporting.
 	timeZoneId *string
 	// Describes how a phone location value was resolved.
 	timeZoneSource PhoneNumberLocation_timeZoneSourceable
@@ -226,7 +226,7 @@ func (m *PhoneNumberLocation) GetState() *string {
 	return m.state
 }
 
-// GetTimeZoneId gets the timeZoneId property value. IANA or Windows time zone identifier used for local scheduling and reporting.
+// GetTimeZoneId gets the timeZoneId property value. IANA time zone identifier used for local scheduling and reporting.
 // returns a *string when successful
 func (m *PhoneNumberLocation) GetTimeZoneId() *string {
 	return m.timeZoneId
@@ -365,7 +365,7 @@ func (m *PhoneNumberLocation) SetState(value *string) {
 	m.state = value
 }
 
-// SetTimeZoneId sets the timeZoneId property value. IANA or Windows time zone identifier used for local scheduling and reporting.
+// SetTimeZoneId sets the timeZoneId property value. IANA time zone identifier used for local scheduling and reporting.
 func (m *PhoneNumberLocation) SetTimeZoneId(value *string) {
 	m.timeZoneId = value
 }

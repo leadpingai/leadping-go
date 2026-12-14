@@ -22,6 +22,8 @@ type EventTableRow struct {
 	additionalData map[string]any
 	// Name of the automation associated with this event.
 	automationName *string
+	// Customer-visible outcome of the associated automation run.
+	automationOutcome *string
 	// Automation run ID opened from this automation event.
 	automationRunId *string
 	// Customer-visible reason a text step failed in the associated automation run.
@@ -78,6 +80,8 @@ type EventTableRow struct {
 	isBudgetDelayed *bool
 	// Whether this record belongs to demo data.
 	isDemo *bool
+	// Whether another submission matched this existing lead.
+	isDuplicateSubmission *bool
 	// Lead ID associated with this timeline event.
 	leadId *string
 	// Media attached to an MMS timeline event.
@@ -181,6 +185,12 @@ func (m *EventTableRow) GetAdditionalData() map[string]any {
 // returns a *string when successful
 func (m *EventTableRow) GetAutomationName() *string {
 	return m.automationName
+}
+
+// GetAutomationOutcome gets the automationOutcome property value. Customer-visible outcome of the associated automation run.
+// returns a *string when successful
+func (m *EventTableRow) GetAutomationOutcome() *string {
+	return m.automationOutcome
 }
 
 // GetAutomationRunId gets the automationRunId property value. Automation run ID opened from this automation event.
@@ -366,6 +376,16 @@ func (m *EventTableRow) GetFieldDeserializers() map[string]func(i878a80d2330e89d
 		}
 		if val != nil {
 			m.SetAutomationName(val)
+		}
+		return nil
+	}
+	res["automationOutcome"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetAutomationOutcome(val)
 		}
 		return nil
 	}
@@ -646,6 +666,16 @@ func (m *EventTableRow) GetFieldDeserializers() map[string]func(i878a80d2330e89d
 		}
 		if val != nil {
 			m.SetIsDemo(val)
+		}
+		return nil
+	}
+	res["isDuplicateSubmission"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetIsDuplicateSubmission(val)
 		}
 		return nil
 	}
@@ -970,6 +1000,12 @@ func (m *EventTableRow) GetIsDemo() *bool {
 	return m.isDemo
 }
 
+// GetIsDuplicateSubmission gets the isDuplicateSubmission property value. Whether another submission matched this existing lead.
+// returns a *bool when successful
+func (m *EventTableRow) GetIsDuplicateSubmission() *bool {
+	return m.isDuplicateSubmission
+}
+
 // GetLeadId gets the leadId property value. Lead ID associated with this timeline event.
 // returns a *string when successful
 func (m *EventTableRow) GetLeadId() *string {
@@ -1165,6 +1201,12 @@ func (m *EventTableRow) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
 		}
 	}
 	{
+		err := writer.WriteStringValue("automationOutcome", m.GetAutomationOutcome())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("automationRunId", m.GetAutomationRunId())
 		if err != nil {
 			return err
@@ -1328,6 +1370,12 @@ func (m *EventTableRow) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
 	}
 	{
 		err := writer.WriteBoolValue("isDemo", m.GetIsDemo())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteBoolValue("isDuplicateSubmission", m.GetIsDuplicateSubmission())
 		if err != nil {
 			return err
 		}
@@ -1549,6 +1597,11 @@ func (m *EventTableRow) SetAutomationName(value *string) {
 	m.automationName = value
 }
 
+// SetAutomationOutcome sets the automationOutcome property value. Customer-visible outcome of the associated automation run.
+func (m *EventTableRow) SetAutomationOutcome(value *string) {
+	m.automationOutcome = value
+}
+
 // SetAutomationRunId sets the automationRunId property value. Automation run ID opened from this automation event.
 func (m *EventTableRow) SetAutomationRunId(value *string) {
 	m.automationRunId = value
@@ -1687,6 +1740,11 @@ func (m *EventTableRow) SetIsBudgetDelayed(value *bool) {
 // SetIsDemo sets the isDemo property value. Whether this record belongs to demo data.
 func (m *EventTableRow) SetIsDemo(value *bool) {
 	m.isDemo = value
+}
+
+// SetIsDuplicateSubmission sets the isDuplicateSubmission property value. Whether another submission matched this existing lead.
+func (m *EventTableRow) SetIsDuplicateSubmission(value *bool) {
+	m.isDuplicateSubmission = value
 }
 
 // SetLeadId sets the leadId property value. Lead ID associated with this timeline event.
@@ -1832,6 +1890,7 @@ type EventTableRowable interface {
 	GetActorLeadId() *string
 	GetActorUserId() *string
 	GetAutomationName() *string
+	GetAutomationOutcome() *string
 	GetAutomationRunId() *string
 	GetAutomationTextFailure() *string
 	GetBillableAmount() *float64
@@ -1860,6 +1919,7 @@ type EventTableRowable interface {
 	GetIsAutomated() *bool
 	GetIsBudgetDelayed() *bool
 	GetIsDemo() *bool
+	GetIsDuplicateSubmission() *bool
 	GetLeadId() *string
 	GetMedia() []MessageMediaAttachmentable
 	GetNextRetryAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
@@ -1892,6 +1952,7 @@ type EventTableRowable interface {
 	SetActorLeadId(value *string)
 	SetActorUserId(value *string)
 	SetAutomationName(value *string)
+	SetAutomationOutcome(value *string)
 	SetAutomationRunId(value *string)
 	SetAutomationTextFailure(value *string)
 	SetBillableAmount(value *float64)
@@ -1920,6 +1981,7 @@ type EventTableRowable interface {
 	SetIsAutomated(value *bool)
 	SetIsBudgetDelayed(value *bool)
 	SetIsDemo(value *bool)
+	SetIsDuplicateSubmission(value *bool)
 	SetLeadId(value *string)
 	SetMedia(value []MessageMediaAttachmentable)
 	SetNextRetryAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
