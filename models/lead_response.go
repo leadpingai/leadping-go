@@ -24,6 +24,8 @@ type LeadResponse struct {
 	assignedTo LeadResponse_assignedToable
 	// Leadping user currently responsible for this lead, or null when it is in the unassigned queue.
 	assignedToUserId *string
+	// Names of the distinct automations in which this lead is currently enrolled.
+	automationNames []string
 	// Business information for the company represented by a lead contact.
 	company LeadResponse_companyable
 	// Public Leadping API schema for lead contact profile data.
@@ -42,6 +44,8 @@ type LeadResponse struct {
 	deletedByUserId *string
 	// Whether the lead is enabled.
 	enabled *bool
+	// Whether the uploader attested to automated quote texts for this phone.
+	hasFileAttestation *bool
 	// Whether the source provides consent for manual quote calls and manual or automated quote texts to this recipient.
 	hasSourceSmsConsent *bool
 	// Stable unique identifier of the resource.
@@ -127,6 +131,12 @@ func (m *LeadResponse) GetAssignedTo() LeadResponse_assignedToable {
 // returns a *string when successful
 func (m *LeadResponse) GetAssignedToUserId() *string {
 	return m.assignedToUserId
+}
+
+// GetAutomationNames gets the automationNames property value. Names of the distinct automations in which this lead is currently enrolled.
+// returns a []string when successful
+func (m *LeadResponse) GetAutomationNames() []string {
+	return m.automationNames
 }
 
 // GetCompany gets the company property value. Business information for the company represented by a lead contact.
@@ -247,6 +257,22 @@ func (m *LeadResponse) GetFieldDeserializers() map[string]func(i878a80d2330e89d2
 		}
 		return nil
 	}
+	res["automationNames"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfPrimitiveValues("string")
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]string, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = *(v.(*string))
+				}
+			}
+			m.SetAutomationNames(res)
+		}
+		return nil
+	}
 	res["company"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetObjectValue(CreateLeadResponse_companyFromDiscriminatorValue)
 		if err != nil {
@@ -334,6 +360,16 @@ func (m *LeadResponse) GetFieldDeserializers() map[string]func(i878a80d2330e89d2
 		}
 		if val != nil {
 			m.SetEnabled(val)
+		}
+		return nil
+	}
+	res["hasFileAttestation"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetHasFileAttestation(val)
 		}
 		return nil
 	}
@@ -496,6 +532,12 @@ func (m *LeadResponse) GetFieldDeserializers() map[string]func(i878a80d2330e89d2
 	return res
 }
 
+// GetHasFileAttestation gets the hasFileAttestation property value. Whether the uploader attested to automated quote texts for this phone.
+// returns a *bool when successful
+func (m *LeadResponse) GetHasFileAttestation() *bool {
+	return m.hasFileAttestation
+}
+
 // GetHasSourceSmsConsent gets the hasSourceSmsConsent property value. Whether the source provides consent for manual quote calls and manual or automated quote texts to this recipient.
 // returns a *bool when successful
 func (m *LeadResponse) GetHasSourceSmsConsent() *bool {
@@ -624,6 +666,12 @@ func (m *LeadResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e
 			return err
 		}
 	}
+	if m.GetAutomationNames() != nil {
+		err := writer.WriteCollectionOfStringValues("automationNames", m.GetAutomationNames())
+		if err != nil {
+			return err
+		}
+	}
 	{
 		err := writer.WriteObjectValue("company", m.GetCompany())
 		if err != nil {
@@ -674,6 +722,12 @@ func (m *LeadResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e
 	}
 	{
 		err := writer.WriteBoolValue("enabled", m.GetEnabled())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteBoolValue("hasFileAttestation", m.GetHasFileAttestation())
 		if err != nil {
 			return err
 		}
@@ -819,6 +873,11 @@ func (m *LeadResponse) SetAssignedToUserId(value *string) {
 	m.assignedToUserId = value
 }
 
+// SetAutomationNames sets the automationNames property value. Names of the distinct automations in which this lead is currently enrolled.
+func (m *LeadResponse) SetAutomationNames(value []string) {
+	m.automationNames = value
+}
+
 // SetCompany sets the company property value. Business information for the company represented by a lead contact.
 func (m *LeadResponse) SetCompany(value LeadResponse_companyable) {
 	m.company = value
@@ -862,6 +921,11 @@ func (m *LeadResponse) SetDeletedByUserId(value *string) {
 // SetEnabled sets the enabled property value. Whether the lead is enabled.
 func (m *LeadResponse) SetEnabled(value *bool) {
 	m.enabled = value
+}
+
+// SetHasFileAttestation sets the hasFileAttestation property value. Whether the uploader attested to automated quote texts for this phone.
+func (m *LeadResponse) SetHasFileAttestation(value *bool) {
+	m.hasFileAttestation = value
 }
 
 // SetHasSourceSmsConsent sets the hasSourceSmsConsent property value. Whether the source provides consent for manual quote calls and manual or automated quote texts to this recipient.
@@ -948,6 +1012,7 @@ type LeadResponseable interface {
 	GetArchiveReason() *int32
 	GetAssignedTo() LeadResponse_assignedToable
 	GetAssignedToUserId() *string
+	GetAutomationNames() []string
 	GetCompany() LeadResponse_companyable
 	GetContact() LeadContactable
 	GetContactPreferences() LeadResponse_contactPreferencesable
@@ -957,6 +1022,7 @@ type LeadResponseable interface {
 	GetDeletedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetDeletedByUserId() *string
 	GetEnabled() *bool
+	GetHasFileAttestation() *bool
 	GetHasSourceSmsConsent() *bool
 	GetId() *string
 	GetInquiry() LeadResponse_inquiryable
@@ -978,6 +1044,7 @@ type LeadResponseable interface {
 	SetArchiveReason(value *int32)
 	SetAssignedTo(value LeadResponse_assignedToable)
 	SetAssignedToUserId(value *string)
+	SetAutomationNames(value []string)
 	SetCompany(value LeadResponse_companyable)
 	SetContact(value LeadContactable)
 	SetContactPreferences(value LeadResponse_contactPreferencesable)
@@ -987,6 +1054,7 @@ type LeadResponseable interface {
 	SetDeletedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetDeletedByUserId(value *string)
 	SetEnabled(value *bool)
+	SetHasFileAttestation(value *bool)
 	SetHasSourceSmsConsent(value *bool)
 	SetId(value *string)
 	SetInquiry(value LeadResponse_inquiryable)

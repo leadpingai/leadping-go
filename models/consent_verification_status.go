@@ -8,12 +8,13 @@ type ConsentVerificationStatus int
 
 const (
 	VERIFIED_CONSENTVERIFICATIONSTATUS ConsentVerificationStatus = iota
+	SOURCEATTESTED_CONSENTVERIFICATIONSTATUS
 	UNVERIFIED_CONSENTVERIFICATIONSTATUS
 	QUARANTINED_CONSENTVERIFICATIONSTATUS
 )
 
 func (i ConsentVerificationStatus) String() string {
-	return []string{"Verified", "Unverified", "Quarantined"}[i]
+	return []string{"Verified", "SourceAttested", "Unverified", "Quarantined"}[i]
 }
 
 func ParseConsentVerificationStatus(v string) (any, error) {
@@ -21,6 +22,8 @@ func ParseConsentVerificationStatus(v string) (any, error) {
 	switch v {
 	case "Verified":
 		result = VERIFIED_CONSENTVERIFICATIONSTATUS
+	case "SourceAttested":
+		result = SOURCEATTESTED_CONSENTVERIFICATIONSTATUS
 	case "Unverified":
 		result = UNVERIFIED_CONSENTVERIFICATIONSTATUS
 	case "Quarantined":
