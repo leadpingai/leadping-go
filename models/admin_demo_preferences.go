@@ -17,6 +17,8 @@ type AdminDemoPreferences struct {
 	showDemoMarkers *bool
 	// Whether platform admin controls appear when viewing an organization.
 	showOrganizationAdminControls *bool
+	// Whether financial metrics appear on the platform overview.
+	showOverviewFinancials *bool
 }
 
 // NewAdminDemoPreferences instantiates a new AdminDemoPreferences and sets the default values.
@@ -72,6 +74,16 @@ func (m *AdminDemoPreferences) GetFieldDeserializers() map[string]func(i878a80d2
 		}
 		return nil
 	}
+	res["showOverviewFinancials"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetShowOverviewFinancials(val)
+		}
+		return nil
+	}
 	return res
 }
 
@@ -93,6 +105,12 @@ func (m *AdminDemoPreferences) GetShowOrganizationAdminControls() *bool {
 	return m.showOrganizationAdminControls
 }
 
+// GetShowOverviewFinancials gets the showOverviewFinancials property value. Whether financial metrics appear on the platform overview.
+// returns a *bool when successful
+func (m *AdminDemoPreferences) GetShowOverviewFinancials() *bool {
+	return m.showOverviewFinancials
+}
+
 // Serialize serializes information the current object
 func (m *AdminDemoPreferences) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
@@ -109,6 +127,12 @@ func (m *AdminDemoPreferences) Serialize(writer i878a80d2330e89d26896388a3f487ee
 	}
 	{
 		err := writer.WriteBoolValue("showOrganizationAdminControls", m.GetShowOrganizationAdminControls())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteBoolValue("showOverviewFinancials", m.GetShowOverviewFinancials())
 		if err != nil {
 			return err
 		}
@@ -142,13 +166,20 @@ func (m *AdminDemoPreferences) SetShowOrganizationAdminControls(value *bool) {
 	m.showOrganizationAdminControls = value
 }
 
+// SetShowOverviewFinancials sets the showOverviewFinancials property value. Whether financial metrics appear on the platform overview.
+func (m *AdminDemoPreferences) SetShowOverviewFinancials(value *bool) {
+	m.showOverviewFinancials = value
+}
+
 type AdminDemoPreferencesable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetShowDemoData() *bool
 	GetShowDemoMarkers() *bool
 	GetShowOrganizationAdminControls() *bool
+	GetShowOverviewFinancials() *bool
 	SetShowDemoData(value *bool)
 	SetShowDemoMarkers(value *bool)
 	SetShowOrganizationAdminControls(value *bool)
+	SetShowOverviewFinancials(value *bool)
 }
