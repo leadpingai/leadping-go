@@ -44,6 +44,8 @@ type LeadResponse struct {
 	deletedByUserId *string
 	// Whether the lead is enabled.
 	enabled *bool
+	// Whether a platform admin approved source consent specifically for this lead and phone.
+	hasAdminSourceConsent *bool
 	// Whether the uploader attested to automated quote texts for this phone.
 	hasFileAttestation *bool
 	// Whether the source provides consent for manual quote calls and manual or automated quote texts to this recipient.
@@ -363,6 +365,16 @@ func (m *LeadResponse) GetFieldDeserializers() map[string]func(i878a80d2330e89d2
 		}
 		return nil
 	}
+	res["hasAdminSourceConsent"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetHasAdminSourceConsent(val)
+		}
+		return nil
+	}
 	res["hasFileAttestation"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetBoolValue()
 		if err != nil {
@@ -530,6 +542,12 @@ func (m *LeadResponse) GetFieldDeserializers() map[string]func(i878a80d2330e89d2
 		return nil
 	}
 	return res
+}
+
+// GetHasAdminSourceConsent gets the hasAdminSourceConsent property value. Whether a platform admin approved source consent specifically for this lead and phone.
+// returns a *bool when successful
+func (m *LeadResponse) GetHasAdminSourceConsent() *bool {
+	return m.hasAdminSourceConsent
 }
 
 // GetHasFileAttestation gets the hasFileAttestation property value. Whether the uploader attested to automated quote texts for this phone.
@@ -722,6 +740,12 @@ func (m *LeadResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e
 	}
 	{
 		err := writer.WriteBoolValue("enabled", m.GetEnabled())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteBoolValue("hasAdminSourceConsent", m.GetHasAdminSourceConsent())
 		if err != nil {
 			return err
 		}
@@ -923,6 +947,11 @@ func (m *LeadResponse) SetEnabled(value *bool) {
 	m.enabled = value
 }
 
+// SetHasAdminSourceConsent sets the hasAdminSourceConsent property value. Whether a platform admin approved source consent specifically for this lead and phone.
+func (m *LeadResponse) SetHasAdminSourceConsent(value *bool) {
+	m.hasAdminSourceConsent = value
+}
+
 // SetHasFileAttestation sets the hasFileAttestation property value. Whether the uploader attested to automated quote texts for this phone.
 func (m *LeadResponse) SetHasFileAttestation(value *bool) {
 	m.hasFileAttestation = value
@@ -1022,6 +1051,7 @@ type LeadResponseable interface {
 	GetDeletedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetDeletedByUserId() *string
 	GetEnabled() *bool
+	GetHasAdminSourceConsent() *bool
 	GetHasFileAttestation() *bool
 	GetHasSourceSmsConsent() *bool
 	GetId() *string
@@ -1054,6 +1084,7 @@ type LeadResponseable interface {
 	SetDeletedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetDeletedByUserId(value *string)
 	SetEnabled(value *bool)
+	SetHasAdminSourceConsent(value *bool)
 	SetHasFileAttestation(value *bool)
 	SetHasSourceSmsConsent(value *bool)
 	SetId(value *string)
