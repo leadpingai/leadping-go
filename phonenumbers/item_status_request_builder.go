@@ -17,9 +17,9 @@ type ItemStatusRequestBuilder struct {
 
 // ItemStatusRequestBuilderGetQueryParameters returns provider and Leadping status for a phone number, including messaging warmup, assignments, and verification state.
 type ItemStatusRequestBuilderGetQueryParameters struct {
-	// The end date.
+	// End date of the reporting period.
 	EndDate *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly "uriparametername:\"endDate\""
-	// The start date.
+	// Start date of the reporting period.
 	StartDate *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly "uriparametername:\"startDate\""
 	// The window days.
 	WindowDays *int32 "uriparametername:\"windowDays\""

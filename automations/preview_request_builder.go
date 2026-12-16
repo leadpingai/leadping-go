@@ -14,7 +14,7 @@ type PreviewRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// PreviewRequestBuilderPostQueryParameters preview matched automation steps and messages for a sample lead without creating follow-up events, or use validate_only to check the automation configuration.
+// PreviewRequestBuilderPostQueryParameters preview matching steps and messages for a sample lead without creating follow-up events, or use validate_only to check the configuration.
 type PreviewRequestBuilderPostQueryParameters struct {
 	// When true, validates the automation without evaluating actions or writing an audit event.
 	Validate_only *bool "uriparametername:\"validate_only\""
@@ -35,7 +35,7 @@ func NewPreviewRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371
 	return NewPreviewRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Post preview matched automation steps and messages for a sample lead without creating follow-up events, or use validate_only to check the automation configuration.
+// Post preview matching steps and messages for a sample lead without creating follow-up events, or use validate_only to check the configuration.
 // returns a AutomationPreviewResponseable when successful
 // returns a ProblemDetails error when the service returns a 400 status code
 // returns a ProblemDetails error when the service returns a 401 status code
@@ -68,7 +68,7 @@ func (m *PreviewRequestBuilder) Post(ctx context.Context, body i01c1fcf104a8c6ee
 	return res.(i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.AutomationPreviewResponseable), nil
 }
 
-// ToPostRequestInformation preview matched automation steps and messages for a sample lead without creating follow-up events, or use validate_only to check the automation configuration.
+// ToPostRequestInformation preview matching steps and messages for a sample lead without creating follow-up events, or use validate_only to check the configuration.
 // returns a *RequestInformation when successful
 func (m *PreviewRequestBuilder) ToPostRequestInformation(ctx context.Context, body i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.AutomationPreviewRequestable, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[PreviewRequestBuilderPostQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

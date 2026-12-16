@@ -42,7 +42,7 @@ func NewMessageTemplatesRequestBuilder(rawUrl string, requestAdapter i2ae4187f7d
 	return NewMessageTemplatesRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Get retrieve your organization’s Leadping message templates in one request. The list includes enabled templates as well as templates that are currently disabled.
+// Get retrieve all message templates for the current organization in one request, including both enabled and disabled templates.
 // returns a []MessageTemplateable when successful
 // returns a ProblemDetails error when the service returns a 401 status code
 // returns a ProblemDetails error when the service returns a 403 status code
@@ -103,7 +103,7 @@ func (m *MessageTemplatesRequestBuilder) Post(ctx context.Context, body i01c1fcf
 	return res.(i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.MessageTemplateable), nil
 }
 
-// ToGetRequestInformation retrieve your organization’s Leadping message templates in one request. The list includes enabled templates as well as templates that are currently disabled.
+// ToGetRequestInformation retrieve all message templates for the current organization in one request, including both enabled and disabled templates.
 // returns a *RequestInformation when successful
 func (m *MessageTemplatesRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

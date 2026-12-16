@@ -29,7 +29,7 @@ func NewUnreadCountRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee26
 	return NewUnreadCountRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Get returns the current user's unread notification count for badge updates and notification center state.
+// Get returns the current user's unread notification count. Use it to refresh the badge without fetching the full notification list.
 // returns a *int32 when successful
 // returns a ProblemDetails error when the service returns a 400 status code
 // returns a ProblemDetails error when the service returns a 401 status code
@@ -60,7 +60,7 @@ func (m *UnreadCountRequestBuilder) Get(ctx context.Context, requestConfiguratio
 	return res.(*int32), nil
 }
 
-// ToGetRequestInformation returns the current user's unread notification count for badge updates and notification center state.
+// ToGetRequestInformation returns the current user's unread notification count. Use it to refresh the badge without fetching the full notification list.
 // returns a *RequestInformation when successful
 func (m *UnreadCountRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

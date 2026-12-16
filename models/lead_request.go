@@ -11,7 +11,7 @@ import (
 type LeadRequest struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
-	// Business represented by a lead contact.
+	// Business information for the company represented by a lead contact.
 	company LeadRequest_companyable
 	// Public Leadping API schema for lead contact profile data.
 	contact LeadContactable
@@ -23,7 +23,7 @@ type LeadRequest struct {
 	enabled *bool
 	// Stable unique identifier of an existing resource to update; omit it when the API assigns an identifier during creation.
 	id *string
-	// The service or purchase requested by a lead.
+	// Details of the service or purchase requested by a lead.
 	inquiry LeadRequest_inquiryable
 	// Public Leadping API schema for lead attribution metadata data.
 	metadata LeadMetadataable
@@ -56,7 +56,7 @@ func (m *LeadRequest) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
-// GetCompany gets the company property value. Business represented by a lead contact.
+// GetCompany gets the company property value. Business information for the company represented by a lead contact.
 // returns a LeadRequest_companyable when successful
 func (m *LeadRequest) GetCompany() LeadRequest_companyable {
 	return m.company
@@ -231,7 +231,7 @@ func (m *LeadRequest) GetId() *string {
 	return m.id
 }
 
-// GetInquiry gets the inquiry property value. The service or purchase requested by a lead.
+// GetInquiry gets the inquiry property value. Details of the service or purchase requested by a lead.
 // returns a LeadRequest_inquiryable when successful
 func (m *LeadRequest) GetInquiry() LeadRequest_inquiryable {
 	return m.inquiry
@@ -355,7 +355,7 @@ func (m *LeadRequest) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
-// SetCompany sets the company property value. Business represented by a lead contact.
+// SetCompany sets the company property value. Business information for the company represented by a lead contact.
 func (m *LeadRequest) SetCompany(value LeadRequest_companyable) {
 	m.company = value
 }
@@ -385,7 +385,7 @@ func (m *LeadRequest) SetId(value *string) {
 	m.id = value
 }
 
-// SetInquiry sets the inquiry property value. The service or purchase requested by a lead.
+// SetInquiry sets the inquiry property value. Details of the service or purchase requested by a lead.
 func (m *LeadRequest) SetInquiry(value LeadRequest_inquiryable) {
 	m.inquiry = value
 }

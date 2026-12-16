@@ -26,7 +26,7 @@ type LeadIntakeRequest struct {
 	captureUserAgent *string
 	// City for the lead or organization postal address.
 	city *string
-	// Business represented by a lead contact.
+	// Business information for the company represented by a lead contact.
 	company LeadIntakeRequest_companyable
 	// Explicitly attests to SMS consent when consentCertificateType is Other. Allows manual calls and texts only.
 	consentAttested *bool
@@ -56,7 +56,7 @@ type LeadIntakeRequest struct {
 	gender *string
 	// Stable delivery key reused when retrying the same lead submission to this source.
 	idempotencyKey *string
-	// The service or purchase requested by a lead.
+	// Details of the service or purchase requested by a lead.
 	inquiry LeadIntakeRequest_inquiryable
 	// Landing page URL where the lead submitted their information.
 	landingPage *string
@@ -173,7 +173,7 @@ func (m *LeadIntakeRequest) GetCity() *string {
 	return m.city
 }
 
-// GetCompany gets the company property value. Business represented by a lead contact.
+// GetCompany gets the company property value. Business information for the company represented by a lead contact.
 // returns a LeadIntakeRequest_companyable when successful
 func (m *LeadIntakeRequest) GetCompany() LeadIntakeRequest_companyable {
 	return m.company
@@ -772,7 +772,7 @@ func (m *LeadIntakeRequest) GetIdempotencyKey() *string {
 	return m.idempotencyKey
 }
 
-// GetInquiry gets the inquiry property value. The service or purchase requested by a lead.
+// GetInquiry gets the inquiry property value. Details of the service or purchase requested by a lead.
 // returns a LeadIntakeRequest_inquiryable when successful
 func (m *LeadIntakeRequest) GetInquiry() LeadIntakeRequest_inquiryable {
 	return m.inquiry
@@ -1280,7 +1280,7 @@ func (m *LeadIntakeRequest) SetCity(value *string) {
 	m.city = value
 }
 
-// SetCompany sets the company property value. Business represented by a lead contact.
+// SetCompany sets the company property value. Business information for the company represented by a lead contact.
 func (m *LeadIntakeRequest) SetCompany(value LeadIntakeRequest_companyable) {
 	m.company = value
 }
@@ -1355,7 +1355,7 @@ func (m *LeadIntakeRequest) SetIdempotencyKey(value *string) {
 	m.idempotencyKey = value
 }
 
-// SetInquiry sets the inquiry property value. The service or purchase requested by a lead.
+// SetInquiry sets the inquiry property value. Details of the service or purchase requested by a lead.
 func (m *LeadIntakeRequest) SetInquiry(value LeadIntakeRequest_inquiryable) {
 	m.inquiry = value
 }

@@ -13,6 +13,8 @@ type MetricsDashboardResponse struct {
 	additionalData map[string]any
 	// Summarizes automation coverage, execution success, failures, and workflows requiring organization attention.
 	automationHealth CustomerAutomationHealthable
+	// Lead cohorts grouped by automation run during each intake period.
+	automationMetrics []AutomationMetricsRowable
 	// Aggregates an organization's SMS, MMS, and calling activity, delivery outcomes, and billable usage over time.
 	communicationUsage CustomerCommunicationUsageable
 	// Whether the report includes demo data, subject to the current display preference.
@@ -21,6 +23,8 @@ type MetricsDashboardResponse struct {
 	leadOutcomes CustomerLeadOutcomesable
 	// Measures lead creation, qualification, and conversion activity within one reporting time bucket.
 	leadTrend CustomerLeadTrendable
+	// Current outcomes for non-deleted, non-demo leads created in the selected period.
+	previousOutcomes CustomerLeadOutcomesable
 	// Name of the source when the report covers a single source.
 	sourceName *string
 }
@@ -50,6 +54,12 @@ func (m *MetricsDashboardResponse) GetAutomationHealth() CustomerAutomationHealt
 	return m.automationHealth
 }
 
+// GetAutomationMetrics gets the automationMetrics property value. Lead cohorts grouped by automation run during each intake period.
+// returns a []AutomationMetricsRowable when successful
+func (m *MetricsDashboardResponse) GetAutomationMetrics() []AutomationMetricsRowable {
+	return m.automationMetrics
+}
+
 // GetCommunicationUsage gets the communicationUsage property value. Aggregates an organization's SMS, MMS, and calling activity, delivery outcomes, and billable usage over time.
 // returns a CustomerCommunicationUsageable when successful
 func (m *MetricsDashboardResponse) GetCommunicationUsage() CustomerCommunicationUsageable {
@@ -67,6 +77,22 @@ func (m *MetricsDashboardResponse) GetFieldDeserializers() map[string]func(i878a
 		}
 		if val != nil {
 			m.SetAutomationHealth(val.(CustomerAutomationHealthable))
+		}
+		return nil
+	}
+	res["automationMetrics"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfObjectValues(CreateAutomationMetricsRowFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]AutomationMetricsRowable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(AutomationMetricsRowable)
+				}
+			}
+			m.SetAutomationMetrics(res)
 		}
 		return nil
 	}
@@ -110,6 +136,16 @@ func (m *MetricsDashboardResponse) GetFieldDeserializers() map[string]func(i878a
 		}
 		return nil
 	}
+	res["previousOutcomes"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateCustomerLeadOutcomesFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPreviousOutcomes(val.(CustomerLeadOutcomesable))
+		}
+		return nil
+	}
 	res["sourceName"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -141,6 +177,12 @@ func (m *MetricsDashboardResponse) GetLeadTrend() CustomerLeadTrendable {
 	return m.leadTrend
 }
 
+// GetPreviousOutcomes gets the previousOutcomes property value. Current outcomes for non-deleted, non-demo leads created in the selected period.
+// returns a CustomerLeadOutcomesable when successful
+func (m *MetricsDashboardResponse) GetPreviousOutcomes() CustomerLeadOutcomesable {
+	return m.previousOutcomes
+}
+
 // GetSourceName gets the sourceName property value. Name of the source when the report covers a single source.
 // returns a *string when successful
 func (m *MetricsDashboardResponse) GetSourceName() *string {
@@ -151,6 +193,18 @@ func (m *MetricsDashboardResponse) GetSourceName() *string {
 func (m *MetricsDashboardResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
 		err := writer.WriteObjectValue("automationHealth", m.GetAutomationHealth())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetAutomationMetrics() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetAutomationMetrics()))
+		for i, v := range m.GetAutomationMetrics() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err := writer.WriteCollectionOfObjectValues("automationMetrics", cast)
 		if err != nil {
 			return err
 		}
@@ -180,6 +234,12 @@ func (m *MetricsDashboardResponse) Serialize(writer i878a80d2330e89d26896388a3f4
 		}
 	}
 	{
+		err := writer.WriteObjectValue("previousOutcomes", m.GetPreviousOutcomes())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("sourceName", m.GetSourceName())
 		if err != nil {
 			return err
@@ -204,6 +264,11 @@ func (m *MetricsDashboardResponse) SetAutomationHealth(value CustomerAutomationH
 	m.automationHealth = value
 }
 
+// SetAutomationMetrics sets the automationMetrics property value. Lead cohorts grouped by automation run during each intake period.
+func (m *MetricsDashboardResponse) SetAutomationMetrics(value []AutomationMetricsRowable) {
+	m.automationMetrics = value
+}
+
 // SetCommunicationUsage sets the communicationUsage property value. Aggregates an organization's SMS, MMS, and calling activity, delivery outcomes, and billable usage over time.
 func (m *MetricsDashboardResponse) SetCommunicationUsage(value CustomerCommunicationUsageable) {
 	m.communicationUsage = value
@@ -224,6 +289,11 @@ func (m *MetricsDashboardResponse) SetLeadTrend(value CustomerLeadTrendable) {
 	m.leadTrend = value
 }
 
+// SetPreviousOutcomes sets the previousOutcomes property value. Current outcomes for non-deleted, non-demo leads created in the selected period.
+func (m *MetricsDashboardResponse) SetPreviousOutcomes(value CustomerLeadOutcomesable) {
+	m.previousOutcomes = value
+}
+
 // SetSourceName sets the sourceName property value. Name of the source when the report covers a single source.
 func (m *MetricsDashboardResponse) SetSourceName(value *string) {
 	m.sourceName = value
@@ -233,15 +303,19 @@ type MetricsDashboardResponseable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetAutomationHealth() CustomerAutomationHealthable
+	GetAutomationMetrics() []AutomationMetricsRowable
 	GetCommunicationUsage() CustomerCommunicationUsageable
 	GetIncludesDemoData() *bool
 	GetLeadOutcomes() CustomerLeadOutcomesable
 	GetLeadTrend() CustomerLeadTrendable
+	GetPreviousOutcomes() CustomerLeadOutcomesable
 	GetSourceName() *string
 	SetAutomationHealth(value CustomerAutomationHealthable)
+	SetAutomationMetrics(value []AutomationMetricsRowable)
 	SetCommunicationUsage(value CustomerCommunicationUsageable)
 	SetIncludesDemoData(value *bool)
 	SetLeadOutcomes(value CustomerLeadOutcomesable)
 	SetLeadTrend(value CustomerLeadTrendable)
+	SetPreviousOutcomes(value CustomerLeadOutcomesable)
 	SetSourceName(value *string)
 }

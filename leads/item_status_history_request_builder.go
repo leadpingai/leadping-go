@@ -35,7 +35,7 @@ func (m *ItemStatusHistoryRequestBuilder) Export() *ItemStatusHistoryExportReque
 	return NewItemStatusHistoryExportRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
-// Get lists lead status change outcome history for one lead, including prior outcomes, notes, follow-up context, timestamps, and actor details used for audit review.
+// Get review status changes for one lead, including previous outcomes, notes, follow-up details, timestamps and the person who made each change.
 // returns a []LeadStatusChangeResponseable when successful
 // returns a ProblemDetails error when the service returns a 400 status code
 // returns a ProblemDetails error when the service returns a 401 status code
@@ -69,7 +69,7 @@ func (m *ItemStatusHistoryRequestBuilder) Get(ctx context.Context, requestConfig
 	return val, nil
 }
 
-// ToGetRequestInformation lists lead status change outcome history for one lead, including prior outcomes, notes, follow-up context, timestamps, and actor details used for audit review.
+// ToGetRequestInformation review status changes for one lead, including previous outcomes, notes, follow-up details, timestamps and the person who made each change.
 // returns a *RequestInformation when successful
 func (m *ItemStatusHistoryRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

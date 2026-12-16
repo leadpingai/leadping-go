@@ -8,7 +8,7 @@ import (
 	i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e "time"
 )
 
-// LeadResponse describes lead data returned by Leadping.
+// LeadResponse lead contact details, source attribution and current workflow status.
 type LeadResponse struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
@@ -24,7 +24,7 @@ type LeadResponse struct {
 	assignedTo LeadResponse_assignedToable
 	// Leadping user currently responsible for this lead, or null when it is in the unassigned queue.
 	assignedToUserId *string
-	// Business represented by a lead contact.
+	// Business information for the company represented by a lead contact.
 	company LeadResponse_companyable
 	// Public Leadping API schema for lead contact profile data.
 	contact LeadContactable
@@ -46,7 +46,7 @@ type LeadResponse struct {
 	hasSourceSmsConsent *bool
 	// Stable unique identifier of the resource.
 	id *string
-	// The service or purchase requested by a lead.
+	// Details of the service or purchase requested by a lead.
 	inquiry LeadResponse_inquiryable
 	// Indicates whether the lead has been archived in Leadping.
 	isArchived *bool
@@ -129,7 +129,7 @@ func (m *LeadResponse) GetAssignedToUserId() *string {
 	return m.assignedToUserId
 }
 
-// GetCompany gets the company property value. Business represented by a lead contact.
+// GetCompany gets the company property value. Business information for the company represented by a lead contact.
 // returns a LeadResponse_companyable when successful
 func (m *LeadResponse) GetCompany() LeadResponse_companyable {
 	return m.company
@@ -508,7 +508,7 @@ func (m *LeadResponse) GetId() *string {
 	return m.id
 }
 
-// GetInquiry gets the inquiry property value. The service or purchase requested by a lead.
+// GetInquiry gets the inquiry property value. Details of the service or purchase requested by a lead.
 // returns a LeadResponse_inquiryable when successful
 func (m *LeadResponse) GetInquiry() LeadResponse_inquiryable {
 	return m.inquiry
@@ -819,7 +819,7 @@ func (m *LeadResponse) SetAssignedToUserId(value *string) {
 	m.assignedToUserId = value
 }
 
-// SetCompany sets the company property value. Business represented by a lead contact.
+// SetCompany sets the company property value. Business information for the company represented by a lead contact.
 func (m *LeadResponse) SetCompany(value LeadResponse_companyable) {
 	m.company = value
 }
@@ -874,7 +874,7 @@ func (m *LeadResponse) SetId(value *string) {
 	m.id = value
 }
 
-// SetInquiry sets the inquiry property value. The service or purchase requested by a lead.
+// SetInquiry sets the inquiry property value. Details of the service or purchase requested by a lead.
 func (m *LeadResponse) SetInquiry(value LeadResponse_inquiryable) {
 	m.inquiry = value
 }

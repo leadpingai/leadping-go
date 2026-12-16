@@ -17,7 +17,7 @@ type SummaryMyRequestBuilder struct {
 
 // SummaryMyRequestBuilderGetQueryParameters returns current-organization usage totals for the active billing period, including spend, limits, and event summary data.
 type SummaryMyRequestBuilderGetQueryParameters struct {
-	// The period end.
+	// End of the usage reporting period.
 	PeriodEnd *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time "uriparametername:\"periodEnd\""
 	// The period start.
 	PeriodStart *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time "uriparametername:\"periodStart\""

@@ -58,7 +58,7 @@ func (m *MessageTemplatesItemRequestBuilder) Delete(ctx context.Context, request
 	return res.(*bool), nil
 }
 
-// Get use the template identifier returned by the organization’s template list.
+// Get retrieve one reusable message draft using the template identifier returned by the organization’s template list.
 // returns a MessageTemplateable when successful
 // returns a ProblemDetails error when the service returns a 401 status code
 // returns a ProblemDetails error when the service returns a 403 status code
@@ -129,7 +129,7 @@ func (m *MessageTemplatesItemRequestBuilder) ToDeleteRequestInformation(ctx cont
 	return requestInfo, nil
 }
 
-// ToGetRequestInformation use the template identifier returned by the organization’s template list.
+// ToGetRequestInformation retrieve one reusable message draft using the template identifier returned by the organization’s template list.
 // returns a *RequestInformation when successful
 func (m *MessageTemplatesItemRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

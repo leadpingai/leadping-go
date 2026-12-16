@@ -21,6 +21,8 @@ type SourceMetricsRow struct {
 	name *string
 	// Current outcomes for non-deleted, non-demo leads created in the selected period.
 	outcomes CustomerLeadOutcomesable
+	// Current outcomes for non-deleted, non-demo leads created in the selected period.
+	previousOutcomes CustomerLeadOutcomesable
 	// Identifier of the source.
 	sourceId *string
 }
@@ -110,6 +112,16 @@ func (m *SourceMetricsRow) GetFieldDeserializers() map[string]func(i878a80d2330e
 		}
 		return nil
 	}
+	res["previousOutcomes"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateCustomerLeadOutcomesFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPreviousOutcomes(val.(CustomerLeadOutcomesable))
+		}
+		return nil
+	}
 	res["sourceId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -139,6 +151,12 @@ func (m *SourceMetricsRow) GetName() *string {
 // returns a CustomerLeadOutcomesable when successful
 func (m *SourceMetricsRow) GetOutcomes() CustomerLeadOutcomesable {
 	return m.outcomes
+}
+
+// GetPreviousOutcomes gets the previousOutcomes property value. Current outcomes for non-deleted, non-demo leads created in the selected period.
+// returns a CustomerLeadOutcomesable when successful
+func (m *SourceMetricsRow) GetPreviousOutcomes() CustomerLeadOutcomesable {
+	return m.previousOutcomes
 }
 
 // GetSourceId gets the sourceId property value. Identifier of the source.
@@ -175,6 +193,12 @@ func (m *SourceMetricsRow) Serialize(writer i878a80d2330e89d26896388a3f487eef27b
 	}
 	{
 		err := writer.WriteObjectValue("outcomes", m.GetOutcomes())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("previousOutcomes", m.GetPreviousOutcomes())
 		if err != nil {
 			return err
 		}
@@ -224,6 +248,11 @@ func (m *SourceMetricsRow) SetOutcomes(value CustomerLeadOutcomesable) {
 	m.outcomes = value
 }
 
+// SetPreviousOutcomes sets the previousOutcomes property value. Current outcomes for non-deleted, non-demo leads created in the selected period.
+func (m *SourceMetricsRow) SetPreviousOutcomes(value CustomerLeadOutcomesable) {
+	m.previousOutcomes = value
+}
+
 // SetSourceId sets the sourceId property value. Identifier of the source.
 func (m *SourceMetricsRow) SetSourceId(value *string) {
 	m.sourceId = value
@@ -237,11 +266,13 @@ type SourceMetricsRowable interface {
 	GetLeads() *int32
 	GetName() *string
 	GetOutcomes() CustomerLeadOutcomesable
+	GetPreviousOutcomes() CustomerLeadOutcomesable
 	GetSourceId() *string
 	SetConverted(value *int32)
 	SetErrors(value *int32)
 	SetLeads(value *int32)
 	SetName(value *string)
 	SetOutcomes(value CustomerLeadOutcomesable)
+	SetPreviousOutcomes(value CustomerLeadOutcomesable)
 	SetSourceId(value *string)
 }

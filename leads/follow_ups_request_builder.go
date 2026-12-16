@@ -14,7 +14,7 @@ type FollowUpsRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// FollowUpsRequestBuilderGetQueryParameters returns a paginated list of current incomplete follow-ups with lead assignment and organization access enforced, with the option to include upcoming follow-ups.
+// FollowUpsRequestBuilderGetQueryParameters list incomplete follow-ups for leads you can access, one page at a time. You can include upcoming follow-ups alongside those already due.
 type FollowUpsRequestBuilderGetQueryParameters struct {
 	// The continuation token from a previous response, or null to retrieve the first page.
 	Continuation *string "uriparametername:\"continuation\""
@@ -37,7 +37,7 @@ func NewFollowUpsRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee2633
 	return NewFollowUpsRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Get returns a paginated list of current incomplete follow-ups with lead assignment and organization access enforced, with the option to include upcoming follow-ups.
+// Get list incomplete follow-ups for leads you can access, one page at a time. You can include upcoming follow-ups alongside those already due.
 // returns a PagedResultOfLeadFollowUpResponseable when successful
 // returns a ProblemDetails error when the service returns a 400 status code
 // returns a ProblemDetails error when the service returns a 401 status code
@@ -68,7 +68,7 @@ func (m *FollowUpsRequestBuilder) Get(ctx context.Context, requestConfiguration 
 	return res.(i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.PagedResultOfLeadFollowUpResponseable), nil
 }
 
-// ToGetRequestInformation returns a paginated list of current incomplete follow-ups with lead assignment and organization access enforced, with the option to include upcoming follow-ups.
+// ToGetRequestInformation list incomplete follow-ups for leads you can access, one page at a time. You can include upcoming follow-ups alongside those already due.
 // returns a *RequestInformation when successful
 func (m *FollowUpsRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[FollowUpsRequestBuilderGetQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

@@ -14,7 +14,7 @@ type ExportsItemDownloadRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// ExportsItemDownloadRequestBuilderGetQueryParameters validates an export download token and redirects to the generated file when the current-user report is ready.
+// ExportsItemDownloadRequestBuilderGetQueryParameters use the download token to retrieve your data export. Leadping validates the token and redirects you to the file when the report is ready.
 type ExportsItemDownloadRequestBuilderGetQueryParameters struct {
 	// Whether to redirect to the temporary file URL. Set to false to return the URL as JSON.
 	Redirect *bool "uriparametername:\"redirect\""
@@ -37,7 +37,7 @@ func NewExportsItemDownloadRequestBuilder(rawUrl string, requestAdapter i2ae4187
 	return NewExportsItemDownloadRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Get validates an export download token and redirects to the generated file when the current-user report is ready.
+// Get use the download token to retrieve your data export. Leadping validates the token and redirects you to the file when the report is ready.
 // returns a UserDataExportDownloadResponseable when successful
 // returns a ProblemDetails error when the service returns a 400 status code
 // returns a ProblemDetails error when the service returns a 403 status code
@@ -70,7 +70,7 @@ func (m *ExportsItemDownloadRequestBuilder) Get(ctx context.Context, requestConf
 	return res.(i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.UserDataExportDownloadResponseable), nil
 }
 
-// ToGetRequestInformation validates an export download token and redirects to the generated file when the current-user report is ready.
+// ToGetRequestInformation use the download token to retrieve your data export. Leadping validates the token and redirects you to the file when the report is ready.
 // returns a *RequestInformation when successful
 func (m *ExportsItemDownloadRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[ExportsItemDownloadRequestBuilderGetQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

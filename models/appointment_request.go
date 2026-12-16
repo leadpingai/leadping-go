@@ -25,6 +25,8 @@ type AppointmentRequest struct {
 	leadId *string
 	// Notes.
 	notes *string
+	// Confirms a manual booking despite an external calendar conflict.
+	overrideGoogleBusy *bool
 	// Timestamp for start on the appointment.
 	startAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// Time zone identifier used to interpret local times.
@@ -140,6 +142,16 @@ func (m *AppointmentRequest) GetFieldDeserializers() map[string]func(i878a80d233
 		}
 		return nil
 	}
+	res["overrideGoogleBusy"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetOverrideGoogleBusy(val)
+		}
+		return nil
+	}
 	res["startAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetTimeValue()
 		if err != nil {
@@ -183,6 +195,12 @@ func (m *AppointmentRequest) GetLeadId() *string {
 // returns a *string when successful
 func (m *AppointmentRequest) GetNotes() *string {
 	return m.notes
+}
+
+// GetOverrideGoogleBusy gets the overrideGoogleBusy property value. Confirms a manual booking despite an external calendar conflict.
+// returns a *bool when successful
+func (m *AppointmentRequest) GetOverrideGoogleBusy() *bool {
+	return m.overrideGoogleBusy
 }
 
 // GetStartAt gets the startAt property value. Timestamp for start on the appointment.
@@ -237,6 +255,12 @@ func (m *AppointmentRequest) Serialize(writer i878a80d2330e89d26896388a3f487eef2
 	}
 	{
 		err := writer.WriteStringValue("notes", m.GetNotes())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteBoolValue("overrideGoogleBusy", m.GetOverrideGoogleBusy())
 		if err != nil {
 			return err
 		}
@@ -303,6 +327,11 @@ func (m *AppointmentRequest) SetNotes(value *string) {
 	m.notes = value
 }
 
+// SetOverrideGoogleBusy sets the overrideGoogleBusy property value. Confirms a manual booking despite an external calendar conflict.
+func (m *AppointmentRequest) SetOverrideGoogleBusy(value *bool) {
+	m.overrideGoogleBusy = value
+}
+
 // SetStartAt sets the startAt property value. Timestamp for start on the appointment.
 func (m *AppointmentRequest) SetStartAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.startAt = value
@@ -327,6 +356,7 @@ type AppointmentRequestable interface {
 	GetExpectedRevision() *int64
 	GetLeadId() *string
 	GetNotes() *string
+	GetOverrideGoogleBusy() *bool
 	GetStartAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetTimeZoneId() *string
 	GetTitle() *string
@@ -336,6 +366,7 @@ type AppointmentRequestable interface {
 	SetExpectedRevision(value *int64)
 	SetLeadId(value *string)
 	SetNotes(value *string)
+	SetOverrideGoogleBusy(value *bool)
 	SetStartAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetTimeZoneId(value *string)
 	SetTitle(value *string)

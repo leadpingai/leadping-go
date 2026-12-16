@@ -30,12 +30,16 @@ type LeadStatusChangeRequest struct {
 	expectedRevision *int64
 	// The current follow up status for this lead status change.
 	followUpStatus *string
+	// Optional first-year commission in USD for the sale.
+	fyc *float64
 	// Configured organization status ID, independent of its display name and history entry ID.
 	leadStatusId *string
 	// The operator or customer notes recorded for this lead status change.
 	notes *string
 	// Result of the interaction or workflow step that caused the status change.
 	outcome *string
+	// USD premium required when marking the lead Sold.
+	premium *float64
 	// The reason this lead status change was changed.
 	reason *string
 	// UTC timestamp for task due at on this lead status change.
@@ -205,6 +209,16 @@ func (m *LeadStatusChangeRequest) GetFieldDeserializers() map[string]func(i878a8
 		}
 		return nil
 	}
+	res["fyc"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetFloat64Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetFyc(val)
+		}
+		return nil
+	}
 	res["leadStatusId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -232,6 +246,16 @@ func (m *LeadStatusChangeRequest) GetFieldDeserializers() map[string]func(i878a8
 		}
 		if val != nil {
 			m.SetOutcome(val)
+		}
+		return nil
+	}
+	res["premium"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetFloat64Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPremium(val)
 		}
 		return nil
 	}
@@ -274,6 +298,12 @@ func (m *LeadStatusChangeRequest) GetFollowUpStatus() *string {
 	return m.followUpStatus
 }
 
+// GetFyc gets the fyc property value. Optional first-year commission in USD for the sale.
+// returns a *float64 when successful
+func (m *LeadStatusChangeRequest) GetFyc() *float64 {
+	return m.fyc
+}
+
 // GetLeadStatusId gets the leadStatusId property value. Configured organization status ID, independent of its display name and history entry ID.
 // returns a *string when successful
 func (m *LeadStatusChangeRequest) GetLeadStatusId() *string {
@@ -290,6 +320,12 @@ func (m *LeadStatusChangeRequest) GetNotes() *string {
 // returns a *string when successful
 func (m *LeadStatusChangeRequest) GetOutcome() *string {
 	return m.outcome
+}
+
+// GetPremium gets the premium property value. USD premium required when marking the lead Sold.
+// returns a *float64 when successful
+func (m *LeadStatusChangeRequest) GetPremium() *float64 {
+	return m.premium
 }
 
 // GetReason gets the reason property value. The reason this lead status change was changed.
@@ -368,6 +404,12 @@ func (m *LeadStatusChangeRequest) Serialize(writer i878a80d2330e89d26896388a3f48
 		}
 	}
 	{
+		err := writer.WriteFloat64Value("fyc", m.GetFyc())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("leadStatusId", m.GetLeadStatusId())
 		if err != nil {
 			return err
@@ -381,6 +423,12 @@ func (m *LeadStatusChangeRequest) Serialize(writer i878a80d2330e89d26896388a3f48
 	}
 	{
 		err := writer.WriteStringValue("outcome", m.GetOutcome())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteFloat64Value("premium", m.GetPremium())
 		if err != nil {
 			return err
 		}
@@ -462,6 +510,11 @@ func (m *LeadStatusChangeRequest) SetFollowUpStatus(value *string) {
 	m.followUpStatus = value
 }
 
+// SetFyc sets the fyc property value. Optional first-year commission in USD for the sale.
+func (m *LeadStatusChangeRequest) SetFyc(value *float64) {
+	m.fyc = value
+}
+
 // SetLeadStatusId sets the leadStatusId property value. Configured organization status ID, independent of its display name and history entry ID.
 func (m *LeadStatusChangeRequest) SetLeadStatusId(value *string) {
 	m.leadStatusId = value
@@ -475,6 +528,11 @@ func (m *LeadStatusChangeRequest) SetNotes(value *string) {
 // SetOutcome sets the outcome property value. Result of the interaction or workflow step that caused the status change.
 func (m *LeadStatusChangeRequest) SetOutcome(value *string) {
 	m.outcome = value
+}
+
+// SetPremium sets the premium property value. USD premium required when marking the lead Sold.
+func (m *LeadStatusChangeRequest) SetPremium(value *float64) {
+	m.premium = value
 }
 
 // SetReason sets the reason property value. The reason this lead status change was changed.
@@ -504,9 +562,11 @@ type LeadStatusChangeRequestable interface {
 	GetExpectedCurrentStatusId() *string
 	GetExpectedRevision() *int64
 	GetFollowUpStatus() *string
+	GetFyc() *float64
 	GetLeadStatusId() *string
 	GetNotes() *string
 	GetOutcome() *string
+	GetPremium() *float64
 	GetReason() *string
 	GetTaskDueAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetTypeEscaped() *string
@@ -519,9 +579,11 @@ type LeadStatusChangeRequestable interface {
 	SetExpectedCurrentStatusId(value *string)
 	SetExpectedRevision(value *int64)
 	SetFollowUpStatus(value *string)
+	SetFyc(value *float64)
 	SetLeadStatusId(value *string)
 	SetNotes(value *string)
 	SetOutcome(value *string)
+	SetPremium(value *float64)
 	SetReason(value *string)
 	SetTaskDueAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetTypeEscaped(value *string)

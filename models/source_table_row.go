@@ -24,6 +24,8 @@ type SourceTableRow struct {
 	automaticConsentValidation *bool
 	// Whether lead phone numbers are looked up automatically during intake.
 	automaticPhoneLookup *bool
+	// Whether this source is eligible for lead file imports.
+	canImportLeads *bool
 	// Indicates whether the organization or sender passed compliance review.
 	complianceApproved *bool
 	// Configured cost charged when this source creates a billable lead.
@@ -46,6 +48,8 @@ type SourceTableRow struct {
 	id *string
 	// Whether this record belongs to demo data.
 	isDemo *bool
+	// Whether this is the organization's default file upload source.
+	isFileUploadSource *bool
 	// UTC timestamp when this source most recently delivered a lead to Leadping.
 	lastLeadReceivedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// UTC timestamp when this lead source table row was last modified.
@@ -119,6 +123,12 @@ func (m *SourceTableRow) GetAutomaticConsentValidation() *bool {
 // returns a *bool when successful
 func (m *SourceTableRow) GetAutomaticPhoneLookup() *bool {
 	return m.automaticPhoneLookup
+}
+
+// GetCanImportLeads gets the canImportLeads property value. Whether this source is eligible for lead file imports.
+// returns a *bool when successful
+func (m *SourceTableRow) GetCanImportLeads() *bool {
+	return m.canImportLeads
 }
 
 // GetComplianceApproved gets the complianceApproved property value. Indicates whether the organization or sender passed compliance review.
@@ -230,6 +240,16 @@ func (m *SourceTableRow) GetFieldDeserializers() map[string]func(i878a80d2330e89
 		}
 		if val != nil {
 			m.SetAutomaticPhoneLookup(val)
+		}
+		return nil
+	}
+	res["canImportLeads"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetCanImportLeads(val)
 		}
 		return nil
 	}
@@ -355,6 +375,16 @@ func (m *SourceTableRow) GetFieldDeserializers() map[string]func(i878a80d2330e89
 		}
 		return nil
 	}
+	res["isFileUploadSource"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetIsFileUploadSource(val)
+		}
+		return nil
+	}
 	res["lastLeadReceivedAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetTimeValue()
 		if err != nil {
@@ -466,6 +496,12 @@ func (m *SourceTableRow) GetIsDemo() *bool {
 	return m.isDemo
 }
 
+// GetIsFileUploadSource gets the isFileUploadSource property value. Whether this is the organization's default file upload source.
+// returns a *bool when successful
+func (m *SourceTableRow) GetIsFileUploadSource() *bool {
+	return m.isFileUploadSource
+}
+
 // GetLastLeadReceivedAt gets the lastLeadReceivedAt property value. UTC timestamp when this source most recently delivered a lead to Leadping.
 // returns a *Time when successful
 func (m *SourceTableRow) GetLastLeadReceivedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
@@ -559,6 +595,12 @@ func (m *SourceTableRow) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a
 		}
 	}
 	{
+		err := writer.WriteBoolValue("canImportLeads", m.GetCanImportLeads())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteBoolValue("complianceApproved", m.GetComplianceApproved())
 		if err != nil {
 			return err
@@ -626,6 +668,12 @@ func (m *SourceTableRow) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a
 	}
 	{
 		err := writer.WriteBoolValue("isDemo", m.GetIsDemo())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteBoolValue("isFileUploadSource", m.GetIsFileUploadSource())
 		if err != nil {
 			return err
 		}
@@ -728,6 +776,11 @@ func (m *SourceTableRow) SetAutomaticPhoneLookup(value *bool) {
 	m.automaticPhoneLookup = value
 }
 
+// SetCanImportLeads sets the canImportLeads property value. Whether this source is eligible for lead file imports.
+func (m *SourceTableRow) SetCanImportLeads(value *bool) {
+	m.canImportLeads = value
+}
+
 // SetComplianceApproved sets the complianceApproved property value. Indicates whether the organization or sender passed compliance review.
 func (m *SourceTableRow) SetComplianceApproved(value *bool) {
 	m.complianceApproved = value
@@ -781,6 +834,11 @@ func (m *SourceTableRow) SetId(value *string) {
 // SetIsDemo sets the isDemo property value. Whether this record belongs to demo data.
 func (m *SourceTableRow) SetIsDemo(value *bool) {
 	m.isDemo = value
+}
+
+// SetIsFileUploadSource sets the isFileUploadSource property value. Whether this is the organization's default file upload source.
+func (m *SourceTableRow) SetIsFileUploadSource(value *bool) {
+	m.isFileUploadSource = value
 }
 
 // SetLastLeadReceivedAt sets the lastLeadReceivedAt property value. UTC timestamp when this source most recently delivered a lead to Leadping.
@@ -837,6 +895,7 @@ type SourceTableRowable interface {
 	GetApiKeyTotalUses() *int64
 	GetAutomaticConsentValidation() *bool
 	GetAutomaticPhoneLookup() *bool
+	GetCanImportLeads() *bool
 	GetComplianceApproved() *bool
 	GetCostPerLead() *float64
 	GetCreatedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
@@ -848,6 +907,7 @@ type SourceTableRowable interface {
 	GetFirstLeadReceivedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetId() *string
 	GetIsDemo() *bool
+	GetIsFileUploadSource() *bool
 	GetLastLeadReceivedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetModifiedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetModifiedByUser() SourceTableRow_modifiedByUserable
@@ -863,6 +923,7 @@ type SourceTableRowable interface {
 	SetApiKeyTotalUses(value *int64)
 	SetAutomaticConsentValidation(value *bool)
 	SetAutomaticPhoneLookup(value *bool)
+	SetCanImportLeads(value *bool)
 	SetComplianceApproved(value *bool)
 	SetCostPerLead(value *float64)
 	SetCreatedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
@@ -874,6 +935,7 @@ type SourceTableRowable interface {
 	SetFirstLeadReceivedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetId(value *string)
 	SetIsDemo(value *bool)
+	SetIsFileUploadSource(value *bool)
 	SetLastLeadReceivedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetModifiedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetModifiedByUser(value SourceTableRow_modifiedByUserable)

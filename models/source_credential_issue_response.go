@@ -13,7 +13,7 @@ type SourceCredentialIssueResponse struct {
 	additionalData map[string]any
 	// Newly issued source credential. Leadping does not retain this plaintext value.
 	secret *string
-	// Describes lead source data returned by Leadping.
+	// Lead source configuration and identifying information for attribution.
 	source SourceResponseable
 }
 
@@ -69,7 +69,7 @@ func (m *SourceCredentialIssueResponse) GetSecret() *string {
 	return m.secret
 }
 
-// GetSource gets the source property value. Describes lead source data returned by Leadping.
+// GetSource gets the source property value. Lead source configuration and identifying information for attribution.
 // returns a SourceResponseable when successful
 func (m *SourceCredentialIssueResponse) GetSource() SourceResponseable {
 	return m.source
@@ -108,7 +108,7 @@ func (m *SourceCredentialIssueResponse) SetSecret(value *string) {
 	m.secret = value
 }
 
-// SetSource sets the source property value. Describes lead source data returned by Leadping.
+// SetSource sets the source property value. Lead source configuration and identifying information for attribution.
 func (m *SourceCredentialIssueResponse) SetSource(value SourceResponseable) {
 	m.source = value
 }

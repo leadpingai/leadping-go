@@ -29,7 +29,7 @@ func NewItemRewriteRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee26
 	return NewItemRewriteRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Post draft a revision of a carrier-filtered outbound message.
+// Post get a suggested rewrite of an outbound SMS that the carrier filtered. Review and edit the draft before sending a new message.
 // returns a *string when successful
 // returns a ProblemDetails error when the service returns a 401 status code
 // returns a ProblemDetails error when the service returns a 403 status code
@@ -54,7 +54,7 @@ func (m *ItemRewriteRequestBuilder) Post(ctx context.Context, requestConfigurati
 	return res.(*string), nil
 }
 
-// ToPostRequestInformation draft a revision of a carrier-filtered outbound message.
+// ToPostRequestInformation get a suggested rewrite of an outbound SMS that the carrier filtered. Review and edit the draft before sending a new message.
 // returns a *RequestInformation when successful
 func (m *ItemRewriteRequestBuilder) ToPostRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

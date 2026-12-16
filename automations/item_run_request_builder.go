@@ -29,7 +29,7 @@ func NewItemRunRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371
 	return NewItemRunRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Post starts the specified automation through its manual trigger and returns the newly created execution record.
+// Post start an automation through its manual trigger and use the returned execution record to track the progress of the new run.
 // returns a AutomationRunRecordable when successful
 // returns a ProblemDetails error when the service returns a 400 status code
 // returns a ProblemDetails error when the service returns a 401 status code
@@ -60,7 +60,7 @@ func (m *ItemRunRequestBuilder) Post(ctx context.Context, requestConfiguration *
 	return res.(i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.AutomationRunRecordable), nil
 }
 
-// ToPostRequestInformation starts the specified automation through its manual trigger and returns the newly created execution record.
+// ToPostRequestInformation start an automation through its manual trigger and use the returned execution record to track the progress of the new run.
 // returns a *RequestInformation when successful
 func (m *ItemRunRequestBuilder) ToPostRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

@@ -14,7 +14,7 @@ type ItemInboxActionRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// ItemInboxActionRequestBuilderPostQueryParameters returns false if the conversation's reply version has changed since the caller read it.
+// ItemInboxActionRequestBuilderPostQueryParameters returns false if the conversation's reply version has changed since the caller read it. Refresh the conversation before retrying.
 type ItemInboxActionRequestBuilderPostQueryParameters struct {
 	// The inbox action to assign.
 	Action *string "uriparametername:\"action\""
@@ -37,7 +37,7 @@ func NewItemInboxActionRequestBuilder(rawUrl string, requestAdapter i2ae4187f7da
 	return NewItemInboxActionRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Post returns false if the conversation's reply version has changed since the caller read it.
+// Post returns false if the conversation's reply version has changed since the caller read it. Refresh the conversation before retrying.
 // returns a *bool when successful
 // returns a ProblemDetails error when the service returns a 400 status code
 // returns a ProblemDetails error when the service returns a 401 status code
@@ -66,7 +66,7 @@ func (m *ItemInboxActionRequestBuilder) Post(ctx context.Context, requestConfigu
 	return res.(*bool), nil
 }
 
-// ToPostRequestInformation returns false if the conversation's reply version has changed since the caller read it.
+// ToPostRequestInformation returns false if the conversation's reply version has changed since the caller read it. Refresh the conversation before retrying.
 // returns a *RequestInformation when successful
 func (m *ItemInboxActionRequestBuilder) ToPostRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[ItemInboxActionRequestBuilderPostQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

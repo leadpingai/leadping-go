@@ -7,7 +7,7 @@ import (
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
-// LeadResponse_inquiry the service or purchase requested by a lead.
+// LeadResponse_inquiry details of the service or purchase requested by a lead.
 type LeadResponse_inquiry struct {
 	LeadInquiry
 }

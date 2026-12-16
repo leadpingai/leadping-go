@@ -15,7 +15,7 @@ type ItemMetricsRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// ItemMetricsRequestBuilderGetQueryParameters the start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
+// ItemMetricsRequestBuilderGetQueryParameters select up to 365 days of automation metrics in a single reporting time zone. Both the start and end dates are inclusive.
 type ItemMetricsRequestBuilderGetQueryParameters struct {
 	// The last local reporting date.
 	End *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly "uriparametername:\"end\""
@@ -40,7 +40,7 @@ func NewItemMetricsRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee26
 	return NewItemMetricsRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Get the start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
+// Get select up to 365 days of automation metrics in a single reporting time zone. Both the start and end dates are inclusive.
 // returns a []AutomationMetricsDayable when successful
 // returns a ProblemDetails error when the service returns a 400 status code
 // returns a ProblemDetails error when the service returns a 401 status code
@@ -74,7 +74,7 @@ func (m *ItemMetricsRequestBuilder) Get(ctx context.Context, requestConfiguratio
 	return val, nil
 }
 
-// ToGetRequestInformation the start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
+// ToGetRequestInformation select up to 365 days of automation metrics in a single reporting time zone. Both the start and end dates are inclusive.
 // returns a *RequestInformation when successful
 func (m *ItemMetricsRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[ItemMetricsRequestBuilderGetQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

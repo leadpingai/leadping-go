@@ -35,7 +35,7 @@ func (m *SourcesItemRequestBuilder) Credentials() *ItemCredentialsRequestBuilder
 	return NewItemCredentialsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
-// Delete deletes a lead source from the current organization so it can no longer accept or route newly captured leads.
+// Delete delete a lead source from the current organization to stop it from accepting new leads or routing them to the sales team.
 // returns a ProblemDetails error when the service returns a 400 status code
 // returns a ProblemDetails error when the service returns a 401 status code
 // returns a ProblemDetails error when the service returns a 403 status code
@@ -132,7 +132,7 @@ func (m *SourcesItemRequestBuilder) Put(ctx context.Context, body i01c1fcf104a8c
 	return res.(i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.SourceResponseable), nil
 }
 
-// ToDeleteRequestInformation deletes a lead source from the current organization so it can no longer accept or route newly captured leads.
+// ToDeleteRequestInformation delete a lead source from the current organization to stop it from accepting new leads or routing them to the sales team.
 // returns a *RequestInformation when successful
 func (m *SourcesItemRequestBuilder) ToDeleteRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DELETE, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

@@ -17,6 +17,8 @@ type UserMetricsRow struct {
 	outcomes CustomerLeadOutcomesable
 	// Period totals and daily or weekly communication trends.
 	performance CommunicationPerformanceable
+	// Current outcomes for non-deleted, non-demo leads created in the selected period.
+	previousOutcomes CustomerLeadOutcomesable
 	// Identifier of the user.
 	userId *string
 }
@@ -74,6 +76,16 @@ func (m *UserMetricsRow) GetFieldDeserializers() map[string]func(i878a80d2330e89
 		}
 		return nil
 	}
+	res["previousOutcomes"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateCustomerLeadOutcomesFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPreviousOutcomes(val.(CustomerLeadOutcomesable))
+		}
+		return nil
+	}
 	res["userId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -105,6 +117,12 @@ func (m *UserMetricsRow) GetPerformance() CommunicationPerformanceable {
 	return m.performance
 }
 
+// GetPreviousOutcomes gets the previousOutcomes property value. Current outcomes for non-deleted, non-demo leads created in the selected period.
+// returns a CustomerLeadOutcomesable when successful
+func (m *UserMetricsRow) GetPreviousOutcomes() CustomerLeadOutcomesable {
+	return m.previousOutcomes
+}
+
 // GetUserId gets the userId property value. Identifier of the user.
 // returns a *string when successful
 func (m *UserMetricsRow) GetUserId() *string {
@@ -127,6 +145,12 @@ func (m *UserMetricsRow) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a
 	}
 	{
 		err := writer.WriteObjectValue("performance", m.GetPerformance())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("previousOutcomes", m.GetPreviousOutcomes())
 		if err != nil {
 			return err
 		}
@@ -166,6 +190,11 @@ func (m *UserMetricsRow) SetPerformance(value CommunicationPerformanceable) {
 	m.performance = value
 }
 
+// SetPreviousOutcomes sets the previousOutcomes property value. Current outcomes for non-deleted, non-demo leads created in the selected period.
+func (m *UserMetricsRow) SetPreviousOutcomes(value CustomerLeadOutcomesable) {
+	m.previousOutcomes = value
+}
+
 // SetUserId sets the userId property value. Identifier of the user.
 func (m *UserMetricsRow) SetUserId(value *string) {
 	m.userId = value
@@ -177,9 +206,11 @@ type UserMetricsRowable interface {
 	GetName() *string
 	GetOutcomes() CustomerLeadOutcomesable
 	GetPerformance() CommunicationPerformanceable
+	GetPreviousOutcomes() CustomerLeadOutcomesable
 	GetUserId() *string
 	SetName(value *string)
 	SetOutcomes(value CustomerLeadOutcomesable)
 	SetPerformance(value CommunicationPerformanceable)
+	SetPreviousOutcomes(value CustomerLeadOutcomesable)
 	SetUserId(value *string)
 }

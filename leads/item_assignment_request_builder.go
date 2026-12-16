@@ -29,7 +29,7 @@ func NewItemAssignmentRequestBuilder(rawUrl string, requestAdapter i2ae4187f7dae
 	return NewItemAssignmentRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Put assigns the lead to an active member of the current organization, or returns it to the unassigned queue.
+// Put assign a lead to an active member of the current organization or clear the assignment to return the lead to the unassigned queue.
 // returns a LeadResponseable when successful
 // returns a ProblemDetails error when the service returns a 400 status code
 // returns a ProblemDetails error when the service returns a 401 status code
@@ -62,7 +62,7 @@ func (m *ItemAssignmentRequestBuilder) Put(ctx context.Context, body i01c1fcf104
 	return res.(i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.LeadResponseable), nil
 }
 
-// ToPutRequestInformation assigns the lead to an active member of the current organization, or returns it to the unassigned queue.
+// ToPutRequestInformation assign a lead to an active member of the current organization or clear the assignment to return the lead to the unassigned queue.
 // returns a *RequestInformation when successful
 func (m *ItemAssignmentRequestBuilder) ToPutRequestInformation(ctx context.Context, body i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.LeadAssignmentRequestable, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.PUT, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

@@ -14,6 +14,8 @@ type AppointmentInterval struct {
 	additionalData map[string]any
 	// Timestamp for end on the appointment interval.
 	endAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	// The external property
+	external *bool
 	// Timestamp for start on the appointment interval.
 	startAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 }
@@ -43,6 +45,12 @@ func (m *AppointmentInterval) GetEndAt() *i336074805fc853987abe6f7fe3ad97a6a6f30
 	return m.endAt
 }
 
+// GetExternal gets the external property value. The external property
+// returns a *bool when successful
+func (m *AppointmentInterval) GetExternal() *bool {
+	return m.external
+}
+
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *AppointmentInterval) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
@@ -54,6 +62,16 @@ func (m *AppointmentInterval) GetFieldDeserializers() map[string]func(i878a80d23
 		}
 		if val != nil {
 			m.SetEndAt(val)
+		}
+		return nil
+	}
+	res["external"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetExternal(val)
 		}
 		return nil
 	}
@@ -85,6 +103,12 @@ func (m *AppointmentInterval) Serialize(writer i878a80d2330e89d26896388a3f487eef
 		}
 	}
 	{
+		err := writer.WriteBoolValue("external", m.GetExternal())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteTimeValue("startAt", m.GetStartAt())
 		if err != nil {
 			return err
@@ -109,6 +133,11 @@ func (m *AppointmentInterval) SetEndAt(value *i336074805fc853987abe6f7fe3ad97a6a
 	m.endAt = value
 }
 
+// SetExternal sets the external property value. The external property
+func (m *AppointmentInterval) SetExternal(value *bool) {
+	m.external = value
+}
+
 // SetStartAt sets the startAt property value. Timestamp for start on the appointment interval.
 func (m *AppointmentInterval) SetStartAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.startAt = value
@@ -118,7 +147,9 @@ type AppointmentIntervalable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetEndAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	GetExternal() *bool
 	GetStartAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	SetEndAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
+	SetExternal(value *bool)
 	SetStartAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 }

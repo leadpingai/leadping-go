@@ -76,6 +76,12 @@ func (m *AppointmentsItemRequestBuilder) Get(ctx context.Context, requestConfigu
 	return res.(i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.AppointmentResponseable), nil
 }
 
+// NoShow the noShow property
+// returns a *ItemNoShowRequestBuilder when successful
+func (m *AppointmentsItemRequestBuilder) NoShow() *ItemNoShowRequestBuilder {
+	return NewItemNoShowRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // Put edit an existing callback appointment in Leadping. Include the revision you last retrieved so the API can detect changes made since you viewed it.
 // returns a AppointmentResponseable when successful
 // returns a ProblemDetails error when the service returns a 400 status code

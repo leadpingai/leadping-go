@@ -29,7 +29,7 @@ func NewAdminLeadsItemItemWithOptedInItemRequestBuilder(rawUrl string, requestAd
 	return NewAdminLeadsItemItemWithOptedInItemRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Post records the opt-in or opt-out for the specified lead and channel.
+// Post as a platform administrator, record a lead’s opt-in or opt-out for SMS or voice calls. The change applies only to the selected channel.
 // returns a SuppressionCheckResultable when successful
 // returns a ProblemDetails error when the service returns a 400 status code
 // returns a ProblemDetails error when the service returns a 401 status code
@@ -58,7 +58,7 @@ func (m *AdminLeadsItemItemWithOptedInItemRequestBuilder) Post(ctx context.Conte
 	return res.(i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.SuppressionCheckResultable), nil
 }
 
-// ToPostRequestInformation records the opt-in or opt-out for the specified lead and channel.
+// ToPostRequestInformation as a platform administrator, record a lead’s opt-in or opt-out for SMS or voice calls. The change applies only to the selected channel.
 // returns a *RequestInformation when successful
 func (m *AdminLeadsItemItemWithOptedInItemRequestBuilder) ToPostRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

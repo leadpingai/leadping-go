@@ -14,7 +14,7 @@ type ItemOutboundReadinessRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// ItemOutboundReadinessRequestBuilderGetQueryParameters checks outbound sender readiness for an accessible conversation without sending a message or placing a call.
+// ItemOutboundReadinessRequestBuilderGetQueryParameters check whether the outbound sender is ready for SMS and calls in a conversation you can access, without sending a message or placing a call.
 type ItemOutboundReadinessRequestBuilderGetQueryParameters struct {
 	// Whether to check call readiness. When false, checks SMS readiness.
 	Voice *bool "uriparametername:\"voice\""
@@ -35,7 +35,7 @@ func NewItemOutboundReadinessRequestBuilder(rawUrl string, requestAdapter i2ae41
 	return NewItemOutboundReadinessRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Get checks outbound sender readiness for an accessible conversation without sending a message or placing a call.
+// Get check whether the outbound sender is ready for SMS and calls in a conversation you can access, without sending a message or placing a call.
 // returns a OutgoingNumberSelectionResponseable when successful
 // returns a ProblemDetails error when the service returns a 400 status code
 // returns a ProblemDetails error when the service returns a 401 status code
@@ -66,7 +66,7 @@ func (m *ItemOutboundReadinessRequestBuilder) Get(ctx context.Context, requestCo
 	return res.(i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.OutgoingNumberSelectionResponseable), nil
 }
 
-// ToGetRequestInformation checks outbound sender readiness for an accessible conversation without sending a message or placing a call.
+// ToGetRequestInformation check whether the outbound sender is ready for SMS and calls in a conversation you can access, without sending a message or placing a call.
 // returns a *RequestInformation when successful
 func (m *ItemOutboundReadinessRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[ItemOutboundReadinessRequestBuilderGetQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

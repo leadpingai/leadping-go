@@ -29,7 +29,7 @@ func NewLeadItemContactabilityRequestBuilder(rawUrl string, requestAdapter i2ae4
 	return NewLeadItemContactabilityRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Get evaluates current contact hours, suppression, and consent rules for the lead without initiating contact.
+// Get check whether you can manually call or text a lead under current contact hours, suppression and consent rules without contacting the lead.
 // returns a LeadContactabilityResponseable when successful
 // returns a ProblemDetails error when the service returns a 400 status code
 // returns a ProblemDetails error when the service returns a 401 status code
@@ -60,7 +60,7 @@ func (m *LeadItemContactabilityRequestBuilder) Get(ctx context.Context, requestC
 	return res.(i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.LeadContactabilityResponseable), nil
 }
 
-// ToGetRequestInformation evaluates current contact hours, suppression, and consent rules for the lead without initiating contact.
+// ToGetRequestInformation check whether you can manually call or text a lead under current contact hours, suppression and consent rules without contacting the lead.
 // returns a *RequestInformation when successful
 func (m *LeadItemContactabilityRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

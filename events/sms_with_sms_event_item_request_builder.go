@@ -29,7 +29,7 @@ func NewSmsWithSmsEventItemRequestBuilder(rawUrl string, requestAdapter i2ae4187
 	return NewSmsWithSmsEventItemRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Get returns one SMS event, including message metadata, provider status, related lead, and delivery context.
+// Get retrieve a single SMS event by ID to review message metadata, provider status, delivery details and the lead associated with the message.
 // returns a SmsEventTableRowable when successful
 // returns a ProblemDetails error when the service returns a 400 status code
 // returns a ProblemDetails error when the service returns a 401 status code
@@ -60,7 +60,7 @@ func (m *SmsWithSmsEventItemRequestBuilder) Get(ctx context.Context, requestConf
 	return res.(i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.SmsEventTableRowable), nil
 }
 
-// ToGetRequestInformation returns one SMS event, including message metadata, provider status, related lead, and delivery context.
+// ToGetRequestInformation retrieve a single SMS event by ID to review message metadata, provider status, delivery details and the lead associated with the message.
 // returns a *RequestInformation when successful
 func (m *SmsWithSmsEventItemRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

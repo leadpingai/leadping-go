@@ -46,7 +46,7 @@ type OrganizationResponse struct {
 	billingTaxId *string
 	// Destination status for outbound call attempts. Null uses the built-in Called status.
 	calledLeadStatusId *string
-	// Organization preferences for call processing.
+	// Organization preferences for call recording, transcription and AI summaries.
 	callingSettings OrganizationCallingSettingsable
 	// Describes organization compliance policy data used in Leadping API requests and responses.
 	compliancePolicy OrganizationResponse_compliancePolicyable
@@ -231,7 +231,7 @@ func (m *OrganizationResponse) GetCalledLeadStatusId() *string {
 	return m.calledLeadStatusId
 }
 
-// GetCallingSettings gets the callingSettings property value. Organization preferences for call processing.
+// GetCallingSettings gets the callingSettings property value. Organization preferences for call recording, transcription and AI summaries.
 // returns a OrganizationCallingSettingsable when successful
 func (m *OrganizationResponse) GetCallingSettings() OrganizationCallingSettingsable {
 	return m.callingSettings
@@ -1334,7 +1334,7 @@ func (m *OrganizationResponse) SetCalledLeadStatusId(value *string) {
 	m.calledLeadStatusId = value
 }
 
-// SetCallingSettings sets the callingSettings property value. Organization preferences for call processing.
+// SetCallingSettings sets the callingSettings property value. Organization preferences for call recording, transcription and AI summaries.
 func (m *OrganizationResponse) SetCallingSettings(value OrganizationCallingSettingsable) {
 	m.callingSettings = value
 }

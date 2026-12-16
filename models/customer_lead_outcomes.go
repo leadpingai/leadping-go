@@ -11,14 +11,30 @@ import (
 type CustomerLeadOutcomes struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
+	// All bookings, including repeat appointments.
+	appointmentsBooked *int32
+	// Distinct leads with at least one booking.
+	bookedLeads *int32
+	// Cancelled appointments.
+	cancelledAppointments *int32
+	// Appointments explicitly marked complete.
+	completedAppointments *int32
 	// Distinct leads with a prospect reply or answered call since creation, through generation time.
 	contactedLeads *int32
+	// Leads with a booking at or after first contact.
+	contactedThenBookedLeads *int32
 	// Leads whose current status category is Converted.
 	convertedLeads *int32
+	// Median minutes from intake to first booking among booked leads.
+	medianBookingMinutes *float64
 	// Median time to the first manual SMS send attempt or placed outbound call, among attempted leads only.
 	medianFirstAttemptMinutes *float64
 	// Enabled, unarchived open or qualified leads with an overdue incomplete follow-up, or neither a manual attempt nor contact.
 	needsFollowUpLeads *int32
+	// Appointments explicitly marked as no-shows.
+	noShowAppointments *int32
+	// Leads currently marked qualified.
+	qualifiedLeads *int32
 	// Number of non-deleted, non-demo leads created in the selected period.
 	totalLeads *int32
 }
@@ -42,10 +58,40 @@ func (m *CustomerLeadOutcomes) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
+// GetAppointmentsBooked gets the appointmentsBooked property value. All bookings, including repeat appointments.
+// returns a *int32 when successful
+func (m *CustomerLeadOutcomes) GetAppointmentsBooked() *int32 {
+	return m.appointmentsBooked
+}
+
+// GetBookedLeads gets the bookedLeads property value. Distinct leads with at least one booking.
+// returns a *int32 when successful
+func (m *CustomerLeadOutcomes) GetBookedLeads() *int32 {
+	return m.bookedLeads
+}
+
+// GetCancelledAppointments gets the cancelledAppointments property value. Cancelled appointments.
+// returns a *int32 when successful
+func (m *CustomerLeadOutcomes) GetCancelledAppointments() *int32 {
+	return m.cancelledAppointments
+}
+
+// GetCompletedAppointments gets the completedAppointments property value. Appointments explicitly marked complete.
+// returns a *int32 when successful
+func (m *CustomerLeadOutcomes) GetCompletedAppointments() *int32 {
+	return m.completedAppointments
+}
+
 // GetContactedLeads gets the contactedLeads property value. Distinct leads with a prospect reply or answered call since creation, through generation time.
 // returns a *int32 when successful
 func (m *CustomerLeadOutcomes) GetContactedLeads() *int32 {
 	return m.contactedLeads
+}
+
+// GetContactedThenBookedLeads gets the contactedThenBookedLeads property value. Leads with a booking at or after first contact.
+// returns a *int32 when successful
+func (m *CustomerLeadOutcomes) GetContactedThenBookedLeads() *int32 {
+	return m.contactedThenBookedLeads
 }
 
 // GetConvertedLeads gets the convertedLeads property value. Leads whose current status category is Converted.
@@ -58,6 +104,46 @@ func (m *CustomerLeadOutcomes) GetConvertedLeads() *int32 {
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *CustomerLeadOutcomes) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+	res["appointmentsBooked"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetInt32Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetAppointmentsBooked(val)
+		}
+		return nil
+	}
+	res["bookedLeads"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetInt32Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetBookedLeads(val)
+		}
+		return nil
+	}
+	res["cancelledAppointments"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetInt32Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetCancelledAppointments(val)
+		}
+		return nil
+	}
+	res["completedAppointments"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetInt32Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetCompletedAppointments(val)
+		}
+		return nil
+	}
 	res["contactedLeads"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetInt32Value()
 		if err != nil {
@@ -68,6 +154,16 @@ func (m *CustomerLeadOutcomes) GetFieldDeserializers() map[string]func(i878a80d2
 		}
 		return nil
 	}
+	res["contactedThenBookedLeads"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetInt32Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetContactedThenBookedLeads(val)
+		}
+		return nil
+	}
 	res["convertedLeads"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetInt32Value()
 		if err != nil {
@@ -75,6 +171,16 @@ func (m *CustomerLeadOutcomes) GetFieldDeserializers() map[string]func(i878a80d2
 		}
 		if val != nil {
 			m.SetConvertedLeads(val)
+		}
+		return nil
+	}
+	res["medianBookingMinutes"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetFloat64Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetMedianBookingMinutes(val)
 		}
 		return nil
 	}
@@ -98,6 +204,26 @@ func (m *CustomerLeadOutcomes) GetFieldDeserializers() map[string]func(i878a80d2
 		}
 		return nil
 	}
+	res["noShowAppointments"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetInt32Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetNoShowAppointments(val)
+		}
+		return nil
+	}
+	res["qualifiedLeads"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetInt32Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetQualifiedLeads(val)
+		}
+		return nil
+	}
 	res["totalLeads"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetInt32Value()
 		if err != nil {
@@ -109,6 +235,12 @@ func (m *CustomerLeadOutcomes) GetFieldDeserializers() map[string]func(i878a80d2
 		return nil
 	}
 	return res
+}
+
+// GetMedianBookingMinutes gets the medianBookingMinutes property value. Median minutes from intake to first booking among booked leads.
+// returns a *float64 when successful
+func (m *CustomerLeadOutcomes) GetMedianBookingMinutes() *float64 {
+	return m.medianBookingMinutes
 }
 
 // GetMedianFirstAttemptMinutes gets the medianFirstAttemptMinutes property value. Median time to the first manual SMS send attempt or placed outbound call, among attempted leads only.
@@ -123,6 +255,18 @@ func (m *CustomerLeadOutcomes) GetNeedsFollowUpLeads() *int32 {
 	return m.needsFollowUpLeads
 }
 
+// GetNoShowAppointments gets the noShowAppointments property value. Appointments explicitly marked as no-shows.
+// returns a *int32 when successful
+func (m *CustomerLeadOutcomes) GetNoShowAppointments() *int32 {
+	return m.noShowAppointments
+}
+
+// GetQualifiedLeads gets the qualifiedLeads property value. Leads currently marked qualified.
+// returns a *int32 when successful
+func (m *CustomerLeadOutcomes) GetQualifiedLeads() *int32 {
+	return m.qualifiedLeads
+}
+
 // GetTotalLeads gets the totalLeads property value. Number of non-deleted, non-demo leads created in the selected period.
 // returns a *int32 when successful
 func (m *CustomerLeadOutcomes) GetTotalLeads() *int32 {
@@ -132,13 +276,49 @@ func (m *CustomerLeadOutcomes) GetTotalLeads() *int32 {
 // Serialize serializes information the current object
 func (m *CustomerLeadOutcomes) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
+		err := writer.WriteInt32Value("appointmentsBooked", m.GetAppointmentsBooked())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteInt32Value("bookedLeads", m.GetBookedLeads())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteInt32Value("cancelledAppointments", m.GetCancelledAppointments())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteInt32Value("completedAppointments", m.GetCompletedAppointments())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteInt32Value("contactedLeads", m.GetContactedLeads())
 		if err != nil {
 			return err
 		}
 	}
 	{
+		err := writer.WriteInt32Value("contactedThenBookedLeads", m.GetContactedThenBookedLeads())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteInt32Value("convertedLeads", m.GetConvertedLeads())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteFloat64Value("medianBookingMinutes", m.GetMedianBookingMinutes())
 		if err != nil {
 			return err
 		}
@@ -151,6 +331,18 @@ func (m *CustomerLeadOutcomes) Serialize(writer i878a80d2330e89d26896388a3f487ee
 	}
 	{
 		err := writer.WriteInt32Value("needsFollowUpLeads", m.GetNeedsFollowUpLeads())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteInt32Value("noShowAppointments", m.GetNoShowAppointments())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteInt32Value("qualifiedLeads", m.GetQualifiedLeads())
 		if err != nil {
 			return err
 		}
@@ -175,14 +367,44 @@ func (m *CustomerLeadOutcomes) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
+// SetAppointmentsBooked sets the appointmentsBooked property value. All bookings, including repeat appointments.
+func (m *CustomerLeadOutcomes) SetAppointmentsBooked(value *int32) {
+	m.appointmentsBooked = value
+}
+
+// SetBookedLeads sets the bookedLeads property value. Distinct leads with at least one booking.
+func (m *CustomerLeadOutcomes) SetBookedLeads(value *int32) {
+	m.bookedLeads = value
+}
+
+// SetCancelledAppointments sets the cancelledAppointments property value. Cancelled appointments.
+func (m *CustomerLeadOutcomes) SetCancelledAppointments(value *int32) {
+	m.cancelledAppointments = value
+}
+
+// SetCompletedAppointments sets the completedAppointments property value. Appointments explicitly marked complete.
+func (m *CustomerLeadOutcomes) SetCompletedAppointments(value *int32) {
+	m.completedAppointments = value
+}
+
 // SetContactedLeads sets the contactedLeads property value. Distinct leads with a prospect reply or answered call since creation, through generation time.
 func (m *CustomerLeadOutcomes) SetContactedLeads(value *int32) {
 	m.contactedLeads = value
 }
 
+// SetContactedThenBookedLeads sets the contactedThenBookedLeads property value. Leads with a booking at or after first contact.
+func (m *CustomerLeadOutcomes) SetContactedThenBookedLeads(value *int32) {
+	m.contactedThenBookedLeads = value
+}
+
 // SetConvertedLeads sets the convertedLeads property value. Leads whose current status category is Converted.
 func (m *CustomerLeadOutcomes) SetConvertedLeads(value *int32) {
 	m.convertedLeads = value
+}
+
+// SetMedianBookingMinutes sets the medianBookingMinutes property value. Median minutes from intake to first booking among booked leads.
+func (m *CustomerLeadOutcomes) SetMedianBookingMinutes(value *float64) {
+	m.medianBookingMinutes = value
 }
 
 // SetMedianFirstAttemptMinutes sets the medianFirstAttemptMinutes property value. Median time to the first manual SMS send attempt or placed outbound call, among attempted leads only.
@@ -195,6 +417,16 @@ func (m *CustomerLeadOutcomes) SetNeedsFollowUpLeads(value *int32) {
 	m.needsFollowUpLeads = value
 }
 
+// SetNoShowAppointments sets the noShowAppointments property value. Appointments explicitly marked as no-shows.
+func (m *CustomerLeadOutcomes) SetNoShowAppointments(value *int32) {
+	m.noShowAppointments = value
+}
+
+// SetQualifiedLeads sets the qualifiedLeads property value. Leads currently marked qualified.
+func (m *CustomerLeadOutcomes) SetQualifiedLeads(value *int32) {
+	m.qualifiedLeads = value
+}
+
 // SetTotalLeads sets the totalLeads property value. Number of non-deleted, non-demo leads created in the selected period.
 func (m *CustomerLeadOutcomes) SetTotalLeads(value *int32) {
 	m.totalLeads = value
@@ -203,14 +435,30 @@ func (m *CustomerLeadOutcomes) SetTotalLeads(value *int32) {
 type CustomerLeadOutcomesable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetAppointmentsBooked() *int32
+	GetBookedLeads() *int32
+	GetCancelledAppointments() *int32
+	GetCompletedAppointments() *int32
 	GetContactedLeads() *int32
+	GetContactedThenBookedLeads() *int32
 	GetConvertedLeads() *int32
+	GetMedianBookingMinutes() *float64
 	GetMedianFirstAttemptMinutes() *float64
 	GetNeedsFollowUpLeads() *int32
+	GetNoShowAppointments() *int32
+	GetQualifiedLeads() *int32
 	GetTotalLeads() *int32
+	SetAppointmentsBooked(value *int32)
+	SetBookedLeads(value *int32)
+	SetCancelledAppointments(value *int32)
+	SetCompletedAppointments(value *int32)
 	SetContactedLeads(value *int32)
+	SetContactedThenBookedLeads(value *int32)
 	SetConvertedLeads(value *int32)
+	SetMedianBookingMinutes(value *float64)
 	SetMedianFirstAttemptMinutes(value *float64)
 	SetNeedsFollowUpLeads(value *int32)
+	SetNoShowAppointments(value *int32)
+	SetQualifiedLeads(value *int32)
 	SetTotalLeads(value *int32)
 }

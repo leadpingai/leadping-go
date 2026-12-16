@@ -16,6 +16,8 @@ type CustomerAnalyticsResponse struct {
 	additionalData map[string]any
 	// Summarizes automation coverage, execution success, failures, and workflows requiring organization attention.
 	automationHealth CustomerAutomationHealthable
+	// Lead cohorts grouped by automation run during each intake period.
+	automationMetrics []AutomationMetricsRowable
 	// Aggregates an organization's SMS, MMS, and calling activity, delivery outcomes, and billable usage over time.
 	communicationUsage CustomerCommunicationUsageable
 	// Date and time when this Leadping customer analytics was generated.
@@ -32,6 +34,8 @@ type CustomerAnalyticsResponse struct {
 	needsAttention []CustomerNeedsAttentionItemable
 	// Period totals and daily or weekly communication trends.
 	performance CommunicationPerformanceable
+	// Current outcomes for non-deleted, non-demo leads created in the selected period.
+	previousOutcomes CustomerLeadOutcomesable
 	// Defines the inclusive reporting window and comparison window used to calculate Leadping analytics.
 	rangeEscaped AnalyticsDateRangeable
 	// Measures how quickly and consistently an organization responds to leads across supported communication channels.
@@ -77,6 +81,12 @@ func (m *CustomerAnalyticsResponse) GetAutomationHealth() CustomerAutomationHeal
 	return m.automationHealth
 }
 
+// GetAutomationMetrics gets the automationMetrics property value. Lead cohorts grouped by automation run during each intake period.
+// returns a []AutomationMetricsRowable when successful
+func (m *CustomerAnalyticsResponse) GetAutomationMetrics() []AutomationMetricsRowable {
+	return m.automationMetrics
+}
+
 // GetCommunicationUsage gets the communicationUsage property value. Aggregates an organization's SMS, MMS, and calling activity, delivery outcomes, and billable usage over time.
 // returns a CustomerCommunicationUsageable when successful
 func (m *CustomerAnalyticsResponse) GetCommunicationUsage() CustomerCommunicationUsageable {
@@ -104,6 +114,22 @@ func (m *CustomerAnalyticsResponse) GetFieldDeserializers() map[string]func(i878
 		}
 		if val != nil {
 			m.SetAutomationHealth(val.(CustomerAutomationHealthable))
+		}
+		return nil
+	}
+	res["automationMetrics"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfObjectValues(CreateAutomationMetricsRowFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]AutomationMetricsRowable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(AutomationMetricsRowable)
+				}
+			}
+			m.SetAutomationMetrics(res)
 		}
 		return nil
 	}
@@ -196,6 +222,16 @@ func (m *CustomerAnalyticsResponse) GetFieldDeserializers() map[string]func(i878
 		}
 		if val != nil {
 			m.SetPerformance(val.(CommunicationPerformanceable))
+		}
+		return nil
+	}
+	res["previousOutcomes"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateCustomerLeadOutcomesFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPreviousOutcomes(val.(CustomerLeadOutcomesable))
 		}
 		return nil
 	}
@@ -316,6 +352,12 @@ func (m *CustomerAnalyticsResponse) GetPerformance() CommunicationPerformanceabl
 	return m.performance
 }
 
+// GetPreviousOutcomes gets the previousOutcomes property value. Current outcomes for non-deleted, non-demo leads created in the selected period.
+// returns a CustomerLeadOutcomesable when successful
+func (m *CustomerAnalyticsResponse) GetPreviousOutcomes() CustomerLeadOutcomesable {
+	return m.previousOutcomes
+}
+
 // GetRangeEscaped gets the range property value. Defines the inclusive reporting window and comparison window used to calculate Leadping analytics.
 // returns a AnalyticsDateRangeable when successful
 func (m *CustomerAnalyticsResponse) GetRangeEscaped() AnalyticsDateRangeable {
@@ -362,6 +404,18 @@ func (m *CustomerAnalyticsResponse) Serialize(writer i878a80d2330e89d26896388a3f
 	}
 	{
 		err := writer.WriteObjectValue("automationHealth", m.GetAutomationHealth())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetAutomationMetrics() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetAutomationMetrics()))
+		for i, v := range m.GetAutomationMetrics() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err := writer.WriteCollectionOfObjectValues("automationMetrics", cast)
 		if err != nil {
 			return err
 		}
@@ -422,6 +476,12 @@ func (m *CustomerAnalyticsResponse) Serialize(writer i878a80d2330e89d26896388a3f
 	}
 	{
 		err := writer.WriteObjectValue("performance", m.GetPerformance())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("previousOutcomes", m.GetPreviousOutcomes())
 		if err != nil {
 			return err
 		}
@@ -498,6 +558,11 @@ func (m *CustomerAnalyticsResponse) SetAutomationHealth(value CustomerAutomation
 	m.automationHealth = value
 }
 
+// SetAutomationMetrics sets the automationMetrics property value. Lead cohorts grouped by automation run during each intake period.
+func (m *CustomerAnalyticsResponse) SetAutomationMetrics(value []AutomationMetricsRowable) {
+	m.automationMetrics = value
+}
+
 // SetCommunicationUsage sets the communicationUsage property value. Aggregates an organization's SMS, MMS, and calling activity, delivery outcomes, and billable usage over time.
 func (m *CustomerAnalyticsResponse) SetCommunicationUsage(value CustomerCommunicationUsageable) {
 	m.communicationUsage = value
@@ -538,6 +603,11 @@ func (m *CustomerAnalyticsResponse) SetPerformance(value CommunicationPerformanc
 	m.performance = value
 }
 
+// SetPreviousOutcomes sets the previousOutcomes property value. Current outcomes for non-deleted, non-demo leads created in the selected period.
+func (m *CustomerAnalyticsResponse) SetPreviousOutcomes(value CustomerLeadOutcomesable) {
+	m.previousOutcomes = value
+}
+
 // SetRangeEscaped sets the range property value. Defines the inclusive reporting window and comparison window used to calculate Leadping analytics.
 func (m *CustomerAnalyticsResponse) SetRangeEscaped(value AnalyticsDateRangeable) {
 	m.rangeEscaped = value
@@ -573,6 +643,7 @@ type CustomerAnalyticsResponseable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetActivationHealth() CustomerActivationHealthable
 	GetAutomationHealth() CustomerAutomationHealthable
+	GetAutomationMetrics() []AutomationMetricsRowable
 	GetCommunicationUsage() CustomerCommunicationUsageable
 	GetGeneratedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetIncludesDemoData() *bool
@@ -581,6 +652,7 @@ type CustomerAnalyticsResponseable interface {
 	GetLeadTrend() CustomerLeadTrendable
 	GetNeedsAttention() []CustomerNeedsAttentionItemable
 	GetPerformance() CommunicationPerformanceable
+	GetPreviousOutcomes() CustomerLeadOutcomesable
 	GetRangeEscaped() AnalyticsDateRangeable
 	GetResponseMetrics() CustomerResponseMetricsable
 	GetSourceMetrics() []SourceMetricsRowable
@@ -589,6 +661,7 @@ type CustomerAnalyticsResponseable interface {
 	GetUserMetrics() []UserMetricsRowable
 	SetActivationHealth(value CustomerActivationHealthable)
 	SetAutomationHealth(value CustomerAutomationHealthable)
+	SetAutomationMetrics(value []AutomationMetricsRowable)
 	SetCommunicationUsage(value CustomerCommunicationUsageable)
 	SetGeneratedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetIncludesDemoData(value *bool)
@@ -597,6 +670,7 @@ type CustomerAnalyticsResponseable interface {
 	SetLeadTrend(value CustomerLeadTrendable)
 	SetNeedsAttention(value []CustomerNeedsAttentionItemable)
 	SetPerformance(value CommunicationPerformanceable)
+	SetPreviousOutcomes(value CustomerLeadOutcomesable)
 	SetRangeEscaped(value AnalyticsDateRangeable)
 	SetResponseMetrics(value CustomerResponseMetricsable)
 	SetSourceMetrics(value []SourceMetricsRowable)

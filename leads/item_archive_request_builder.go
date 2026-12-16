@@ -29,7 +29,7 @@ func NewItemArchiveRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee26
 	return NewItemArchiveRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Post archive a lead to remove it from active pipeline views while preserving communication and event history. An optional request body supplies the archive reason.
+// Post remove a lead from active pipeline views while keeping its communication and event history. Include an optional archive reason in the request body.
 // returns a LeadResponseable when successful
 // returns a ProblemDetails error when the service returns a 400 status code
 // returns a ProblemDetails error when the service returns a 401 status code
@@ -62,7 +62,7 @@ func (m *ItemArchiveRequestBuilder) Post(ctx context.Context, body ItemArchivePo
 	return res.(i01c1fcf104a8c6ee60f7ac9622055caa34c4bc3debe751d81944bd1693855811.LeadResponseable), nil
 }
 
-// ToPostRequestInformation archive a lead to remove it from active pipeline views while preserving communication and event history. An optional request body supplies the archive reason.
+// ToPostRequestInformation remove a lead from active pipeline views while keeping its communication and event history. Include an optional archive reason in the request body.
 // returns a *RequestInformation when successful
 func (m *ItemArchiveRequestBuilder) ToPostRequestInformation(ctx context.Context, body ItemArchivePostRequestBodyable, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

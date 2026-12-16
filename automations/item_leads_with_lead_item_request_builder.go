@@ -29,7 +29,7 @@ func NewItemLeadsWithLeadItemRequestBuilder(rawUrl string, requestAdapter i2ae41
 	return NewItemLeadsWithLeadItemRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Delete cancels this lead's open runs for the selected automation.
+// Delete cancels the selected lead's open runs for this automation. Runs for other leads in the same automation continue.
 // returns a *bool when successful
 // returns a ProblemDetails error when the service returns a 401 status code
 // returns a ProblemDetails error when the service returns a 403 status code
@@ -64,7 +64,7 @@ func (m *ItemLeadsWithLeadItemRequestBuilder) Run() *ItemLeadsItemRunRequestBuil
 	return NewItemLeadsItemRunRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
-// ToDeleteRequestInformation cancels this lead's open runs for the selected automation.
+// ToDeleteRequestInformation cancels the selected lead's open runs for this automation. Runs for other leads in the same automation continue.
 // returns a *RequestInformation when successful
 func (m *ItemLeadsWithLeadItemRequestBuilder) ToDeleteRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DELETE, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
