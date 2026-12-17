@@ -14,6 +14,10 @@ type AutomationRunRecord struct {
 	actions []AutomationActionRunRecordable
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
+	// Booking that triggered this run.
+	appointmentId *string
+	// Original start time used to detect a rescheduled booking.
+	appointmentStartAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// Automation ID connected to this workflow, run, or event.
 	automationId *string
 	// Persisted origin of an automation run and the events produced by its actions.
@@ -81,6 +85,18 @@ func (m *AutomationRunRecord) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
+// GetAppointmentId gets the appointmentId property value. Booking that triggered this run.
+// returns a *string when successful
+func (m *AutomationRunRecord) GetAppointmentId() *string {
+	return m.appointmentId
+}
+
+// GetAppointmentStartAt gets the appointmentStartAt property value. Original start time used to detect a rescheduled booking.
+// returns a *Time when successful
+func (m *AutomationRunRecord) GetAppointmentStartAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
+	return m.appointmentStartAt
+}
+
 // GetAutomationId gets the automationId property value. Automation ID connected to this workflow, run, or event.
 // returns a *string when successful
 func (m *AutomationRunRecord) GetAutomationId() *string {
@@ -140,6 +156,26 @@ func (m *AutomationRunRecord) GetFieldDeserializers() map[string]func(i878a80d23
 				}
 			}
 			m.SetActions(res)
+		}
+		return nil
+	}
+	res["appointmentId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetAppointmentId(val)
+		}
+		return nil
+	}
+	res["appointmentStartAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetTimeValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetAppointmentStartAt(val)
 		}
 		return nil
 	}
@@ -439,6 +475,18 @@ func (m *AutomationRunRecord) Serialize(writer i878a80d2330e89d26896388a3f487eef
 		}
 	}
 	{
+		err := writer.WriteStringValue("appointmentId", m.GetAppointmentId())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteTimeValue("appointmentStartAt", m.GetAppointmentStartAt())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("automationId", m.GetAutomationId())
 		if err != nil {
 			return err
@@ -577,6 +625,16 @@ func (m *AutomationRunRecord) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
+// SetAppointmentId sets the appointmentId property value. Booking that triggered this run.
+func (m *AutomationRunRecord) SetAppointmentId(value *string) {
+	m.appointmentId = value
+}
+
+// SetAppointmentStartAt sets the appointmentStartAt property value. Original start time used to detect a rescheduled booking.
+func (m *AutomationRunRecord) SetAppointmentStartAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
+	m.appointmentStartAt = value
+}
+
 // SetAutomationId sets the automationId property value. Automation ID connected to this workflow, run, or event.
 func (m *AutomationRunRecord) SetAutomationId(value *string) {
 	m.automationId = value
@@ -681,6 +739,8 @@ type AutomationRunRecordable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetActions() []AutomationActionRunRecordable
+	GetAppointmentId() *string
+	GetAppointmentStartAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetAutomationId() *string
 	GetAutomationLineage() AutomationRunRecord_automationLineageable
 	GetAwaitingSmsReply() *bool
@@ -702,6 +762,8 @@ type AutomationRunRecordable interface {
 	GetTriggerId() *string
 	GetTriggerType() *string
 	SetActions(value []AutomationActionRunRecordable)
+	SetAppointmentId(value *string)
+	SetAppointmentStartAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetAutomationId(value *string)
 	SetAutomationLineage(value AutomationRunRecord_automationLineageable)
 	SetAwaitingSmsReply(value *bool)

@@ -14,7 +14,7 @@ type CallbackRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// CallbackRequestBuilderGetQueryParameters validates the browser authorization state and redirects to the profile page with the connection result in the calendar query parameter.
+// CallbackRequestBuilderGetQueryParameters validates the browser authorization state and redirects to Account Settings → Connections with the connection result in the calendar query parameter.
 type CallbackRequestBuilderGetQueryParameters struct {
 	// Authorization code returned by Google after consent.
 	Code *string "uriparametername:\"code\""
@@ -37,7 +37,7 @@ func NewCallbackRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee26337
 	return NewCallbackRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Get validates the browser authorization state and redirects to the profile page with the connection result in the calendar query parameter.
+// Get validates the browser authorization state and redirects to Account Settings → Connections with the connection result in the calendar query parameter.
 // returns a ProblemDetails error when the service returns a 429 status code
 func (m *CallbackRequestBuilder) Get(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[CallbackRequestBuilderGetQueryParameters]) error {
 	requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration)
@@ -54,7 +54,7 @@ func (m *CallbackRequestBuilder) Get(ctx context.Context, requestConfiguration *
 	return nil
 }
 
-// ToGetRequestInformation validates the browser authorization state and redirects to the profile page with the connection result in the calendar query parameter.
+// ToGetRequestInformation validates the browser authorization state and redirects to Account Settings → Connections with the connection result in the calendar query parameter.
 // returns a *RequestInformation when successful
 func (m *CallbackRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[CallbackRequestBuilderGetQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

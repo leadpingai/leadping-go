@@ -26,8 +26,10 @@ type EventTableRow struct {
 	automationOutcome *string
 	// Automation run ID opened from this automation event.
 	automationRunId *string
-	// Customer-visible reason a text step failed in the associated automation run.
+	// Customer-visible reason a text step failed or was skipped in the associated automation run.
 	automationTextFailure *string
+	// Whether the automated text was skipped before sending.
+	automationTextSkipped *bool
 	// Monetary amount billed for this Leadping communication or transaction.
 	billableAmount *float64
 	// Billing state for this communication, charge, or transaction.
@@ -199,10 +201,16 @@ func (m *EventTableRow) GetAutomationRunId() *string {
 	return m.automationRunId
 }
 
-// GetAutomationTextFailure gets the automationTextFailure property value. Customer-visible reason a text step failed in the associated automation run.
+// GetAutomationTextFailure gets the automationTextFailure property value. Customer-visible reason a text step failed or was skipped in the associated automation run.
 // returns a *string when successful
 func (m *EventTableRow) GetAutomationTextFailure() *string {
 	return m.automationTextFailure
+}
+
+// GetAutomationTextSkipped gets the automationTextSkipped property value. Whether the automated text was skipped before sending.
+// returns a *bool when successful
+func (m *EventTableRow) GetAutomationTextSkipped() *bool {
+	return m.automationTextSkipped
 }
 
 // GetBillableAmount gets the billableAmount property value. Monetary amount billed for this Leadping communication or transaction.
@@ -406,6 +414,16 @@ func (m *EventTableRow) GetFieldDeserializers() map[string]func(i878a80d2330e89d
 		}
 		if val != nil {
 			m.SetAutomationTextFailure(val)
+		}
+		return nil
+	}
+	res["automationTextSkipped"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetAutomationTextSkipped(val)
 		}
 		return nil
 	}
@@ -1219,6 +1237,12 @@ func (m *EventTableRow) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
 		}
 	}
 	{
+		err := writer.WriteBoolValue("automationTextSkipped", m.GetAutomationTextSkipped())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteFloat64Value("billableAmount", m.GetBillableAmount())
 		if err != nil {
 			return err
@@ -1607,9 +1631,14 @@ func (m *EventTableRow) SetAutomationRunId(value *string) {
 	m.automationRunId = value
 }
 
-// SetAutomationTextFailure sets the automationTextFailure property value. Customer-visible reason a text step failed in the associated automation run.
+// SetAutomationTextFailure sets the automationTextFailure property value. Customer-visible reason a text step failed or was skipped in the associated automation run.
 func (m *EventTableRow) SetAutomationTextFailure(value *string) {
 	m.automationTextFailure = value
+}
+
+// SetAutomationTextSkipped sets the automationTextSkipped property value. Whether the automated text was skipped before sending.
+func (m *EventTableRow) SetAutomationTextSkipped(value *bool) {
+	m.automationTextSkipped = value
 }
 
 // SetBillableAmount sets the billableAmount property value. Monetary amount billed for this Leadping communication or transaction.
@@ -1893,6 +1922,7 @@ type EventTableRowable interface {
 	GetAutomationOutcome() *string
 	GetAutomationRunId() *string
 	GetAutomationTextFailure() *string
+	GetAutomationTextSkipped() *bool
 	GetBillableAmount() *float64
 	GetBillingStatus() *string
 	GetBlockedAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
@@ -1955,6 +1985,7 @@ type EventTableRowable interface {
 	SetAutomationOutcome(value *string)
 	SetAutomationRunId(value *string)
 	SetAutomationTextFailure(value *string)
+	SetAutomationTextSkipped(value *bool)
 	SetBillableAmount(value *float64)
 	SetBillingStatus(value *string)
 	SetBlockedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
